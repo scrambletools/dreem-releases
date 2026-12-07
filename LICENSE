@@ -5,7 +5,8 @@ from Scramble Tools. dreem's source code is not released and these terms
 do not cover it.
 
 The third-party software dreem includes keeps its own licences, listed in
-THIRD-PARTY-LICENSES.txt and the fonts folder beside this file.
+THIRD-PARTY-LICENSES.txt and the fonts folder that come with dreem.
+Installed, they are in /usr/share/licenses/dreem.
 
 Required Notice: Copyright (c) 2026 Scramble Tools (https://github.com/scrambletools)
 
