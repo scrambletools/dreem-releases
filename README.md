@@ -23,7 +23,7 @@ Download the file for your system from the latest release, then:
 |---|---|
 | Debian, Ubuntu | `sudo apt install ./dreem_VERSION-1_amd64.deb` |
 | Fedora | `sudo dnf install ./dreem-VERSION-1.x86_64.rpm` |
-| Arch Linux | `makepkg -si` beside the release's `PKGBUILD` |
+| Arch Linux | `makepkg -si` in the folder holding the release's `PKGBUILD` |
 | Any other | unpack `dreem-VERSION-x86_64-linux.tar.gz` and run `usr/bin/dreem` |
 
 `SHA256SUMS` in each release lists every file's checksum.
@@ -41,8 +41,8 @@ and hobby use, and use by charities, schools, universities, public research
 organizations and government. Using it in or for a business needs a
 commercial licence from Scramble Tools.
 
-dreem includes third-party software under its own licences, listed in
-`THIRD-PARTY-LICENSES.txt`. Installed, these are in
+dreem includes third-party software whose licences are listed in
+`THIRD-PARTY-LICENSES.txt`. Once dreem is installed, its licences are in
 `/usr/share/licenses/dreem`.
 
 Required Notice: Copyright (c) 2026 Scramble Tools (https://github.com/scrambletools)
