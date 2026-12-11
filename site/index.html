@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dreem: a real-time 3D robot simulator for Linux</title>
-<meta name="description" content="dreem is a real-time 3D simulator for robots and their tsLAN networks. It shows every joint, actuator and sensor, runs the robot under physics at a table, and lets a VR headset, a recording or a vision-language-action model drive it. Free for noncommercial use.">
+<meta name="description" content="dreem is a real-time 3D simulator for robots and their tsLAN networks, free for noncommercial use. It shows every joint, actuator and sensor as the robot moves and runs it under physics at a table. A VR headset, a recording or a vision-language-action model can drive it.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
 <script src="clips.js" defer></script>
@@ -27,7 +27,7 @@
     <img class="hero-icon" src="dreem.svg" alt="The dreem icon" width="128" height="128">
     <h1>dreem</h1>
     <p class="lede"><span class="lede-first">A real-time 3D simulator for robots and their networks.</span>
-      <span class="lede-rest">See every joint, actuator and sensor and the tsLAN network that joins them, set the robot at a table under physics, and drive it from a VR headset, a recording or a vision-language-action&nbsp;model.</span></p>
+      <span class="lede-rest">It shows every joint, actuator and sensor and the tsLAN network that joins them. Put the robot at a table under physics and drive it from a VR headset, a recording or a vision-language-action&nbsp;model.</span></p>
     <p class="actions">
       <!-- released -->
       <a class="button filled" href="#download">Download <span data-version>0.1.0</span></a>
@@ -51,7 +51,7 @@
     <div class="grid">
       <article>
         <h3>Every part, in four views</h3>
-        <p>X-ray, solid, stick figure or skeleton, with each joint, actuator and sensor in place as the robot moves. The robot runs on the tsLAN protocol and safety stack, so you can inject faults, from a flipped CRC bit to a whole limb's fault, and see how it responds.</p>
+        <p>X-ray, solid, stick figure or skeleton, with every joint, actuator and sensor where it sits as the robot moves. The robot runs on the tsLAN protocol and safety stack, so you can flip a CRC bit in a frame or fault a whole limb and see how it responds.</p>
       </article>
       <article>
         <h3>The network inside</h3>
@@ -59,7 +59,7 @@
       </article>
       <article>
         <h3>Four robots to start</h3>
-        <p>A humanoid, a 7-DOF arm, a dual-arm torso and a quadruped come with dreem, ready to explore and change.</p>
+        <p>A humanoid, a 7-DOF arm, a dual-arm torso and a quadruped come with dreem, and you can change any of them.</p>
       </article>
       <article>
         <h3>Robots as files</h3>
@@ -143,7 +143,7 @@
     <!-- unreleased -->
     <p>dreem's first release is on its way, for Linux on x86_64. Its Debian, Fedora and Arch Linux packages will be here, along with a plain archive for any other distribution with glibc 2.39 or later.</p>
     <!-- /unreleased -->
-    <p class="small">dreem needs a GPU with a Vulkan driver, and Wayland or X11. The packages bring in the rest. The Debian and Fedora ones suggest Mesa's Vulkan drivers, and on Arch you install your GPU's Vulkan driver yourself. These packages leave out the CAD reader for the object library, so objects import from OBJ and STL files only. Robot import reads STEP assemblies as usual.</p>
+    <p class="small">dreem needs a GPU with a Vulkan driver, and Wayland or X11. The packages bring in the rest. The Debian and Fedora ones suggest Mesa's Vulkan drivers, and on Arch you install your GPU's Vulkan driver yourself. These packages leave out the CAD reader for the object library, so objects import from OBJ and STL files only. Robot import still reads STEP assemblies.</p>
   </section>
 
   <section id="licence" class="policy">

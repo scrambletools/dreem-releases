@@ -42,7 +42,7 @@
 <tr><th>Joints</th><td>Revolute, continuous, prismatic and fixed, with limits, and joints that follow others</td></tr>
 <tr><th>Actuators</th><td>Driving a joint directly, through cranks and rods, through a screw-driven rod, or through pull-pull cables crossing the joints on the way. Each joint is rated by its motors' torque at rest and, where they turn faster than it, by their torque-speed envelope.</td></tr>
 <tr><th>Sensors</th><td>IMUs, cameras and depth cameras, lidar, hands' touch arrays, foot contact pads, microphones and speakers, the battery and the onboard computers</td></tr>
-<tr><th>Network</th><td>The robot's tsLAN network: its compute, zone switches and endpoint modules, a wire to every actuator and sensor, and local buses such as SPI, MIPI CSI-2, I2S and RS-485 to devices without an endpoint of their own. A robot without a network of its own is shown a zonal layout.</td></tr>
+<tr><th>Network</th><td>The robot's tsLAN network: its compute, zone switches and endpoint modules, a wire to every actuator and sensor, and local buses such as SPI, MIPI CSI-2, I2S and RS-485 to devices without an endpoint of their own. For a robot without one, dreem draws a zonal layout.</td></tr>
 <tr><th>Views</th><td>X-ray, solid, stick figure, skeleton and network, from iso, front, side or top</td></tr>
 </tbody></table>
 
@@ -69,7 +69,7 @@
 <tr><th>Headsets</th><td>Any headset whose browser runs WebXR, a Meta Quest's for one, on the same network</td></tr>
 <tr><th>Connection</th><td>HTTPS on port 8443 (you can change it) at the computer's <code>.local</code> name or its address, with a self-signed certificate. Each headset is paired once, by a code shown on it and on the desktop.</td></tr>
 <tr><th>Tracking</th><td>Head, controllers, and all 25 joints of each tracked hand</td></tr>
-<tr><th>Limits</th><td>A limiter holds the robot to its joints' ratings, and the robot's parts are kept from passing through each other. You can turn either off.</td></tr>
+<tr><th>Limits</th><td>A limiter holds the robot to its joints' ratings, and the collision setting keeps its parts from passing through each other. You can turn either off.</td></tr>
 <tr><th>Headset menu</th><td>Pause, view, the limiter, collisions, calibrate, ghost hands, record and help</td></tr>
 <tr><th>Recordings</th><td>Everything the headset sent and every frame of the robot, as JSON lines</td></tr>
 </tbody></table>
