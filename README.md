@@ -41,7 +41,8 @@ dreem is free for any noncommercial purpose under the
 [PolyForm Noncommercial License 1.0.0](LICENSE): personal research, study
 and hobby use, and use by charities, schools, universities, public research
 organizations and government. Using it in or for a business needs a
-commercial licence from Scramble Tools.
+commercial licence from Scramble Tools. To ask for one, use the
+[contact page](https://scramble.tools/contact/).
 
 dreem includes third-party software whose licences are listed in
 `THIRD-PARTY-LICENSES.txt`. Once dreem is installed, its licences are in
