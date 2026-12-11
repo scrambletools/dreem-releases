@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="backdrop" cx="50%" cy="38%" r="72%">
+      <stop offset="0" stop-color="#12315c"/>
+      <stop offset="0.6" stop-color="#071833"/>
+      <stop offset="1" stop-color="#030a18"/>
+    </radialGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc8ff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#2f7fe0" stop-opacity="0.16"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#backdrop)"/>
+  <rect x="8.75" y="8.75" width="238.5" height="238.5" rx="53.25" fill="none"
+        stroke="#4aa3ff" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Network ring behind the figure -->
+  <circle cx="128" cy="134" r="86" fill="none" stroke="#3d8fe8" stroke-opacity="0.22"
+          stroke-width="2" stroke-dasharray="6 9"/>
+
+  <g filter="url(#glow)" stroke="#6cc0ff" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Head -->
+    <ellipse cx="128" cy="58" rx="18" ry="21" fill="url(#shell)" stroke-width="5"/>
+    <!-- Torso shell -->
+    <path d="M100 92 Q128 84 156 92 L150 140 Q128 148 106 140 Z" fill="url(#shell)" stroke-width="5"/>
+    <!-- Pelvis -->
+    <path d="M108 150 Q128 158 148 150 L144 166 Q128 171 112 166 Z" fill="url(#shell)" stroke-width="4.5"/>
+    <!-- Spine and neck -->
+    <path d="M128 79 L128 162" stroke-width="3.5" stroke-opacity="0.8"/>
+    <!-- Arms -->
+    <path d="M100 96 L84 128 L78 160" stroke-width="6"/>
+    <path d="M156 96 L174 124 L194 140" stroke-width="6"/>
+    <!-- Legs -->
+    <path d="M116 166 L110 200 L106 232" stroke-width="6.5"/>
+    <path d="M140 166 L148 198 L156 230" stroke-width="6.5"/>
+    <path d="M106 232 L92 234" stroke-width="5.5"/>
+    <path d="M156 230 L170 230" stroke-width="5.5"/>
+  </g>
+
+  <!-- Actuator joints -->
+  <g fill="#d8f0ff" stroke="#6cc0ff" stroke-width="2.5">
+    <circle cx="100" cy="96" r="6"/>
+    <circle cx="156" cy="96" r="6"/>
+    <circle cx="84" cy="128" r="5.5"/>
+    <circle cx="174" cy="124" r="5.5"/>
+    <circle cx="116" cy="166" r="6"/>
+    <circle cx="140" cy="166" r="6"/>
+    <circle cx="110" cy="200" r="5.5"/>
+    <circle cx="148" cy="198" r="5.5"/>
+    <circle cx="128" cy="82" r="4.5"/>
+  </g>
+
+  <!-- Selected actuator reticle -->
+  <circle cx="194" cy="140" r="11" fill="none" stroke="#ffc24a" stroke-width="3"/>
+  <circle cx="194" cy="140" r="4" fill="#ffc24a"/>
+</svg>

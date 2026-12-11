@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dreem specifications</title>
+<meta name="description" content="What dreem runs on, the robots it simulates, its physics, teleoperation and policy control, and where it keeps its files.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./"><img src="icon-32.png" srcset="icon-32.png 1x, icon-48.png 1.5x, icon-64.png 2x, icon-96.png 3x, icon-128.png 4x" alt="" width="32" height="32">dreem</a>
+  <nav>
+    <a href="./#features">Features</a>
+    <a href="./#download">Download</a>
+    <a href="tour.html">Tour</a>
+    <a href="specs.html" aria-current="page">Specs</a>
+    <a href="https://github.com/scrambletools/dreem-releases/releases">Releases</a>
+  </nav>
+</header>
+
+<main class="guide">
+<h1>Specifications</h1>
+<p class="lede-left">What dreem runs on and what it simulates.</p>
+
+<h2 id="systems">Systems</h2>
+<table class="spec"><tbody>
+<tr><th>Operating system</th><td>Linux with glibc 2.39 or later: Debian 13, Ubuntu 24.04, Fedora 40, Arch Linux and newer</td></tr>
+<tr><th>Processor</th><td>x86_64</td></tr>
+<tr><th>Graphics</th><td>A GPU with a Vulkan driver</td></tr>
+<tr><th>Display</th><td>Wayland or X11</td></tr>
+<tr><th>Packages</th><td>Debian package, RPM package, Arch Linux PKGBUILD and a plain archive</td></tr>
+</tbody></table>
+
+<h2 id="robots">Robots</h2>
+<table class="spec"><tbody>
+<tr><th>Included</th><td>A humanoid with 46 actuators and dexterous hands, a 7-DOF arm, a dual-arm torso with 14 joints, and a quadruped with 12</td></tr>
+<tr><th>Robot files</th><td>TOML, with OBJ shells for the body. The robot on screen reloads when its file, its shell or the shell's materials change.</td></tr>
+<tr><th>Import</th><td>A URDF for the links and joints, with an optional STEP assembly for the actuator housings, joint axes and sensor bodies, and an OBJ shell whose objects are named after the links</td></tr>
+<tr><th>Joints</th><td>Revolute, continuous, prismatic and fixed, with limits, and joints that follow others</td></tr>
+<tr><th>Actuators</th><td>Driving a joint directly, through cranks and rods, through a screw-driven rod, or through pull-pull cables crossing the joints on the way. Each joint is rated by its motors' torque at rest and, where they turn faster than it, by their torque-speed envelope.</td></tr>
+<tr><th>Sensors</th><td>IMUs, cameras and depth cameras, lidar, hands' touch arrays, foot contact pads, microphones and speakers, the battery and the onboard computers</td></tr>
+<tr><th>Network</th><td>The robot's tsLAN network: its compute, zone switches and endpoint modules, a wire to every actuator and sensor, and local buses such as SPI, MIPI CSI-2, I2S and RS-485 to devices without an endpoint of their own. A robot without a network of its own is shown a zonal layout.</td></tr>
+<tr><th>Views</th><td>X-ray, solid, stick figure, skeleton and network, from iso, front, side or top</td></tr>
+</tbody></table>
+
+<h2 id="simulation">Simulation</h2>
+<table class="spec"><tbody>
+<tr><th>Control rate</th><td>500 Hz, 1, 2 or 4 kHz</td></tr>
+<tr><th>Protocol</th><td>The tsLAN protocol and safety stack, with end-to-end CRC checks</td></tr>
+<tr><th>Fault injection</th><td>A flipped CRC bit, a fault in one safety group, or a soft stop or safe torque off for the whole robot, then clear and re-arm</td></tr>
+<tr><th>Telemetry</th><td>Control cycles, wire throughput, CRC rejections, each safety group's state, and each joint's angle and torque</td></tr>
+<tr><th>Motion</th><td>A gait, a reach and wave, a step response, holding home, or a recording, at the speed and amplitude you set</td></tr>
+</tbody></table>
+
+<h2 id="physics">Physics</h2>
+<table class="spec"><tbody>
+<tr><th>Engine</th><td>Rapier, stepped at 500 Hz</td></tr>
+<tr><th>Table scene</th><td>A table set below the robot's hands, with a cube, a bowl, a mug and a pitcher. The robot's arms and hands push what they press into, and a hand closing on an object from opposite sides takes hold of it.</td></tr>
+<tr><th>Objects</th><td>Blocks, discs, ring walls and convex hulls, made of wood, plastic, ceramic, metal or rubber, for density and friction</td></tr>
+<tr><th>Import</th><td>OBJ and STL, with units (m, cm, mm or in), up axis, a quarter turn, material and color set in a preview. An imported mesh is split into up to 16 convex pieces for the physics.</td></tr>
+<tr><th>Liquid (experimental)</th><td>About half a liter as some 650 particles, moved as a nearly incompressible fluid at 120 steps a second</td></tr>
+</tbody></table>
+
+<h2 id="teleoperation">Teleoperation</h2>
+<table class="spec"><tbody>
+<tr><th>Headsets</th><td>Any headset whose browser runs WebXR, a Meta Quest's for one, on the same network</td></tr>
+<tr><th>Connection</th><td>HTTPS on port 8443 (you can change it) at the computer's <code>.local</code> name or its address, with a self-signed certificate. Each headset is paired once, by a code shown on it and on the desktop.</td></tr>
+<tr><th>Tracking</th><td>Head, controllers, and all 25 joints of each tracked hand</td></tr>
+<tr><th>Limits</th><td>A limiter holds the robot to its joints' ratings, and the robot's parts are kept from passing through each other. You can turn either off.</td></tr>
+<tr><th>Headset menu</th><td>Pause, view, the limiter, collisions, calibrate, ghost hands, record and help</td></tr>
+<tr><th>Recordings</th><td>Everything the headset sent and every frame of the robot, as JSON lines</td></tr>
+</tbody></table>
+
+<h2 id="policies">Policy control</h2>
+<table class="spec"><tbody>
+<tr><th>NVIDIA GR00T</th><td>A vision-language-action model served by GR00T, over its own protocol (ZeroMQ with msgpack). It gets the head camera at 256 by 256 pixels, each hand's state and the task, and its actions run at 20 steps a second.</td></tr>
+<tr><th>UnifoLM-WLA (experimental)</th><td>Unitree's model server, over openpi's WebSocket protocol, driving the whole robot</td></tr>
+<tr><th>Gemini Robotics ER 2 (experimental)</th><td>Google's API, with your key in <code>GEMINI_API_KEY</code>. It plans with three tools: move a hand to a point in the picture, raise or lower a hand, open or close a hand. Google bills each call.</td></tr>
+</tbody></table>
+
+<h2 id="files">Settings and files</h2>
+<table class="spec"><tbody>
+<tr><th>Settings</th><td><code>~/.config/dreem.toml</code></td></tr>
+<tr><th>Robots</th><td><code>~/.local/share/dreem/robots</code>, or a folder chosen under Settings, Storage</td></tr>
+<tr><th>Objects</th><td><code>~/.local/share/dreem/objects</code></td></tr>
+<tr><th>Teleoperation</th><td><code>~/.local/share/dreem/teleop</code>: the certificate, the recordings and a trace of what the headset asked for</td></tr>
+</tbody></table>
+
+<h2 id="technology">Technology</h2>
+<table class="spec"><tbody>
+<tr><th>Written in</th><td>Rust</td></tr>
+<tr><th>Interface</th><td>iced, drawn on the GPU through Vulkan</td></tr>
+<tr><th>Physics</th><td>Rapier</td></tr>
+</tbody></table>
+
+<h2 id="licence">Licence and privacy</h2>
+<table class="spec"><tbody>
+<tr><th>Licence</th><td>Free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>. Commercial use needs a licence from <a href="https://scramble.tools/contact/">Scramble Tools</a>.</td></tr>
+<tr><th>Privacy</th><td>No accounts and no telemetry. See <a href="./#privacy">what dreem sends, and when</a>.</td></tr>
+</tbody></table>
+</main>
+
+<footer>
+  <p>dreem is free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
+    Made by <a href="https://scramble.tools">Scramble Tools</a>.
+    NVIDIA, GR00T, Unitree, Google, Gemini and Meta Quest are trademarks of their owners, who don't make or endorse dreem.
+    <a href="./#licence">Licence</a> · <a href="./#privacy">Privacy</a></p>
+</footer>
+
+</body>
+</html>

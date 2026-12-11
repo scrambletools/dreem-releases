@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Builds dreem.run into OUT from site/ and the latest release, or RELEASE_TAG's: scripts/build-site.sh [OUT]
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+out=${1:-$root/build/site}
+repository=scrambletools/dreem-releases
+
+rm -rf "$out"
+mkdir -p "$out"
+cp -r "$root"/site/. "$out/"
+
+if [ -n "${RELEASE_TAG:-}" ]; then
+    pick="map(select(.tag_name == \"$RELEASE_TAG\"))[0] // empty"
+else
+    pick='map(select(.draft or .prerelease | not))[0] // empty'
+fi
+release=$(mktemp)
+trap 'rm -f "$release"' EXIT
+gh api "repos/$repository/releases" --jq "$pick" >"$release"
+
+if [ -s "$release" ]; then
+    uv run "$root/scripts/site.py" "$out" "$release"
+elif [ -n "${RELEASE_TAG:-}" ]; then
+    echo "no release $RELEASE_TAG in $repository" >&2
+    exit 1
+else
+    uv run "$root/scripts/site.py" "$out"
+fi
+echo "Built dreem.run in $out"

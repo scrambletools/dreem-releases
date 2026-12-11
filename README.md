@@ -6,7 +6,8 @@ in 3D, runs it under physics at a table with things to pick up, and lets a
 VR headset or a recorded motion drive it. It comes with four example robots
 (a humanoid, an arm, a dual-arm torso and a quadruped) to explore and edit.
 
-This repository holds dreem's releases. Its source code is not public.
+This repository holds dreem's releases and its website,
+[dreem.run](https://dreem.run). dreem's source code is not public.
 
 ## Requirements
 
@@ -30,8 +31,9 @@ Download the file for your system from the latest release, then:
 
 dreem keeps its settings in `~/.config/dreem.toml` and its robots in
 `~/.local/share/dreem/robots`. Importing STEP, IGES and other CAD files
-needs a build with OpenCASCADE, which these packages do not include yet;
-OBJ and STL files import as usual.
+into the object library needs a build with OpenCASCADE, which these
+packages do not include yet; OBJ and STL files import as usual, and
+robot import reads STEP assemblies without it.
 
 ## Licence
 
