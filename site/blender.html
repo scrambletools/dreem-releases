@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tour of dreem robots for Blender</title>
+<meta name="description" content="How to design a dreem robot's body in Blender with the dreem robots extension: opening robots, the dreem view, joints, actuators and pushrods, wiring, adding parts and saving.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./"><img src="icon-32.png" srcset="icon-32.png 1x, icon-48.png 1.5x, icon-64.png 2x, icon-96.png 3x, icon-128.png 4x" alt="" width="32" height="32">dreem</a>
+  <nav>
+    <a href="./#features">Features</a>
+    <a href="./#download">Download</a>
+    <a href="tour.html" aria-current="page">Tour</a>
+    <a href="specs.html">Specs</a>
+    <a href="https://github.com/scrambletools/dreem-releases/releases">Releases</a>
+  </nav>
+</header>
+
+<main class="guide">
+<h1>dreem robots for Blender</h1>
+<p class="lede-left">dreem comes with an extension for Blender, for designing a robot's body: its links and joints, actuators, sensors and wiring, on the shell you model.</p>
+
+<nav class="contents" aria-label="Contents">
+  <ul>
+    <li><a href="#install">Getting it</a></li>
+    <li><a href="#open">Opening a robot</a></li>
+    <li><a href="#view">The dreem view</a></li>
+    <li><a href="#joints">Selecting and joints</a></li>
+    <li><a href="#actuators">Actuators and pushrods</a></li>
+    <li><a href="#wiring">Wiring</a></li>
+    <li><a href="#adding">Adding parts</a></li>
+    <li><a href="#saving">Saving</a></li>
+    <li><a href="#scene">The robot in Blender</a></li>
+  </ul>
+</nav>
+
+<h2 id="install">Getting it</h2>
+<p>The extension works in Blender 4.2 or later. When dreem finds a Blender without it, it offers to install it there, and Settings, Robots installs it at any time. Everything it adds is in the 3D viewport's sidebar: press N and pick the dreem tab.</p>
+<p>The extension reads and writes robot files through dreem-mcp, the robot tool that comes with dreem, so a robot saved from Blender goes through the same checks as any other edit. It finds dreem-mcp where dreem installed it. If it can't, set the path in the extension's preferences. The extension is free software under the GPL, version 3 or later, as Blender requires of its extensions.</p>
+
+<h2 id="open">Opening a robot</h2>
+<p>Open robot, at the top of the dreem tab, lists the robots in dreem's robots folder by name and ticks the one that's open. Other file… opens a robot file from anywhere. Choosing a robot builds it in the scene. A scene holds one robot, so if it already has one, Blender asks before replacing it, and Ctrl+Z brings it back.</p>
+<p>The robots that come with dreem are in the list too. Edit one and save it, and your changes go to your robots folder, as they do when you edit it any other way, while its shell stays as shipped. Robot files from dreem 0.1.0 show greyed out until dreem converts them, which it does when it starts.</p>
+<figure><img class="shot" src="media/blender-open.webp" alt="Blender with the dreem tab open in the sidebar and the Open robot menu listing the robots in dreem's robots folder: the Scramble Reference Robot, ticked, then Unitree's AS2, G1 with Dex1, G1 with Inspire Hands with and without wrist cameras, H2X and Z1" width="1600" height="1000" loading="lazy"><figcaption>The Open robot menu, with the Scramble Reference Robot open</figcaption></figure>
+
+<h2 id="view">The dreem view</h2>
+<p>The dreem view button in the Robot panel draws the robot the way dreem does: the shell as a blue X-ray glow on a dark stage, brighter where you look across a surface, with the shell's lines drawn over it. Press it again to go back to Solid. Iso, Front, Side and Top turn the view the way dreem's camera views do, and Open robot starts at Iso, dreem's opening view.</p>
+<p>The buttons under Show turn each kind of drawing on and off: the joint chain, the joint axes, the network links and the bus wires. The joint chain draws a line from each joint to the joints after it, through the link between them, starting at the root link and splitting where a link carries more than one joint. Orbit, pan and zoom stay Blender's own: middle drag, Shift and middle drag, and the wheel.</p>
+<figure><img class="shot" src="media/blender-view.webp" alt="The Scramble Reference Robot from the front in the dreem view, a blue glow on a dark stage with its joint chain drawn over it, beside the Robot panel with the dreem view button pressed" width="1600" height="1000" loading="lazy"><figcaption>The dreem view, from the front</figcaption></figure>
+
+<h2 id="joints">Selecting and joints</h2>
+<p>Opening a robot makes dreem Select the active tool. It picks the way dreem does: the item nearest the cursor, within a reach that grows with the item, so a link's small cross or a motor inside the body is easy to hit. A click goes through the shell to the parts inside. Selectable, in the Robot panel, picks which kinds of item a click can select: turn Shell on to select the meshes themselves, or turn the other kinds off to pick only wires where items crowd together.</p>
+<p>The selected item's body turns amber, and its settings appear under Selected. A link's settings are those of the joint that leads into it: its kind (revolute, continuous, prismatic or fixed), its axis, its limits, effort and velocity, and Follows, which makes it copy another joint times a multiplier, plus an offset. Type the axis, or put the 3D cursor along it and click Axis to cursor.</p>
+<p>Each joint's marker shows how it moves. A turning joint gets a ring around its axis, drawn as the arc it can turn through, with an arrow the positive way and a pointer at its position. A sliding joint gets an arrow as long as its travel. The color is the axis: X red, Y green, Z blue. The selected link's joint is drawn larger, with a label giving its axis, limits and position.</p>
+<p>Position turns or slides the selected joint to try a pose. Zero pose puts every joint back, and saving always writes the zero pose.</p>
+<figure><img class="shot" src="media/blender-joint.webp" alt="The Scramble Reference Robot's left leg from the side in the dreem view, with the knee bent and the shin glowing amber as the selected link. A green ring at the knee carries the label left_knee_joint: turns about Y, -5° to 165°, at 52°, and Selected shows the joint's kind, axis, limits and position" width="1600" height="1000" loading="lazy"><figcaption>The left knee, bent with Position</figcaption></figure>
+
+<h2 id="actuators">Actuators and pushrods</h2>
+<p>An actuator is a housing on its link, drawn as a wire cylinder, with a motor from dreem's parts catalog. A rotary actuator's output turns about the housing's axis. It drives its joints directly, or works them through a pushrod's crank or a screw. A linear actuator slides prismatic joints, as a gripper's jaw or a slide is driven. Selected shows which it is and how it works its joints, along with its motor, its diameter, the joints it drives and its wires.</p>
+<p>A pushrod joins an actuator's crank pin to a ball joint on the link a joint moves, and it's drawn as a green line between the two. Move the ball joint to another link and the rod moves to that link's joint. When you pose the robot, dreem works out the crank's angle from the joints.</p>
+<figure><img class="shot" src="media/blender-actuator.webp" alt="The Scramble Reference Robot's lower legs in the dreem view, with the left ankle's upper motor selected. Selected says it's rotary and working one rod through cranks, with an N5020-16 motor driving the ankle's pitch and roll joints and a CAN FD bus to its endpoint module. The pushrods run as green lines from the motors down to the feet" width="1600" height="1000" loading="lazy"><figcaption>An ankle motor that works its joints through a pushrod</figcaption></figure>
+
+<h2 id="wiring">Wiring</h2>
+<p>A robot's wiring comes in two kinds, each with its own button under Show. Network links are tsLAN links over Ethernet, such as 100BASE-T1, between network nodes and the devices that have a tsLAN endpoint of their own. They're drawn solid magenta. Bus wires are local buses, such as SPI, CAN FD, RS-485 or an analog line, from an endpoint module to a device without an endpoint. They're drawn dashed and teal. Both run the way dreem routes them, along the links and through each joint on the way.</p>
+<p>To connect two places, select them, Shift-clicking the second, then click Connect wire and pick the physical layer. A place is a network node, an actuator or a sensor. Select one to list its wires under Selected, where you can point a wire at another place, change its physical layer, jump to its far end or remove it. Click a wire to select it on its own, and Disconnect removes it. Wires follow their ends: rename a place and its wires go with it.</p>
+<figure><img class="shot" src="media/blender-wiring.webp" alt="The Scramble Reference Robot's torso and arms in the dreem view, with the left upper arm's endpoint module selected. Its network link to the torso switch and its three CAN FD buses to the shoulder motors glow amber, the other network links are magenta, the buses in the hands are dashed teal, and Selected lists its four wires" width="1600" height="1000" loading="lazy"><figcaption>An endpoint module and its wires</figcaption></figure>
+
+<h2 id="adding">Adding parts</h2>
+<p>The Add panel appears once a robot is open. It puts a new link, rotary actuator, sensor or network node at the 3D cursor, on the selected link. Add linear actuator and Add pushrod need two items, so Shift-click the second. Make shell objects hands the selected meshes to a link, as its body.</p>
+<p>A joint comes with the link it moves. To add one:</p>
+<ol>
+  <li>Click the link the new one hangs from.</li>
+  <li>Put the 3D cursor where the joint goes, with Shift and a right-click.</li>
+  <li>Click Add link. A link appears at the cursor, with a revolute joint named after it that turns about its Z axis.</li>
+  <li>Under Selected, pick the joint's kind and axis, and tick Limits to set its range, effort and velocity.</li>
+  <li>Select the meshes for its body, then the link last, and click Make shell objects.</li>
+  <li>Drag Position to try the joint, then click Zero pose and Save robot.</li>
+</ol>
+<p>The extension edits robots you open. It can't start a robot from nothing yet.</p>
+<figure><img class="shot" src="media/blender-add.webp" alt="The Scramble Reference Robot from behind in the dreem view, with a new link added on its back at the 3D cursor. A blue ring marks its joint, labelled link_joint: turns about Z, no limits set, at 0°, and Selected shows the new revolute joint" width="1600" height="1000" loading="lazy"><figcaption>A new link on the robot's back</figcaption></figure>
+
+<h2 id="saving">Saving</h2>
+<p>Save robot hands the robot to dreem-mcp, which checks it as dreem does before it writes the robot file. A robot that doesn't hold together is refused with the reason, and nothing is saved. That includes a linear actuator on a joint that isn't prismatic, or a bus that doesn't join a device to an endpoint module. dreem-mcp also refuses a save when the robot file has changed since you opened it. dreem reloads the robot on screen when its file changes, so a save from Blender shows up there right away.</p>
+<p>A robot that was only opened and saved comes back the same, digit for digit, and a shell part you didn't touch keeps the geometry stored in the robot.</p>
+
+<h2 id="scene">The robot in Blender</h2>
+<p>The scene is in meters, Z up, with the robot facing +X at its zero pose. Everything is in one collection named after the robot, with the shell meshes in a collection inside it. A link is an empty at its frame, parented to the link that carries it, and its joint's settings are on that empty. A shell object is a mesh parented to its link. An actuator is a wire cylinder on its link, a sensor is a cube empty and a network node is a sphere empty. Renaming any of them in Blender renames it wherever the robot refers to it. Cables and safety groups ride along unchanged; edit them with dreem-mcp.</p>
+</main>
+
+<footer>
+  <p>dreem is free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
+    The dreem robots extension for Blender is licensed GPL-3.0-or-later.
+    Made by <a href="https://scramble.tools">Scramble Tools</a>.
+    Blender and Unitree are trademarks of their owners, who don't make or endorse dreem.
+    <a href="./#licence">Licence</a> · <a href="./#privacy">Privacy</a></p>
+</footer>
+
+</body>
+</html>
