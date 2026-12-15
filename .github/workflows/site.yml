@@ -13,8 +13,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   # A published release deploys the site again from main, the only branch Pages takes.
@@ -28,15 +26,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-  deploy:
+  build:
     if: github.event_name != 'release'
     runs-on: ubuntu-24.04
-    concurrency:
-      group: pages
-      cancel-in-progress: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
@@ -49,5 +44,20 @@ jobs:
           path: ${{ runner.temp }}/site
           # Keeps site/.well-known, which the upload otherwise drops.
           include-hidden-files: true
+
+  # A job of its own, so the upload is finished and listed before it looks for it.
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
