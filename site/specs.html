@@ -38,6 +38,7 @@
 <table class="spec"><tbody>
 <tr><th>Included</th><td>A humanoid with 46 actuators and dexterous hands, a 7-DOF arm, a dual-arm torso with 14 joints, and a quadruped with 12</td></tr>
 <tr><th>Robot files</th><td>OpenUSD, a folder per robot (see <a href="#formats">formats</a>). The robot on screen reloads when its files change.</td></tr>
+<tr><th>Blender</th><td>dreem comes with the dreem robots extension, for designing robots in Blender 4.2 or later. When dreem finds a Blender without it, it offers to install it there, and Settings, Robots installs it at any time.</td></tr>
 <tr><th>Import</th><td>A URDF for the links and joints, with an optional STEP assembly for the actuator housings, joint axes and sensor bodies, and an OBJ shell whose objects are named after the links</td></tr>
 <tr><th>Joints</th><td>Revolute, continuous, prismatic and fixed, with limits, and joints that follow others</td></tr>
 <tr><th>Actuators</th><td>Driving a joint directly, through cranks and rods, through a screw-driven rod, or through pull-pull cables crossing the joints on the way. Each joint is rated by its motors' torque at rest and, where they turn faster than it, by their torque-speed envelope.</td></tr>
@@ -118,7 +119,7 @@
 <tr><th>Linux</th><td><code>/usr/share/dreem</code> from the packages, or <code>usr/share/dreem</code> in the plain archive</td></tr>
 <tr><th>macOS</th><td><code>Contents/Resources/dreem</code> in <code>dreem.app</code></td></tr>
 <tr><th>Windows</th><td><code>share\dreem</code> in the install folder, which the installer puts in <code>C:\Program Files\dreem</code></td></tr>
-<tr><th>What's in it</th><td><code>robots</code>, a folder per robot; <code>objects</code>; <code>parts.toml</code>, the parts catalog; and <code>contents</code>, which lists what the release ships, so a robot a release drops goes away even when an update only adds and replaces files</td></tr>
+<tr><th>What's in it</th><td><code>robots</code>, a folder per robot; <code>objects</code>; <code>parts.toml</code>, the parts catalog; <code>blender</code>, the dreem robots extension for Blender; and <code>contents</code>, which lists what the release ships, so a robot a release drops goes away even when an update only adds and replaces files</td></tr>
 <tr><th>Another folder</th><td>Set <code>DREEM_DATA_DIR</code> to read the shipped data from another folder instead</td></tr>
 </tbody></table>
 
