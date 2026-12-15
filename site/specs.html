@@ -83,6 +83,7 @@
 </tbody></table>
 
 <h2 id="formats">Formats</h2>
+<p>The <a href="formats.html">file formats</a> page describes each robot and object file in detail, with every schema and property dreem adds, and the exchange folder other programs edit robots through.</p>
 <table class="spec"><tbody>
 <tr><th>Robots</th><td>OpenUSD. Each robot is a folder named after it, holding <code>&lt;name&gt;.usda</code>, the robot as text, and <code>&lt;name&gt;-geometry.usdc</code>, its shell meshes and their materials. Links and joints use the standard UsdPhysics schemas, so other USD tools can open, show and simulate the robot. Actuators, sensors, the network and safety groups use dreem's own schemas, which other tools keep and ignore. Lengths are in meters, Z is up and the robot faces +X.</td></tr>
 <tr><th>Robot import</th><td>A folder with a URDF for the links and joints, an OBJ shell whose objects are named after the links, and optionally a STEP assembly for the actuator housings, joint axes and sensor bodies</td></tr>

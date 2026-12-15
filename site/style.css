@@ -202,6 +202,9 @@ td a { white-space: nowrap; }
 .spec th { width: 190px; padding-inline-end: 20px; background: none; color: var(--on-surface-variant); font-weight: 600; }
 .spec tr:last-child th, .spec tr:last-child td { border-bottom: none; }
 .lede-left { color: var(--on-surface-variant); font-size: 18px; }
+pre { margin: 16px 0; padding: 14px 16px; border-radius: 12px; background: var(--surface-container-high); overflow-x: auto; font-size: 14px; line-height: 1.5; }
+pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: normal; }
+.table td:first-child code { white-space: nowrap; overflow-wrap: normal; }
 @media (max-width: 640px) {
   .spec, .spec tbody, .spec tr, .spec th, .spec td { display: block; width: auto; }
   .spec tr { padding: 0; border-bottom: 1px solid var(--outline-variant); }

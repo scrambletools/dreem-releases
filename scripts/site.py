@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-PAGES = ["index.html", "tour.html", "blender.html", "specs.html"]
+PAGES = ["index.html", "tour.html", "blender.html", "specs.html", "formats.html"]
 RELEASE_FILES = {
     "deb": r"dreem_{version}-1_(?P<arch>[^.]+)\.deb",
     "rpm": r"dreem-{version}-1\.(?P<arch>[^.]+)\.rpm",

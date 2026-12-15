@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dreem file formats</title>
+<meta name="description" content="dreem's robot and object files in detail: how each OpenUSD file is laid out, every schema and property dreem adds, and the exchange folder other programs edit robots through.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./"><img src="icon-32.png" srcset="icon-32.png 1x, icon-48.png 1.5x, icon-64.png 2x, icon-96.png 3x, icon-128.png 4x" alt="" width="32" height="32">dreem</a>
+  <nav>
+    <a href="./#features">Features</a>
+    <a href="./#download">Download</a>
+    <a href="tour.html">Tour</a>
+    <a href="specs.html" aria-current="page">Specs</a>
+    <a href="https://github.com/scrambletools/dreem-releases/releases">Releases</a>
+  </nav>
+</header>
+
+<main class="guide">
+<h1>File formats</h1>
+<p class="lede-left">dreem's robots and library objects are OpenUSD files. This page sets out how each file is laid out, every schema and property dreem adds where no standard schema fits, and the exchange folder that other programs, such as the Blender extension, edit robots through. The <a href="specs.html#formats">specifications</a> sum them up.</p>
+
+<nav class="contents" aria-label="Contents">
+  <ul>
+    <li><a href="#conventions">Conventions</a></li>
+    <li><a href="#robots">Robot files</a></li>
+    <li><a href="#robot-schemas">Robot schemas</a></li>
+    <li><a href="#objects">Object files</a></li>
+    <li><a href="#object-schemas">Object schemas</a></li>
+    <li><a href="#exchange">The exchange folder</a></li>
+    <li><a href="#format-numbers">Format numbers</a></li>
+  </ul>
+</nav>
+
+<h2 id="conventions">Conventions</h2>
+<ul>
+  <li>Every layer sets <code>metersPerUnit = 1</code>, <code>kilogramsPerUnit = 1</code> and <code>upAxis = "Z"</code>. A robot faces +X.</li>
+  <li>Lengths are meters, masses kilograms, torques N m and forces N. dreem's own attributes give angles in radians. UsdPhysics gives them in degrees, as its schemas define.</li>
+  <li>Bodies, joints, limits, drives, collision shapes and physics materials use the standard UsdPhysics schemas, so other USD tools can open, show and simulate dreem's files.</li>
+  <li>What no standard schema covers is in single-apply API schemas named <code>Dreem…API</code>, with their properties in the <code>dreem:</code> namespace. A tool that doesn't load dreem's schemas keeps these properties when it saves a file, and ignores them.</li>
+  <li>Each file gives the format it was written in, in its layer metadata. Robots and objects number their formats separately (see <a href="#format-numbers">format numbers</a>):</li>
+</ul>
+<pre><code>customLayerData = {
+    dictionary dreem = {
+        int format = 2
+    }
+}</code></pre>
+
+<h2 id="robots">Robot files</h2>
+
+<h3 id="robot-folder">A robot folder</h3>
+<p>A robot is a folder named by its slug: the robot's name in lower case, with a dash for each character other than a letter or digit. Your robots are in <code>robots</code> in your <a href="specs.html#your-folders">data folder</a>, or in the folder chosen under Settings, Storage. The robots dreem comes with are in its <a href="specs.html#shipped-data">shipped data</a>.</p>
+<div class="table"><table>
+<thead><tr><th>File</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;slug&gt;/&lt;slug&gt;.usda</code></td><td>The robot, as text: links, joints, actuators, sensors, the network, safety groups and linkages. Its default prim is <code>/Robot</code>.</td></tr>
+<tr><td><code>&lt;slug&gt;/&lt;slug&gt;-geometry.usdc</code></td><td>The shell, binary: its meshes, the lines the X-ray view draws, and their materials. The robot file names it as a sublayer.</td></tr>
+</tbody></table></div>
+<p>An edit to the robot rewrites only the robot file, so the geometry file changes only when the shell does.</p>
+
+<h3 id="robot-prims">What is where</h3>
+<div class="table"><table>
+<thead><tr><th>Prim</th><th>Type and schemas</th><th>Stands for</th></tr></thead>
+<tbody>
+<tr><td><code>/Robot</code></td><td>Xform, PhysicsArticulationRootAPI, DreemRobotAPI</td><td>The robot: its name, root link, and the order of its actuators, sensors and network nodes</td></tr>
+<tr><td><code>/Robot/&lt;link&gt;</code></td><td>Xform, PhysicsRigidBodyAPI</td><td>A link, placed where it sits at the zero pose</td></tr>
+<tr><td><code>/Robot/&lt;link&gt;/&lt;object&gt;</code></td><td>Xform referencing <code>/Shell/&lt;object&gt;</code></td><td>A shell object fixed to the link</td></tr>
+<tr><td><code>/Robot/&lt;link&gt;/Actuators/&lt;name&gt;</code></td><td>Xform, DreemActuatorAPI</td><td>An actuator: rotary or linear, its motor, its housing and the joints it drives</td></tr>
+<tr><td><code>/Robot/&lt;link&gt;/Sensors/&lt;name&gt;</code></td><td>Xform at the sensor frame, DreemSensorAPI</td><td>A sensor</td></tr>
+<tr><td><code>/Robot/&lt;link&gt;/Network/&lt;name&gt;</code></td><td>Xform, DreemNetworkNodeAPI</td><td>An onboard computer, a switch or an endpoint module</td></tr>
+<tr><td><code>/Robot/Joints/&lt;name&gt;</code></td><td>PhysicsRevoluteJoint, PhysicsPrismaticJoint or PhysicsFixedJoint, DreemJointAPI</td><td>A joint between two links</td></tr>
+<tr><td><code>/Robot/Network/&lt;from&gt;__&lt;to&gt;</code></td><td>DreemWireAPI</td><td>A wire</td></tr>
+<tr><td><code>/Robot/SafetyGroups/&lt;name&gt;</code></td><td>DreemSafetyGroupAPI</td><td>Joints that stop together</td></tr>
+<tr><td><code>/Robot/Linkages/&lt;name&gt;</code></td><td>Xform with DreemPushrodAPI, or DreemCableAPI</td><td>A crank and rod, or a cable drive</td></tr>
+<tr><td><code>/Robot/Materials/&lt;name&gt;</code></td><td>Material with a UsdPreviewSurface, DreemXrayAPI</td><td>A shell material, in the geometry layer</td></tr>
+<tr><td><code>/Shell/&lt;object&gt;</code></td><td>An abstract class holding a <code>Surface</code> Mesh and <code>Edges</code> BasisCurves</td><td>A shell object's mesh, in the geometry layer</td></tr>
+</tbody></table></div>
+<p>Links are children of <code>/Robot</code> side by side, each placed in the robot's frame where it sits with every joint at zero; the joints say how they hang together. The root link is the one <code>dreem:rootLink</code> names. Actuators, sensors and network nodes are listed in order by relationships on <code>/Robot</code>, and links and joints keep the order of their scopes.</p>
+
+<h3 id="names">Names</h3>
+<p>A name that is a valid USD identifier, and isn't one of the scope names above, becomes its prim's name as it is. Any other name becomes the nearest identifier followed by <code>_</code> and a short hash, and the prim keeps the original in <code>dreem:name</code>, applying DreemNameAPI. When two names would land on the same prim name, the later ones get <code>_2</code>, <code>_3</code> and so on. Relationships, such as an actuator's <code>dreem:drives</code>, point at prims, so a reader takes each element's name from its <code>dreem:name</code> where it has one, and from its prim's name where it doesn't.</p>
+
+<h3 id="joints">Joints</h3>
+<p>UsdPhysics keeps positions and angles as 32-bit floats, and angles in degrees, which can't hold a robot's numbers exactly. So DreemJointAPI keeps each joint's exact values, and the standard attributes are worked out from them when the file is written. On reading, an exact value counts only while it agrees with its standard attribute. When another tool has changed the standard attribute, the standard one wins.</p>
+<ul>
+  <li>A turning joint is a PhysicsRevoluteJoint, a sliding one a PhysicsPrismaticJoint, and a fixed one a PhysicsFixedJoint. <code>physics:body0</code> is the parent link and <code>physics:body1</code> the child.</li>
+  <li><code>physics:axis</code> is X, Y or Z when the joint's axis is one of them. Any other axis becomes X, with the joint frame turned to lie along it.</li>
+  <li><code>physics:localPos0</code> and <code>physics:localRot0</code> place the joint in the parent link at the zero pose. <code>physics:localPos1</code> is zero, and <code>physics:localRot1</code> holds the turn onto the axis.</li>
+  <li><code>physics:lowerLimit</code> and <code>physics:upperLimit</code> are degrees for a turning joint and meters for a sliding one. A joint that turns without limits has neither, and sets <code>dreem:continuous</code>.</li>
+  <li>A driven joint applies <code>PhysicsDriveAPI:angular</code> or <code>PhysicsDriveAPI:linear</code>, whose <code>maxForce</code> is its peak torque or force. Peak speed has no standard attribute, so it is only in <code>dreem:velocity</code>.</li>
+  <li>A joint that follows another through a linkage applies NewtonMimicAPI: <code>newton:mimicJoint</code> names the leader, <code>newton:mimicCoef1</code> is the multiplier and <code>newton:mimicCoef0</code> the offset, in each joint's own units.</li>
+</ul>
+
+<h3 id="parts-on-links">Actuators, sensors and the network</h3>
+<ul>
+  <li>An actuator's housing is a cylinder from <code>dreem:start</code> to <code>dreem:end</code>, the centers of its end faces, with <code>dreem:diameter</code>, in its link's frame. Xforms under the actuator bring in its housing's shell objects. A rotary actuator turns the joints it drives; with more than one, a linkage connects them, such as two motors working an ankle's pitch and roll through rods. A linear actuator slides its prismatic joints directly.</li>
+  <li><code>dreem:motor</code> and <code>dreem:part</code> name parts by their model number in the parts catalog, <code>parts.toml</code>, which rates a rotary motor in N m and rad/s and a linear actuator in N, m/s and stroke.</li>
+  <li>A sensor's Xform is placed at its measurement frame. <code>dreem:rpy</code> keeps that frame's turn exactly, and its body is a box given by <code>dreem:bodyCenter</code> and <code>dreem:bodySize</code> in the sensor frame.</li>
+  <li>A wire's <code>dreem:from</code> and <code>dreem:to</code> point at network nodes, actuators or sensors. With an Ethernet physical layer, or none named, it is a tsLAN link; with any other, such as SPI or I2S, it is a local bus from an endpoint module to a device without an endpoint of its own. A robot with no network gets one laid out by dreem.</li>
+  <li>A robot with no safety groups has its joints grouped by limb.</li>
+</ul>
+
+<h3 id="shell">The shell</h3>
+<p>Each shell object is a class prim, <code>/Shell/&lt;object&gt;</code>, in the geometry layer. Its points are meters in the robot's frame with every joint at zero. The links, actuators and linkages that own an object bring it in with a reference, under a transform that puts it back where it was modeled.</p>
+<ul>
+  <li><code>Surface</code> is a Mesh of triangles, with <code>subdivisionScheme = "none"</code> and vertex normals where they are known. It is bound to its material, or, when its faces use more than one, split into GeomSubsets of the <code>materialBind</code> family, each bound to one.</li>
+  <li><code>Edges</code> holds the lines the X-ray view draws as linear BasisCurves, one prim per material: <code>Edges</code>, <code>Edges_2</code> and so on.</li>
+  <li>Each material is a Material under <code>/Robot/Materials</code> with a UsdPreviewSurface shader, whose <code>inputs:diffuseColor</code> is the material's color, and DreemXrayAPI for its look in the X-ray view.</li>
+</ul>
+
+<h3 id="changes">Changes to a shipped robot</h3>
+<p>The robots dreem comes with stay as they shipped. When you edit one, your robots folder gets <code>&lt;slug&gt;/&lt;slug&gt;.usda</code> holding only what you changed: <code>over</code>s with the changed values, inactive prims for anything removed, and blocked attributes for values cleared. Its layer metadata names the shipped robot by slug, so the pair survives an install moving:</p>
+<pre><code>customLayerData = {
+    dictionary dreem = {
+        string base = "example-arm"
+        int format = 2
+    }
+}</code></pre>
+<p>Reading puts your changes over the shipped robot, so a later release's changes to anything you left alone still come through. A shipped robot's shell stays as it shipped. Settings, Storage marks each robot Shipped, Shipped with your changes, or Yours.</p>
+
+<h3 id="export">One file</h3>
+<p>For tools that want a single file, <code>dreem-mcp</code>'s <code>export_robot</code> writes any robot, a changed shipped robot included, as one layer holding everything, its shell too, as <code>.usda</code> or <code>.usdc</code>.</p>
+
+<h3 id="robot-example">An example</h3>
+<p>A link of the example arm, with its shell object and its actuator, and one of its joints, from <code>example-arm.usda</code>:</p>
+<pre><code>def Xform "shoulder_yaw_link" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+)
+{
+    double3 xformOp:rotateXYZ = (0, 0, 0)
+    double3 xformOp:translate = (0, 0, 0.144)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+
+    def Xform "shoulder_yaw_link" (
+        prepend references = &lt;/Shell/shoulder_yaw_link&gt;
+    )
+    {
+        double3 xformOp:rotateXYZ = (0, 0, 0)
+        double3 xformOp:translate = (0, 0, -0.144)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+    }
+
+    def Scope "Actuators"
+    {
+        def Xform "shoulder_yaw" (
+            prepend apiSchemas = ["DreemActuatorAPI"]
+        )
+        {
+            double dreem:diameter = 0.12544
+            string dreem:drive = "Harmonic-drive rotary PMSM"
+            rel dreem:drives = &lt;/Robot/Joints/shoulder_yaw_joint&gt;
+            double3 dreem:end = (0, 0, 0.0546)
+            string dreem:feedback = "Dual magnetic rotor + output encoders"
+            string dreem:label = "Shoulder Yaw"
+            string dreem:motor = "ACTILINK-JP17 (AJP-I-17-101)"
+            double3 dreem:start = (0, 0, -0.0546)
+
+            def Xform "shoulder_yaw" (
+                prepend references = &lt;/Shell/shoulder_yaw&gt;
+            )
+            {
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (0, 0, -0.144)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+    }
+}
+
+def PhysicsRevoluteJoint "shoulder_pitch_joint" (
+    prepend apiSchemas = ["DreemJointAPI", "PhysicsDriveAPI:angular"]
+)
+{
+    double3 dreem:axis = (0, 1, 0)
+    double dreem:effort = 66
+    double dreem:lowerLimit = -2.8
+    double3 dreem:rpy = (0, 0, 0)
+    double dreem:upperLimit = 2.8
+    double dreem:velocity = 4.82
+    double3 dreem:xyz = (0, 0, 0.175)
+    float drive:angular:physics:maxForce = 66
+    uniform token physics:axis = "Y"
+    rel physics:body0 = &lt;/Robot/shoulder_yaw_link&gt;
+    rel physics:body1 = &lt;/Robot/shoulder_pitch_link&gt;
+    point3f physics:localPos0 = (0, 0, 0.175)
+    point3f physics:localPos1 = (0, 0, 0)
+    quatf physics:localRot0 = (1, 0, 0, 0)
+    quatf physics:localRot1 = (1, 0, 0, 0)
+    float physics:lowerLimit = -160.42818
+    float physics:upperLimit = 160.42818
+}</code></pre>
+
+<h2 id="robot-schemas">Robot schemas</h2>
+<p>Every robot schema is a single-apply API schema of the <code>dreemRobot</code> library. A property with no fallback is left out when the robot has no value for it.</p>
+
+<h3 id="DreemRobotAPI">DreemRobotAPI</h3>
+<p>A robot, on its root prim beside PhysicsArticulationRootAPI. Its links are the child Xforms with PhysicsRigidBodyAPI, and its joints are in its <code>Joints</code> scope.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:name</code></td><td>string</td><td></td><td>The robot's name as people see it</td></tr>
+<tr><td><code>dreem:rootLink</code></td><td>rel</td><td></td><td>The link the kinematic tree starts from</td></tr>
+<tr><td><code>dreem:partsChosenToFit</code></td><td>bool</td><td>false</td><td>Its maker names no parts, so every part was chosen to fit</td></tr>
+<tr><td><code>dreem:actuators</code></td><td>rel</td><td></td><td>Every actuator, in order</td></tr>
+<tr><td><code>dreem:sensors</code></td><td>rel</td><td></td><td>Every sensor, in order</td></tr>
+<tr><td><code>dreem:networkNodes</code></td><td>rel</td><td></td><td>Every network node, in order</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemNameAPI">DreemNameAPI</h3>
+<p>An element whose name can't be its prim's name: one that isn't a USD identifier, such as a name with a space, or one whose prim name another element already took. Since robot format 2; format 1 files keep the name without applying this.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:name</code></td><td>string</td><td></td><td>The element's name in the robot, as people and tools see it</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemJointAPI">DreemJointAPI</h3>
+<p>A joint's exact values, on a UsdPhysics joint. See <a href="#joints">joints</a> for how they relate to the standard attributes.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:xyz</code></td><td>double3</td><td></td><td>The child link's origin in the parent link's frame at the zero pose, meters</td></tr>
+<tr><td><code>dreem:rpy</code></td><td>double3</td><td></td><td>Its fixed-axis roll, pitch and yaw there, radians</td></tr>
+<tr><td><code>dreem:axis</code></td><td>double3</td><td></td><td>The axis it turns about or slides along, in the child link's frame</td></tr>
+<tr><td><code>dreem:continuous</code></td><td>bool</td><td>false</td><td>It turns without limits</td></tr>
+<tr><td><code>dreem:lowerLimit</code></td><td>double</td><td></td><td>Lowest position, radians or meters</td></tr>
+<tr><td><code>dreem:upperLimit</code></td><td>double</td><td></td><td>Highest position, radians or meters</td></tr>
+<tr><td><code>dreem:effort</code></td><td>double</td><td></td><td>Peak torque or force, N m or N</td></tr>
+<tr><td><code>dreem:velocity</code></td><td>double</td><td></td><td>Peak speed, rad/s or m/s</td></tr>
+<tr><td><code>dreem:followMultiplier</code></td><td>double</td><td></td><td>For a joint that follows another: its position per unit of the leader's</td></tr>
+<tr><td><code>dreem:followOffset</code></td><td>double</td><td></td><td>For a joint that follows another: its position when the leader is at zero</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemActuatorAPI">DreemActuatorAPI</h3>
+<p>An actuator, on an Xform in its link's <code>Actuators</code> scope: a motor in a cylindrical housing fixed to the link, driving one joint, or more through a linkage. A linear actuator's housing is its body, along its rod. The Xforms under it bring in its housing's shell objects.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:kind</code></td><td>uniform token: <code>rotary</code>, <code>linear</code></td><td><code>rotary</code></td><td>How its output moves. A rotary actuator turns its joints, or works them through a crank, a cable spool or a pushrod's screw, and its part is rated in N m and rad/s. A linear one pushes its prismatic joints directly, and its part is rated in N and m/s. Since robot format 2, and written only when linear.</td></tr>
+<tr><td><code>dreem:motor</code></td><td>string</td><td></td><td>The motor's model number in the parts catalog, such as N7520-22.5, or a linear actuator's</td></tr>
+<tr><td><code>dreem:start</code></td><td>double3</td><td></td><td>The center of one end face of the housing, in the link frame, meters</td></tr>
+<tr><td><code>dreem:end</code></td><td>double3</td><td></td><td>The center of the other end face, in the link frame, meters</td></tr>
+<tr><td><code>dreem:diameter</code></td><td>double</td><td></td><td>The housing's diameter, meters</td></tr>
+<tr><td><code>dreem:drives</code></td><td>rel</td><td></td><td>The joints it drives</td></tr>
+<tr><td><code>dreem:label</code></td><td>string</td><td></td><td>A name to show for it</td></tr>
+<tr><td><code>dreem:drive</code></td><td>string</td><td></td><td>How it drives its joints, such as a two-stage planetary PMSM</td></tr>
+<tr><td><code>dreem:feedback</code></td><td>string</td><td></td><td>What it reports, such as rotor and output encoders</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemSensorAPI">DreemSensorAPI</h3>
+<p>A sensor, on an Xform in its link's <code>Sensors</code> scope, placed at its measurement frame.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:kind</code></td><td>token: <code>imu</code>, <code>camera</code>, <code>depth_camera</code>, <code>lidar</code>, <code>tactile</code>, <code>foot_contact</code>, <code>microphone</code>, <code>speaker</code>, <code>battery</code>, <code>compute</code>, <code>other</code></td><td></td><td>What it senses. <code>tactile</code> is a hand's touch array, <code>foot_contact</code> a sole pad or a foot's load cell, <code>battery</code> the pack and its management system, and <code>compute</code> an onboard computer.</td></tr>
+<tr><td><code>dreem:rpy</code></td><td>double3</td><td></td><td>The frame's fixed-axis roll, pitch and yaw in the link frame, radians, exactly</td></tr>
+<tr><td><code>dreem:bodyCenter</code></td><td>double3</td><td></td><td>The center of its body box in the sensor frame, meters</td></tr>
+<tr><td><code>dreem:bodySize</code></td><td>double3</td><td></td><td>The body box's full size, meters</td></tr>
+<tr><td><code>dreem:part</code></td><td>string</td><td></td><td>The fitted part's model number in the parts catalog</td></tr>
+<tr><td><code>dreem:label</code></td><td>string</td><td></td><td>A name to show for it</td></tr>
+<tr><td><code>dreem:section</code></td><td>string</td><td></td><td>Where on the robot it is, such as the left foot's heel</td></tr>
+<tr><td><code>dreem:capabilities</code></td><td>string</td><td></td><td>What it does, in a line</td></tr>
+<tr><td><code>dreem:interface</code></td><td>string</td><td></td><td>How it connects, in a line</td></tr>
+<tr><td><code>dreem:taxels</code></td><td>int</td><td></td><td>Sensing elements, for a touch array</td></tr>
+<tr><td><code>dreem:joints</code></td><td>rel</td><td></td><td>Joints whose load it reads. Left out, the joint that moves its link.</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemNetworkNodeAPI">DreemNetworkNodeAPI</h3>
+<p>A device of the robot's own network, on an Xform in its link's <code>Network</code> scope: an onboard computer, a TSN switch, or a tsLAN endpoint module.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:kind</code></td><td>token: <code>compute</code>, <code>switch</code>, <code>endpoint</code></td><td></td><td>What it is</td></tr>
+<tr><td><code>dreem:label</code></td><td>string</td><td></td><td>A name to show for it</td></tr>
+<tr><td><code>dreem:part</code></td><td>string</td><td></td><td>The fitted part's model number in the parts catalog</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemWireAPI">DreemWireAPI</h3>
+<p>A cable between two network nodes, actuators or sensors, on a prim in the robot's <code>Network</code> scope.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:from</code></td><td>rel</td><td></td><td>One end</td></tr>
+<tr><td><code>dreem:to</code></td><td>rel</td><td></td><td>The other end</td></tr>
+<tr><td><code>dreem:phy</code></td><td>string</td><td></td><td>Its physical layer, such as 100BASE-T1, SPI or I2S. Ethernet, or none named, makes it a tsLAN link; anything else is a local bus.</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemSafetyGroupAPI">DreemSafetyGroupAPI</h3>
+<p>Driven joints commanded and faulted together, on a prim in the robot's <code>SafetyGroups</code> scope.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:joints</code></td><td>rel</td><td></td><td>The joints in the group</td></tr>
+<tr><td><code>dreem:locomotion</code></td><td>bool</td><td>false</td><td>The group carries the robot's weight, so stopping it means falling. A fault in one locomotion group stops all of them.</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemPushrodAPI">DreemPushrodAPI</h3>
+<p>A crank and rod, on an Xform in the robot's <code>Linkages</code> scope: an actuator turns a crank whose rod pushes a joint's child link through a ball joint. The rod is cut to fit with every joint at zero, so the crank's angle follows from the joints' positions. With <code>dreem:screwLead</code>, the actuator instead turns a screw that sets the rod's length, <code>dreem:crankPin</code> is the rod's fixed pivot, and the housing swings with the rod. The Xforms under it bring in the rod's shell objects.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:actuator</code></td><td>rel</td><td></td><td>The actuator whose output turns the crank</td></tr>
+<tr><td><code>dreem:crankPin</code></td><td>double3</td><td></td><td>The crank pin at rest, in the actuator's link frame, meters</td></tr>
+<tr><td><code>dreem:joint</code></td><td>rel</td><td></td><td>The joint whose child link carries the ball joint</td></tr>
+<tr><td><code>dreem:anchor</code></td><td>double3</td><td></td><td>The ball joint, in that link's frame, meters</td></tr>
+<tr><td><code>dreem:screwLead</code></td><td>double</td><td></td><td>For a screw-driven rod: how far it lengthens per turn of its screw, meters</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemCableAPI">DreemCableAPI</h3>
+<p>A pull-pull cable, on a prim in the robot's <code>Linkages</code> scope: an actuator's spool works a joint's pulley both ways, as a tendon does. The cable crosses the joints on the way on their axes, so only its own joint turns the spool, by the ratio of pulley to spool.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:actuator</code></td><td>rel</td><td></td><td>The actuator whose output turns the spool</td></tr>
+<tr><td><code>dreem:joint</code></td><td>rel</td><td></td><td>The joint whose pulley the cable wraps</td></tr>
+<tr><td><code>dreem:spoolRadius</code></td><td>double</td><td></td><td>The spool's radius, meters</td></tr>
+<tr><td><code>dreem:pulleyRadius</code></td><td>double</td><td></td><td>The pulley's radius, meters: the cable's lever on the joint</td></tr>
+<tr><td><code>dreem:routeLinks</code></td><td>string[]</td><td></td><td>Where the cable runs, spool to pulley, for drawing: each point's link</td></tr>
+<tr><td><code>dreem:routePoints</code></td><td>double3[]</td><td></td><td>Each point in its link's frame, meters</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemXrayAPI">DreemXrayAPI</h3>
+<p>How a shell material looks in dreem's X-ray view, on a Material.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:xray:fill</code></td><td>float</td><td></td><td>How strongly its surfaces glow through in the X-ray view</td></tr>
+<tr><td><code>dreem:xray:rim</code></td><td>float</td><td></td><td>How strongly their rims glow</td></tr>
+<tr><td><code>dreem:xray:lineWeight</code></td><td>float</td><td></td><td>How heavy its lines are drawn</td></tr>
+</tbody></table></div>
+
+<h2 id="objects">Object files</h2>
+
+<h3 id="object-file">An object file</h3>
+<p>An object is <code>&lt;id&gt;.usda</code>, in <code>objects</code> in your <a href="specs.html#your-folders">data folder</a> or in dreem's <a href="specs.html#shipped-data">shipped data</a>. An object of yours with the same id as a shipped one is used in its place. An object made from a mesh keeps the mesh beside it in <code>&lt;id&gt;-geometry.usdc</code>, whose default prim is a Mesh, <code>/Look</code>. The object file's default prim is <code>/Object</code>, of kind <code>component</code>, in the object's own frame with its base at the bottom.</p>
+<div class="table"><table>
+<thead><tr><th>Prim</th><th>Type and schemas</th><th>Stands for</th></tr></thead>
+<tbody>
+<tr><td><code>/Object</code></td><td>Xform, PhysicsRigidBodyAPI, DreemObjectAPI, MaterialBindingAPI</td><td>The object, a rigid body. One fixed where it stands leaves out PhysicsRigidBodyAPI, which makes it a static collider.</td></tr>
+<tr><td><code>/Object/Material</code></td><td>Material, PhysicsMaterialAPI</td><td>Its density and friction, from what it is made of, and a UsdPreviewSurface shader, <code>Surface</code>, whose <code>inputs:diffuseColor</code> is its color in linear RGB</td></tr>
+<tr><td><code>/Object/Look</code></td><td>Mesh referencing <code>./&lt;id&gt;-geometry.usdc</code></td><td>The mesh it is drawn with, when it has one</td></tr>
+<tr><td><code>/Object/Piece&lt;n&gt;</code></td><td>Cube, Cylinder, Xform or Mesh, PhysicsCollisionAPI, DreemPieceAPI</td><td>A solid piece of its shape. When the object has a look, its pieces' purpose is <code>guide</code>, so viewers draw the mesh.</td></tr>
+<tr><td><code>/Object/&lt;part&gt;</code></td><td>Xform, PhysicsRigidBodyAPI</td><td>A part that moves on it, such as a drawer or a door, translated to where it sits shut</td></tr>
+<tr><td><code>/Object/&lt;part&gt;/Piece&lt;n&gt;</code></td><td>As the object's pieces</td><td>A piece of the part, in the part's frame</td></tr>
+<tr><td><code>/Object/&lt;part&gt;/Joint</code></td><td>PhysicsPrismaticJoint or PhysicsRevoluteJoint, PhysicsDriveAPI</td><td>The joint holding the part to the object</td></tr>
+</tbody></table></div>
+
+<h3 id="pieces">Pieces</h3>
+<p>dreem reads a block, disc or ring from its <code>dreem:</code> attributes, and a hull from its mesh's points. The standard shape beside them lets other tools show and simulate the same piece.</p>
+<div class="table"><table>
+<thead><tr><th>Piece</th><th>As written</th></tr></thead>
+<tbody>
+<tr><td>Block</td><td>A Cube of size 2, translated to its center and scaled by its half size along each axis</td></tr>
+<tr><td>Disc</td><td>A Cylinder along Z, with its radius and height, translated to its center</td></tr>
+<tr><td>Ring</td><td>An Xform holding 24 Cubes, <code>Wall0</code> to <code>Wall23</code>, standing round the wall, each turned about Z to face out and a little longer than its share, as dreem's physics builds a ring</td></tr>
+<tr><td>Hull</td><td>A Mesh of its convex hull, with PhysicsMeshCollisionAPI's <code>convexHull</code> approximation</td></tr>
+</tbody></table></div>
+
+<h3 id="object-parts">Parts that move</h3>
+<p>A part is a rigid body of its own, held to the object by one joint, <code>Joint</code>, under it. A drawer slides on a PhysicsPrismaticJoint and a door turns on a PhysicsRevoluteJoint.</p>
+<ul>
+  <li><code>physics:body0</code> is <code>/Object</code> and <code>physics:body1</code> the part.</li>
+  <li><code>physics:axis</code> is X, Y or Z, in the object's frame.</li>
+  <li><code>physics:localPos0</code> is the joint's anchor in the object's frame, and <code>physics:localPos1</code> the same point in the part's frame. The two must meet. The joint frames are not turned: dreem refuses a joint whose <code>physics:localRot0</code> or <code>physics:localRot1</code> is anything but the identity.</li>
+  <li>Both limits are required: meters for a slide, degrees for a hinge. The part sits shut at zero, so a drawer that pulls out 22 cm toward −X slides from −0.22 to 0.</li>
+  <li>A force drive, <code>drive:linear</code> or <code>drive:angular</code>, with a target velocity of 0 and a damping that slows the part while nothing holds it.</li>
+  <li><code>physics:collisionEnabled</code> is off, so a part doesn't collide with the object it hangs on.</li>
+  <li>A part may have any identifier for a name except <code>Material</code>, <code>Look</code>, or one starting with <code>Piece</code>, and no two parts of an object share one.</li>
+</ul>
+
+<h3 id="materials">What it's made of</h3>
+<div class="table"><table>
+<thead><tr><th><code>dreem:madeOf</code></th><th>Density (kg/m³)</th><th>Friction, static and dynamic</th></tr></thead>
+<tbody>
+<tr><td><code>wood</code></td><td>700</td><td>0.8</td></tr>
+<tr><td><code>plastic</code></td><td>900</td><td>0.8</td></tr>
+<tr><td><code>ceramic</code></td><td>2300</td><td>0.7</td></tr>
+<tr><td><code>metal</code>, as aluminium</td><td>2700</td><td>0.5</td></tr>
+<tr><td><code>rubber</code></td><td>1100</td><td>1.0</td></tr>
+</tbody></table></div>
+
+<h3 id="colors">Colors</h3>
+<p>Each color as dreem's solid views draw it, in sRGB. The material's <code>inputs:diffuseColor</code> holds the same color in linear RGB.</p>
+<div class="table"><table>
+<thead><tr><th><code>dreem:color</code></th><th>Red, green, blue</th></tr></thead>
+<tbody>
+<tr><td><code>grey</code></td><td>0.66, 0.68, 0.72</td></tr>
+<tr><td><code>slate</code></td><td>0.58, 0.64, 0.76</td></tr>
+<tr><td><code>amber</code></td><td>0.86, 0.68, 0.30</td></tr>
+<tr><td><code>orange</code></td><td>0.88, 0.52, 0.26</td></tr>
+<tr><td><code>red</code></td><td>0.86, 0.26, 0.28</td></tr>
+<tr><td><code>green</code></td><td>0.30, 0.64, 0.38</td></tr>
+<tr><td><code>yellow</code></td><td>0.94, 0.80, 0.16</td></tr>
+</tbody></table></div>
+
+<h3 id="object-example">An example</h3>
+<p>The start of the mug, and the top drawer's joint in the drawer cabinet:</p>
+<pre><code>#usda 1.0
+(
+    customLayerData = {
+        dictionary dreem = {
+            int format = 1
+        }
+    }
+    defaultPrim = "Object"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Object" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "DreemObjectAPI", "MaterialBindingAPI"]
+    kind = "component"
+)
+{
+    custom uniform token dreem:color = "orange"
+    custom uniform float dreem:liquidDepth = 0
+    custom uniform token dreem:madeOf = "ceramic"
+    custom uniform string dreem:name = "Mug"
+    rel material:binding = &lt;/Object/Material&gt;
+
+    def Material "Material" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        token outputs:surface.connect = &lt;/Object/Material/Surface.outputs:surface&gt;
+        float physics:density = 2300
+        float physics:dynamicFriction = 0.7
+        float physics:staticFriction = 0.7
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.7484142, 0.23302203, 0.05497173)
+            token outputs:surface
+        }
+    }
+
+    def Cylinder "Piece0" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "DreemPieceAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        custom uniform float3 dreem:center = (0, 0, 0.003)
+        custom uniform float dreem:halfHeight = 0.003
+        custom uniform token dreem:piece = "disc"
+        custom uniform float dreem:radius = 0.04
+        double height = 0.006
+        double radius = 0.04
+        double3 xformOp:translate = (0, 0, 0.003)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    …
+}</code></pre>
+<pre><code>def PhysicsPrismaticJoint "Joint" (
+    prepend apiSchemas = ["PhysicsDriveAPI:linear"]
+)
+{
+    float drive:linear:physics:damping = 4
+    float drive:linear:physics:targetVelocity = 0
+    uniform token drive:linear:physics:type = "force"
+    uniform token physics:axis = "X"
+    prepend rel physics:body0 = &lt;/Object&gt;
+    prepend rel physics:body1 = &lt;/Object/TopDrawer&gt;
+    bool physics:collisionEnabled = 0
+    point3f physics:localPos0 = (-0.15, 0, 0.261)
+    point3f physics:localPos1 = (0, 0, 0)
+    float physics:lowerLimit = -0.22
+    float physics:upperLimit = 0
+}</code></pre>
+
+<h2 id="object-schemas">Object schemas</h2>
+<p>The object schemas are single-apply API schemas of the <code>dreemObject</code> library. Their properties are uniform.</p>
+
+<h3 id="DreemObjectAPI">DreemObjectAPI</h3>
+<p>An object, on its root prim. The density and friction on its material's PhysicsMaterialAPI, and the color of its UsdPreviewSurface, are written from <code>dreem:madeOf</code> and <code>dreem:color</code>.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:name</code></td><td>string</td><td></td><td>The object's name as people see it. Required.</td></tr>
+<tr><td><code>dreem:madeOf</code></td><td>token: <code>wood</code>, <code>plastic</code>, <code>ceramic</code>, <code>metal</code>, <code>rubber</code></td><td></td><td>What it is made of, which sets its density and friction. Required.</td></tr>
+<tr><td><code>dreem:color</code></td><td>token: <code>grey</code>, <code>slate</code>, <code>amber</code>, <code>orange</code>, <code>red</code>, <code>green</code>, <code>yellow</code></td><td></td><td>Its color, one of dreem's. Required.</td></tr>
+<tr><td><code>dreem:liquidDepth</code></td><td>float</td><td>0</td><td>How deep a liquid it starts with, inside its ring wall, meters</td></tr>
+<tr><td><code>dreem:standsOn</code></td><td>token: <code>table</code>, <code>floor</code></td><td><code>table</code></td><td>What it is put on: the table's top, or the floor beside the table. Written only for the floor.</td></tr>
+</tbody></table></div>
+
+<h3 id="DreemPieceAPI">DreemPieceAPI</h3>
+<p>One solid piece of an object's shape, on a child of its root prim or of a part's. See <a href="#pieces">pieces</a> for the standard shape each is written as.</p>
+<div class="table"><table>
+<thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>dreem:piece</code></td><td>token: <code>block</code>, <code>disc</code>, <code>ring</code>, <code>hull</code></td><td></td><td>Which kind of piece it is</td></tr>
+<tr><td><code>dreem:center</code></td><td>float3</td><td></td><td>A block's, disc's or ring's center in the object's frame, or its part's, meters</td></tr>
+<tr><td><code>dreem:half</code></td><td>float3</td><td></td><td>A block's half size along each axis, meters</td></tr>
+<tr><td><code>dreem:radius</code></td><td>float</td><td></td><td>A disc's radius, or the outside radius of a ring's wall, meters</td></tr>
+<tr><td><code>dreem:wall</code></td><td>float</td><td></td><td>How thick a ring's wall is, meters</td></tr>
+<tr><td><code>dreem:halfHeight</code></td><td>float</td><td></td><td>Half a disc's or ring's height, meters</td></tr>
+</tbody></table></div>
+
+<h2 id="exchange">The exchange folder</h2>
+<p>A program can edit a robot without reading OpenUSD. <code>dreem-mcp</code> pulls the robot into an exchange folder as JSON and OBJ, the program edits those, and <code>dreem-mcp</code> pushes the folder back into the robot's files. The Blender extension works this way.</p>
+
+<h3 id="exchange-commands">Pulling and pushing</h3>
+<pre><code>dreem-mcp pull &lt;robot file&gt; &lt;folder&gt;
+dreem-mcp push &lt;folder&gt; &lt;robot file&gt; [--robots-dir &lt;folder&gt;]</code></pre>
+<ul>
+  <li>The robot file is a robot's <code>&lt;slug&gt;.usda</code>.</li>
+  <li><code>pull</code> makes the folder if it isn't there and writes <code>robot.json</code> and <code>shell.obj</code> into it, over any already there.</li>
+  <li><code>push</code> saves the folder over the robot. <code>--robots-dir</code> says where changes to a shipped robot go. Left out, they go to dreem's robots folder, the one Settings, Storage chooses.</li>
+  <li>On success each prints one line of JSON and exits with 0. When it refuses, it says why on standard error and exits with 1. Wrong arguments exit with 2.</li>
+  <li><code>dreem-mcp</code> comes with dreem: <code>/usr/bin/dreem-mcp</code> on Linux, <code>bin\dreem-mcp.exe</code> in dreem's install folder on Windows, and <code>dreem.app/Contents/MacOS/dreem-mcp</code> on macOS. Run with no command, it is an MCP server for editing robots.</li>
+</ul>
+<div class="table"><table>
+<thead><tr><th>Report key</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>robot_file</code></td><td>Where the robot is now. Pushing changes to a shipped robot puts them in the robots folder.</td></tr>
+<tr><td><code>fingerprint</code></td><td>The robot's fingerprint as pulled or saved, for the next push</td></tr>
+<tr><td><code>shell_written</code></td><td>How many shell objects came from <code>shell.obj</code></td></tr>
+<tr><td><code>shell_kept</code></td><td>How many kept the geometry the robot already had</td></tr>
+</tbody></table></div>
+
+<h3 id="robot-json">robot.json</h3>
+<p>UTF-8 JSON. JSON has no infinity, so a limit with no bound is <code>null</code>: in <code>lower</code> it means no lower limit, and in <code>upper</code>, <code>effort</code> or <code>velocity</code> none above. Any other <code>null</code> reads as if the key were left out. Lengths are meters and angles radians, as in the robot schemas.</p>
+<div class="table"><table>
+<thead><tr><th>Key</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>exchange</code></td><td>The exchange format, 1. A push refuses any other, saying which side to update.</td></tr>
+<tr><td><code>robot_file</code></td><td>The robot file it was pulled from, for reference. A push takes the robot file from its command line.</td></tr>
+<tr><td><code>fingerprint</code></td><td>A digest of the robot and its shell as pulled, 16 hexadecimal digits. Leave it as it is: a push refuses when the robot file has changed since, so edits made elsewhere meanwhile aren't lost.</td></tr>
+<tr><td><code>robot</code></td><td><a href="#exchange-robot">The robot</a></td></tr>
+<tr><td><code>shell</code></td><td>The shell's <code>materials</code> and <code>objects</code> (<a href="#exchange-shell">below</a>)</td></tr>
+</tbody></table></div>
+
+<h3 id="exchange-robot">The robot</h3>
+<p>A key marked optional may be left out.</p>
+<div class="table"><table>
+<thead><tr><th>Key</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>format</code></td><td>The robot format, 2</td></tr>
+<tr><td><code>name</code></td><td>The robot's name as people see it</td></tr>
+<tr><td><code>root_link</code></td><td>The link the tree starts from</td></tr>
+<tr><td><code>root_origin</code></td><td><code>[x, y, z]</code>: where the root link sits at the zero pose, with a standing robot's soles at z = 0</td></tr>
+<tr><td><code>links</code></td><td>Its links, in order</td></tr>
+<tr><td><code>joints</code></td><td>Its joints, in order</td></tr>
+<tr><td><code>actuators</code></td><td>Its actuators, in order</td></tr>
+<tr><td><code>sensors</code></td><td>Its sensors, in order</td></tr>
+<tr><td><code>pushrods</code></td><td>Optional: its cranks and rods</td></tr>
+<tr><td><code>cables</code></td><td>Optional: its cable drives</td></tr>
+<tr><td><code>groups</code></td><td>Optional: its safety groups. Left out, joints are grouped by limb.</td></tr>
+<tr><td><code>parts_chosen_to_fit</code></td><td>Optional: <code>true</code> when its maker names no parts</td></tr>
+<tr><td><code>network</code></td><td>Optional: <code>nodes</code> and <code>wires</code>. Left out, dreem lays a network out.</td></tr>
+<tr><td><code>shell</code></td><td>Where the shell is kept, as pulled: <code>obj</code> and <code>unit_scale</code>. Leave it as it is.</td></tr>
+</tbody></table></div>
+
+<div class="table"><table>
+<thead><tr><th>Element</th><th>Keys</th></tr></thead>
+<tbody>
+<tr><td>Link</td><td><code>name</code>; optional <code>shell_objects</code>, the names of the shell objects fixed to it</td></tr>
+<tr><td>Joint</td><td><code>name</code>; <code>kind</code>: <code>revolute</code>, <code>continuous</code>, <code>prismatic</code> or <code>fixed</code>; <code>parent</code> and <code>child</code>, link names; <code>xyz</code> and <code>rpy</code>, the child's frame in the parent's at zero; <code>axis</code>, in the child's frame, <code>[1, 0, 0]</code> when left out; optional <code>limits</code>: <code>lower</code>, <code>upper</code>, <code>effort</code> and <code>velocity</code>; optional <code>follows</code>: <code>joint</code>, <code>multiplier</code> and <code>offset</code>, its position being the multiplier times the leader's plus the offset</td></tr>
+<tr><td>Actuator</td><td><code>name</code>; optional <code>kind</code>, <code>linear</code> (left out for rotary); <code>motor</code>; <code>link</code>; <code>start</code>, <code>end</code> and <code>diameter</code>, its housing in the link's frame; <code>drives</code>, joint names; optional <code>label</code>, <code>drive</code>, <code>feedback</code> and <code>shell_objects</code></td></tr>
+<tr><td>Sensor</td><td><code>name</code>; <code>kind</code>, one of the <a href="#DreemSensorAPI">sensor kinds</a>; <code>link</code>; <code>xyz</code> and <code>rpy</code>, its measurement frame in the link's; optional <code>body_center</code>, <code>body_size</code>, <code>part</code>, <code>label</code>, <code>section</code>, <code>capabilities</code>, <code>interface</code>, <code>taxels</code> and <code>joints</code></td></tr>
+<tr><td>Pushrod</td><td><code>name</code>; <code>actuator</code>; <code>crank_pin</code>; <code>joint</code>; <code>anchor</code>; optional <code>screw_lead</code> and <code>shell_objects</code></td></tr>
+<tr><td>Cable</td><td><code>name</code>; <code>actuator</code>; <code>joint</code>; <code>spool_radius</code>; <code>pulley_radius</code>; optional <code>route</code>, points from spool to pulley, each <code>{"link", "xyz"}</code></td></tr>
+<tr><td>Safety group</td><td><code>name</code>; <code>joints</code>; optional <code>locomotion</code></td></tr>
+<tr><td>Network node</td><td><code>name</code>; <code>kind</code>: <code>compute</code>, <code>switch</code> or <code>endpoint</code>; <code>link</code>; <code>xyz</code>, in the link's frame; optional <code>label</code> and <code>part</code></td></tr>
+<tr><td>Wire</td><td><code>from</code> and <code>to</code>, names of network nodes, actuators or sensors; optional <code>phy</code></td></tr>
+</tbody></table></div>
+<p>Each key holds what the matching <a href="#robot-schemas">robot schema</a> property does: <code>root_link</code> is <code>dreem:rootLink</code>, <code>crank_pin</code> is <code>dreem:crankPin</code>, and a joint's <code>limits</code> and <code>follows</code> are DreemJointAPI's limits, effort, velocity and follow values. Elements refer to each other by name. A push checks the whole robot as every edit in dreem is checked, and saves nothing when it fails.</p>
+
+<h3 id="exchange-shell">The shell</h3>
+<div class="table"><table>
+<thead><tr><th>Key</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>materials</code></td><td>Each material: <code>name</code>; <code>color</code>, <code>[red, green, blue]</code> from 0 to 1, as its <code>inputs:diffuseColor</code> holds it; optional <code>xray_fill</code>, <code>xray_rim</code> and <code>xray_line_weight</code></td></tr>
+<tr><td><code>objects</code></td><td>Each shell object, in order: <code>name</code>, and optionally <code>keep</code></td></tr>
+</tbody></table></div>
+<p>An object with <code>keep</code> takes the geometry of the robot's own shell object of that name, so <code>shell.obj</code> needn't hold it, and it can be renamed this way without sending its geometry. Any other object's geometry comes from the <code>shell.obj</code> object of the same name. No two objects may share a name, and an object in <code>shell.obj</code> that <code>objects</code> doesn't list is left out.</p>
+
+<h3 id="shell-obj">shell.obj</h3>
+<p>Wavefront OBJ text, with no MTL file: the materials are <code>robot.json</code>'s, named by <code>usemtl</code>.</p>
+<div class="table"><table>
+<thead><tr><th>Line</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>o &lt;name&gt;</code></td><td>Starts an object, named as in <code>robot.json</code>. <code>g</code> works too.</td></tr>
+<tr><td><code>v x y z</code></td><td>A position, meters, in the robot's frame with every joint at zero. A pull writes each one exactly as stored.</td></tr>
+<tr><td><code>vn x y z</code></td><td>A normal. A pull writes one for each position where the robot has them, and a push keeps an object's normals only when every face corner gives one.</td></tr>
+<tr><td><code>usemtl &lt;material&gt;</code></td><td>The material of the faces and lines after it, one of <code>robot.json</code>'s</td></tr>
+<tr><td><code>f</code></td><td>A face. A pull writes triangles as <code>f 1//1 2//2 3//3</code>. A push splits larger polygons into fans of triangles and ignores texture coordinates.</td></tr>
+<tr><td><code>l</code></td><td>A line the X-ray view draws. A push splits a polyline into its segments.</td></tr>
+</tbody></table></div>
+
+<h3 id="pushing">What a push does</h3>
+<ol>
+  <li>It refuses an exchange format other than 1, and a robot still in dreem 0.1.0's TOML. dreem converts those when it starts.</li>
+  <li>It refuses when the robot file's fingerprint no longer matches the one in <code>robot.json</code>, saying to open the robot again and redo the edits there.</li>
+  <li>It builds the shell from <code>robot.json</code> and <code>shell.obj</code> and checks the robot. A shell material a kept object uses must still be among <code>robot.json</code>'s materials.</li>
+  <li>For a robot of yours, it rewrites the robot file, and the geometry file only when the shell changed.</li>
+  <li>For a robot dreem ships, or your changes to one, it saves the changes as a <a href="#changes">layer over the shipped robot</a>, as any edit in dreem does. A shipped robot keeps the shell it shipped with, so a push that changes the shell is refused. To change its shell, make a robot of your own from it.</li>
+  <li>It reads the robot back and prints the report, with the new fingerprint for the next push.</li>
+</ol>
+
+<h3 id="exchange-example">An example</h3>
+<p>The start of the example arm's exchange folder, shortened:</p>
+<pre><code>{
+  "exchange": 1,
+  "fingerprint": "2c5c39ae66514726",
+  "robot": {
+    "actuators": [
+      {
+        "diameter": 0.12544,
+        "drive": "Harmonic-drive rotary PMSM",
+        "drives": ["shoulder_yaw_joint"],
+        "end": [0.0, 0.0, 0.0546],
+        "feedback": "Dual magnetic rotor + output encoders",
+        "label": "Shoulder Yaw",
+        "link": "shoulder_yaw_link",
+        "motor": "ACTILINK-JP17 (AJP-I-17-101)",
+        "name": "shoulder_yaw",
+        "shell_objects": ["shoulder_yaw"],
+        "start": [0.0, 0.0, -0.0546]
+      },
+      …
+    ],
+    "format": 2,
+    "joints": [
+      {
+        "axis": [0.0, 1.0, 0.0],
+        "child": "shoulder_pitch_link",
+        "kind": "revolute",
+        "limits": {"effort": 66.0, "lower": -2.8, "upper": 2.8, "velocity": 4.82},
+        "name": "shoulder_pitch_joint",
+        "parent": "shoulder_yaw_link",
+        "rpy": [0.0, 0.0, 0.0],
+        "xyz": [0.0, 0.0, 0.175]
+      },
+      …
+    ],
+    "links": [{"name": "base_link", "shell_objects": ["base_link"]}, …],
+    "name": "Example Arm",
+    "root_link": "base_link",
+    "root_origin": [0.0, 0.0, 0.0],
+    …
+  },
+  "robot_file": "…/example-arm/example-arm.usda",
+  "shell": {
+    "materials": [
+      {
+        "color": [0.66, 0.68, 0.72],
+        "name": "surface_060_358",
+        "xray_fill": 0.06,
+        "xray_rim": 0.357
+      },
+      …
+    ],
+    "objects": [{"name": "base_link"}, {"name": "shoulder_yaw_link"}, …]
+  }
+}</code></pre>
+<pre><code>o base_link
+v 0 0 0.032
+v 0.0854 0.0854 0.032
+v 0.0854 -0.0854 0.032
+…
+vn 0 0 -1
+…
+usemtl surface_060_358
+f 1//1 2//2 3//3
+…</code></pre>
+
+<h2 id="format-numbers">Format numbers</h2>
+<p>Robots, objects and the exchange folder each have a format number. A robot or object format goes up with any change to its schemas: a new schema, property or allowed token, or a changed meaning. An addition counts too, since a program that doesn't know a property drops it when it saves the file again. A schema whose meaning changes takes USD's version suffix, such as <code>DreemActuatorAPI_1</code>.</p>
+<p>A newer dreem reads every older format, upgrading a file one step at a time as it loads it. An older dreem says when a file needs a newer one, such as "This robot needs a newer dreem: it uses robot format 2, and this version reads up to 1."</p>
+<div class="table"><table>
+<thead><tr><th>Robot format</th><th>Since</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>December 2026</td><td>The first OpenUSD robot files: everything on this page but what format 2 added</td></tr>
+<tr><td>2</td><td>December 2026</td><td><code>dreem:kind</code> on DreemActuatorAPI, for linear actuators; format 1 files read as all rotary. DreemNameAPI on every prim that keeps its element's name in <code>dreem:name</code>, which format 1 wrote without declaring it.</td></tr>
+</tbody></table></div>
+<p>dreem writes every robot in the newest robot format.</p>
+<div class="table"><table>
+<thead><tr><th>Object format</th><th>Since</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>December 2026</td><td>The first OpenUSD objects: a rigid body of pieces, what it is made of, its color, a liquid and a mesh to draw</td></tr>
+<tr><td>2</td><td>December 2026</td><td>Parts that move, standing on the floor, and being fixed where it stands</td></tr>
+</tbody></table></div>
+<p>dreem writes an object in the oldest object format that holds it, so an object with no parts, on the table and free to move, stays format 1.</p>
+<div class="table"><table>
+<thead><tr><th>Exchange format</th><th>Since</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>December 2026</td><td><code>robot.json</code> and <code>shell.obj</code>, as above</td></tr>
+</tbody></table></div>
+</main>
+
+<footer>
+  <p>dreem is free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
+    Made by <a href="https://scramble.tools">Scramble Tools</a>.
+    NVIDIA, GR00T, Unitree, Google, Gemini and Meta Quest are trademarks of their owners, who don't make or endorse dreem.
+    <a href="./#licence">Licence</a> · <a href="./#privacy">Privacy</a></p>
+</footer>
+
+</body>
+</html>
