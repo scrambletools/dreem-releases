@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dreem specifications</title>
-<meta name="description" content="What dreem runs on, the robots it simulates, its physics, teleoperation and policy control, and where it keeps its files.">
+<meta name="description" content="What dreem runs on, the robots it simulates, its physics, teleoperation and policy control, the file formats it reads and writes, and where it keeps its data.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -37,7 +37,7 @@
 <h2 id="robots">Robots</h2>
 <table class="spec"><tbody>
 <tr><th>Included</th><td>A humanoid with 46 actuators and dexterous hands, a 7-DOF arm, a dual-arm torso with 14 joints, and a quadruped with 12</td></tr>
-<tr><th>Robot files</th><td>TOML, with OBJ shells for the body. The robot on screen reloads when its file, its shell or the shell's materials change.</td></tr>
+<tr><th>Robot files</th><td>OpenUSD, a folder per robot (see <a href="#formats">formats</a>). The robot on screen reloads when its files change.</td></tr>
 <tr><th>Import</th><td>A URDF for the links and joints, with an optional STEP assembly for the actuator housings, joint axes and sensor bodies, and an OBJ shell whose objects are named after the links</td></tr>
 <tr><th>Joints</th><td>Revolute, continuous, prismatic and fixed, with limits, and joints that follow others</td></tr>
 <tr><th>Actuators</th><td>Driving a joint directly, through cranks and rods, through a screw-driven rod, or through pull-pull cables crossing the joints on the way. Each joint is rated by its motors' torque at rest and, where they turn faster than it, by their torque-speed envelope.</td></tr>
@@ -81,12 +81,45 @@
 <tr><th>Gemini Robotics ER 2 (experimental)</th><td>Google's API, with your key in <code>GEMINI_API_KEY</code>. It plans with three tools: move a hand to a point in the picture, raise or lower a hand, open or close a hand. Google bills each call.</td></tr>
 </tbody></table>
 
-<h2 id="files">Settings and files</h2>
+<h2 id="formats">Formats</h2>
 <table class="spec"><tbody>
-<tr><th>Settings</th><td><code>~/.config/dreem.toml</code></td></tr>
-<tr><th>Robots</th><td><code>~/.local/share/dreem/robots</code>, or a folder chosen under Settings, Storage</td></tr>
-<tr><th>Objects</th><td><code>~/.local/share/dreem/objects</code></td></tr>
-<tr><th>Teleoperation</th><td><code>~/.local/share/dreem/teleop</code>: the certificate, the recordings and a trace of what the headset asked for</td></tr>
+<tr><th>Robots</th><td>OpenUSD. Each robot is a folder named after it, holding <code>&lt;name&gt;.usda</code>, the robot as text, and <code>&lt;name&gt;-geometry.usdc</code>, its shell meshes and their materials. Links and joints use the standard UsdPhysics schemas, so other USD tools can open, show and simulate the robot. Actuators, sensors, the network and safety groups use dreem's own schemas, which other tools keep and ignore. Lengths are in meters, Z is up and the robot faces +X.</td></tr>
+<tr><th>Robot import</th><td>A folder with a URDF for the links and joints, an OBJ shell whose objects are named after the links, and optionally a STEP assembly for the actuator housings, joint axes and sensor bodies</td></tr>
+<tr><th>Robot export</th><td>The whole robot and its shell as one OpenUSD file, <code>.usda</code> or <code>.usdc</code>, for tools that want a single file. <code>dreem-mcp</code>, the MCP server for editing robots that comes with dreem, writes it.</td></tr>
+<tr><th>Objects</th><td>OpenUSD, <code>&lt;name&gt;.usda</code>, with UsdPhysics for the body and dreem's object schema for what it's made of, its color, its solid pieces, and whether it stands on the table or the floor. Parts such as drawers and doors are bodies of their own, each sliding or turning on a joint between two stops, and an object can be fixed where it stands. An object made from a mesh keeps the mesh beside it in <code>&lt;name&gt;-geometry.usdc</code>.</td></tr>
+<tr><th>Object import</th><td>OBJ and STL meshes</td></tr>
+<tr><th>Parts catalog</th><td><code>parts.toml</code>, in TOML: the real parts behind the actuators and sensors, with their datasheet ratings</td></tr>
+<tr><th>Settings</th><td><code>dreem.toml</code>, in TOML, which you can edit by hand while dreem is closed</td></tr>
+<tr><th>Recordings</th><td>JSON lines, a file per teleoperation recording</td></tr>
+<tr><th>Format numbers</th><td>Each robot and object file names the format it was written in: robots are format 2, and objects are format 1, or 2 when they use parts, the floor or fixing. A newer dreem reads older files, and an older one says when a file needs a newer dreem.</td></tr>
+<tr><th>Files from dreem 0.1.0</th><td>Its TOML robot and object files are converted to OpenUSD when dreem starts, and the originals move to <code>toml-originals</code> beside them.</td></tr>
+</tbody></table>
+
+<h2 id="files">Where dreem keeps its data</h2>
+<p>dreem keeps your files apart from the data it comes with. An update replaces what dreem ships and leaves your settings, robots, objects and recordings alone.</p>
+
+<h3 id="your-folders">Your folders</h3>
+<table class="spec"><tbody>
+<tr><th>Linux</th><td>Settings in <code>~/.config/dreem.toml</code> and data in <code>~/.local/share/dreem</code>, or under <code>$XDG_CONFIG_HOME</code> and <code>$XDG_DATA_HOME</code> where those are set</td></tr>
+<tr><th>macOS</th><td>Settings and data in <code>~/Library/Application Support/dreem</code></td></tr>
+<tr><th>Windows</th><td>Settings and data in <code>%APPDATA%\dreem</code></td></tr>
+</tbody></table>
+
+<h3 id="data-folder">In your data folder</h3>
+<table class="spec"><tbody>
+<tr><th><code>robots</code></th><td>A folder per robot, unless you choose another robots folder under Settings, Storage. When you change a robot that comes with dreem, only your changes are saved here, as a layer over the shipped robot, so a later release's fixes to it still come through.</td></tr>
+<tr><th><code>objects</code></th><td>Your own objects. One with the same name as a shipped object is used in its place.</td></tr>
+<tr><th><code>teleop</code></th><td>The headset connection's self-signed certificate and key, <code>cert.der</code> and <code>key.der</code>, with the key readable only by you where the system has file permissions. <code>names.txt</code> lists the names and addresses the certificate covers. While a headset drives the robot, <code>trace.jsonl</code> gets a line every tenth of a second of how the robot's hands stand against yours. It starts afresh each time, keeps the one before as <code>trace.previous.jsonl</code> and stops at 50 MB.</td></tr>
+<tr><th><code>teleop/recordings</code></th><td>A file per recording, named for when it started in UTC, such as <code>teleop-2026-12-14-193000.jsonl</code></td></tr>
+</tbody></table>
+
+<h3 id="shipped-data">Data that comes with dreem</h3>
+<table class="spec"><tbody>
+<tr><th>Linux</th><td><code>/usr/share/dreem</code> from the packages, or <code>usr/share/dreem</code> in the plain archive</td></tr>
+<tr><th>macOS</th><td><code>Contents/Resources/dreem</code> in <code>dreem.app</code></td></tr>
+<tr><th>Windows</th><td><code>share\dreem</code> in the install folder, which the installer puts in <code>C:\Program Files\dreem</code></td></tr>
+<tr><th>What's in it</th><td><code>robots</code>, a folder per robot; <code>objects</code>; <code>parts.toml</code>, the parts catalog; and <code>contents</code>, which lists what the release ships, so a robot a release drops goes away even when an update only adds and replaces files</td></tr>
+<tr><th>Another folder</th><td>Set <code>DREEM_DATA_DIR</code> to read the shipped data from another folder instead</td></tr>
 </tbody></table>
 
 <h2 id="technology">Technology</h2>
