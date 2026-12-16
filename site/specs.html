@@ -27,16 +27,15 @@
 
 <h2 id="systems">Systems</h2>
 <table class="spec"><tbody>
-<tr><th>Operating system</th><td>Linux with glibc 2.39 or later: Debian 13, Ubuntu 24.04, Fedora 40, Arch Linux and newer</td></tr>
-<tr><th>Processor</th><td>x86_64</td></tr>
-<tr><th>Graphics</th><td>A GPU with a Vulkan driver</td></tr>
-<tr><th>Display</th><td>Wayland or X11</td></tr>
-<tr><th>Packages</th><td>Debian package, RPM package, Arch Linux PKGBUILD and a plain archive</td></tr>
+<tr><th>Linux</th><td>glibc 2.39 or later (Debian 13, Ubuntu 24.04, Fedora 40, Arch Linux and newer) on x86_64, with a GPU that has a Vulkan driver, and Wayland or X11</td></tr>
+<tr><th>Windows</th><td>Windows 10 or 11 on x86_64, with a GPU that runs DirectX 12 or Vulkan</td></tr>
+<tr><th>macOS</th><td>macOS 12 or later, on Apple silicon or an Intel Mac</td></tr>
+<tr><th>Packages</th><td>For Linux, a Debian package, an RPM package, an Arch Linux PKGBUILD and a plain archive. For Windows, an MSI installer and a zip, signed by Scramble Tools LLC. For macOS, a disk image holding <code>dreem.app</code>, signed, and notarized by Apple.</td></tr>
 </tbody></table>
 
 <h2 id="robots">Robots</h2>
 <table class="spec"><tbody>
-<tr><th>Included</th><td>A humanoid with 46 actuators and dexterous hands, a 7-DOF arm, a dual-arm torso with 14 joints, and a quadruped with 12</td></tr>
+<tr><th>Included</th><td>The Scramble Reference Robot, an H2X with Wuji Hand 2 hands and 31 actuators (its fingers have none yet); the Unitree G1 with Dex1 grippers, with 29 actuators; the Unitree G1 with Inspire hands, with 41; and Unitree's H2X humanoid with 31, AS2 quadruped with 12 and Z1 arm with 7. dreem starts on the G1 with Inspire hands.</td></tr>
 <tr><th>Robot files</th><td>OpenUSD, a folder per robot (see <a href="#formats">formats</a>). The robot on screen reloads when its files change.</td></tr>
 <tr><th>Blender</th><td>dreem comes with the dreem robots extension, for designing robots in Blender 5.2 or later. When dreem finds a Blender without it, it offers to install it there, and Settings, Robots installs it at any time. The <a href="blender.html">Blender tour</a> shows what it does.</td></tr>
 <tr><th>Import</th><td>A URDF for the links and joints, with an optional STEP assembly for the actuator housings, joint axes and sensor bodies, and an OBJ shell whose objects are named after the links</td></tr>
@@ -141,7 +140,7 @@
 <footer>
   <p>dreem is free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
     Made by <a href="https://scramble.tools">Scramble Tools</a>.
-    NVIDIA, GR00T, Unitree, Google, Gemini and Meta Quest are trademarks of their owners, who don't make or endorse dreem.
+    NVIDIA, GR00T, Unitree, Wuji, Google, Gemini, Meta Quest, Blender, Windows and macOS are trademarks of their owners, who don't make or endorse dreem.
     <a href="./#licence">Licence</a> · <a href="./#privacy">Privacy</a></p>
 </footer>
 

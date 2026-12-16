@@ -117,7 +117,7 @@
 <p>The robots dreem comes with stay as they shipped. When you edit one, your robots folder gets <code>&lt;slug&gt;/&lt;slug&gt;.usda</code> holding only what you changed: <code>over</code>s with the changed values, inactive prims for anything removed, and blocked attributes for values cleared. Its layer metadata names the shipped robot by slug, so the pair survives an install moving:</p>
 <pre><code>customLayerData = {
     dictionary dreem = {
-        string base = "example-arm"
+        string base = "unitree-z1"
         int format = 2
     }
 }</code></pre>
@@ -127,73 +127,63 @@
 <p>For tools that want a single file, <code>dreem-mcp</code>'s <code>export_robot</code> writes any robot, a changed shipped robot included, as one layer holding everything, its shell too, as <code>.usda</code> or <code>.usdc</code>.</p>
 
 <h3 id="robot-example">An example</h3>
-<p>A link of the example arm, with its shell object and its actuator, and one of its joints, from <code>example-arm.usda</code>:</p>
-<pre><code>def Xform "shoulder_yaw_link" (
+<p>A link of the Unitree Z1, with its shell object and the actuator on it, and the joint that actuator turns, from <code>unitree-z1.usda</code>:</p>
+<pre><code>def Xform "link01" (
     prepend apiSchemas = ["PhysicsRigidBodyAPI"]
 )
 {
     double3 xformOp:rotateXYZ = (0, 0, 0)
-    double3 xformOp:translate = (0, 0, 0.144)
+    double3 xformOp:translate = (0, 0, 0.0585)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
 
-    def Xform "shoulder_yaw_link" (
-        prepend references = &lt;/Shell/shoulder_yaw_link&gt;
+    def Xform "link01" (
+        prepend references = &lt;/Shell/link01&gt;
     )
     {
         double3 xformOp:rotateXYZ = (0, 0, 0)
-        double3 xformOp:translate = (0, 0, -0.144)
+        double3 xformOp:translate = (0, 0, -0.0585)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
     }
 
     def Scope "Actuators"
     {
-        def Xform "shoulder_yaw" (
+        def Xform "motor_2" (
             prepend apiSchemas = ["DreemActuatorAPI"]
         )
         {
-            double dreem:diameter = 0.12544
-            string dreem:drive = "Harmonic-drive rotary PMSM"
-            rel dreem:drives = &lt;/Robot/Joints/shoulder_yaw_joint&gt;
-            double3 dreem:end = (0, 0, 0.0546)
-            string dreem:feedback = "Dual magnetic rotor + output encoders"
-            string dreem:label = "Shoulder Yaw"
+            double dreem:diameter = 0.08
+            rel dreem:drives = &lt;/Robot/Joints/joint2&gt;
+            double3 dreem:end = (0, 0.035, 0.045)
             string dreem:motor = "ACTILINK-JP17 (AJP-I-17-101)"
-            double3 dreem:start = (0, 0, -0.0546)
-
-            def Xform "shoulder_yaw" (
-                prepend references = &lt;/Shell/shoulder_yaw&gt;
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 0)
-                double3 xformOp:translate = (0, 0, -0.144)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
-            }
+            double3 dreem:start = (0, -0.035, 0.045)
         }
     }
 }
 
-def PhysicsRevoluteJoint "shoulder_pitch_joint" (
+
+def PhysicsRevoluteJoint "joint2" (
     prepend apiSchemas = ["DreemJointAPI", "PhysicsDriveAPI:angular"]
 )
 {
     double3 dreem:axis = (0, 1, 0)
-    double dreem:effort = 66
-    double dreem:lowerLimit = -2.8
+    double dreem:effort = 60
+    double dreem:lowerLimit = 0
     double3 dreem:rpy = (0, 0, 0)
-    double dreem:upperLimit = 2.8
-    double dreem:velocity = 4.82
-    double3 dreem:xyz = (0, 0, 0.175)
-    float drive:angular:physics:maxForce = 66
+    double dreem:upperLimit = 2.9670597283903604
+    double dreem:velocity = 3.1415
+    double3 dreem:xyz = (0, 0, 0.045)
+    float drive:angular:physics:maxForce = 60
     uniform token physics:axis = "Y"
-    rel physics:body0 = &lt;/Robot/shoulder_yaw_link&gt;
-    rel physics:body1 = &lt;/Robot/shoulder_pitch_link&gt;
-    point3f physics:localPos0 = (0, 0, 0.175)
+    rel physics:body0 = &lt;/Robot/link01&gt;
+    rel physics:body1 = &lt;/Robot/link02&gt;
+    point3f physics:localPos0 = (0, 0, 0.045)
     point3f physics:localPos1 = (0, 0, 0)
     quatf physics:localRot0 = (1, 0, 0, 0)
     quatf physics:localRot1 = (1, 0, 0, 0)
-    float physics:lowerLimit = -160.42818
-    float physics:upperLimit = 160.42818
-}</code></pre>
+    float physics:lowerLimit = 0
+    float physics:upperLimit = 170
+}
+</code></pre>
 
 <h2 id="robot-schemas">Robot schemas</h2>
 <p>Every robot schema is a single-apply API schema of the <code>dreemRobot</code> library. A property with no fallback is left out when the robot has no value for it.</p>
@@ -605,24 +595,20 @@ dreem-mcp push &lt;folder&gt; &lt;robot file&gt; [--robots-dir &lt;folder&gt;]</
 </ol>
 
 <h3 id="exchange-example">An example</h3>
-<p>The start of the example arm's exchange folder, shortened:</p>
+<p>The start of the Unitree Z1's exchange folder, shortened. Its shell came without normals, so <code>shell.obj</code> has no <code>vn</code> lines:</p>
 <pre><code>{
   "exchange": 1,
-  "fingerprint": "2c5c39ae66514726",
+  "fingerprint": "320852609f587c2e",
   "robot": {
     "actuators": [
       {
-        "diameter": 0.12544,
-        "drive": "Harmonic-drive rotary PMSM",
-        "drives": ["shoulder_yaw_joint"],
-        "end": [0.0, 0.0, 0.0546],
-        "feedback": "Dual magnetic rotor + output encoders",
-        "label": "Shoulder Yaw",
-        "link": "shoulder_yaw_link",
+        "diameter": 0.08,
+        "drives": ["joint2"],
+        "end": [0.0, 0.035, 0.045],
+        "link": "link01",
         "motor": "ACTILINK-JP17 (AJP-I-17-101)",
-        "name": "shoulder_yaw",
-        "shell_objects": ["shoulder_yaw"],
-        "start": [0.0, 0.0, -0.0546]
+        "name": "motor_2",
+        "start": [0.0, -0.035, 0.045]
       },
       …
     ],
@@ -630,45 +616,35 @@ dreem-mcp push &lt;folder&gt; &lt;robot file&gt; [--robots-dir &lt;folder&gt;]</
     "joints": [
       {
         "axis": [0.0, 1.0, 0.0],
-        "child": "shoulder_pitch_link",
+        "child": "link02",
         "kind": "revolute",
-        "limits": {"effort": 66.0, "lower": -2.8, "upper": 2.8, "velocity": 4.82},
-        "name": "shoulder_pitch_joint",
-        "parent": "shoulder_yaw_link",
+        "limits": {"effort": 60.0, "lower": 0.0, "upper": 2.9670597283903604, "velocity": 3.1415},
+        "name": "joint2",
+        "parent": "link01",
         "rpy": [0.0, 0.0, 0.0],
-        "xyz": [0.0, 0.0, 0.175]
+        "xyz": [0.0, 0.0, 0.045]
       },
       …
     ],
-    "links": [{"name": "base_link", "shell_objects": ["base_link"]}, …],
-    "name": "Example Arm",
-    "root_link": "base_link",
+    "links": [{"name": "link00", "shell_objects": ["link00"]}, …],
+    "name": "Unitree Z1",
+    "root_link": "link00",
     "root_origin": [0.0, 0.0, 0.0],
     …
   },
-  "robot_file": "…/example-arm/example-arm.usda",
+  "robot_file": "…/unitree-z1/unitree-z1.usda",
   "shell": {
-    "materials": [
-      {
-        "color": [0.66, 0.68, 0.72],
-        "name": "surface_060_358",
-        "xray_fill": 0.06,
-        "xray_rim": 0.357
-      },
-      …
-    ],
-    "objects": [{"name": "base_link"}, {"name": "shoulder_yaw_link"}, …]
+    "materials": [{"color": [0.22, 0.22, 0.24], "name": "z1_056_056_061"}, …],
+    "objects": [{"name": "link00"}, {"name": "link01"}, {"name": "link02"}, …]
   }
 }</code></pre>
-<pre><code>o base_link
-v 0 0 0.032
-v 0.0854 0.0854 0.032
-v 0.0854 -0.0854 0.032
+<pre><code>o link00
+v -0.05033701 0.04055905 0.02755153
+v -0.050309 0.04090154 0.02737557
+v -0.05144959 0.04117584 0.02740186
 …
-vn 0 0 -1
-…
-usemtl surface_060_358
-f 1//1 2//2 3//3
+usemtl z1_056_056_061
+f 1 2 3
 …</code></pre>
 
 <h2 id="format-numbers">Format numbers</h2>
@@ -698,7 +674,7 @@ f 1//1 2//2 3//3
 <footer>
   <p>dreem is free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
     Made by <a href="https://scramble.tools">Scramble Tools</a>.
-    NVIDIA, GR00T, Unitree, Google, Gemini and Meta Quest are trademarks of their owners, who don't make or endorse dreem.
+    NVIDIA, GR00T, Unitree, Wuji, Google, Gemini, Meta Quest, Blender, Windows and macOS are trademarks of their owners, who don't make or endorse dreem.
     <a href="./#licence">Licence</a> · <a href="./#privacy">Privacy</a></p>
 </footer>
 

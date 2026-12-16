@@ -14,8 +14,17 @@ RELEASE_FILES = {
     "deb": r"dreem_{version}-1_(?P<arch>[^.]+)\.deb",
     "rpm": r"dreem-{version}-1\.(?P<arch>[^.]+)\.rpm",
     "tar": r"dreem-{version}-(?P<arch>[^-]+)-linux\.tar\.gz",
+    "msi": r"dreem-{version}-(?P<arch>[^-.]+)\.msi",
+    "zip": r"dreem-{version}-(?P<arch>[^-]+)-windows\.zip",
+    "dmg": r"dreem-{version}-(?P<arch>macos)\.dmg",
 }
-PROCESSORS = {"amd64": "x86_64", "x86_64": "x86_64", "arm64": "ARM64", "aarch64": "ARM64"}
+PROCESSORS = {
+    "amd64": "x86_64",
+    "x86_64": "x86_64",
+    "arm64": "ARM64",
+    "aarch64": "ARM64",
+    "macos": "Apple silicon and Intel",
+}
 MARKERS = ("data-release", "data-version", "data-asset")
 
 
