@@ -7,6 +7,7 @@
 <meta name="description" content="dreem is a real-time 3D simulator for robots and their tsLAN networks, free for noncommercial use. It shows every joint, actuator and sensor as the robot moves and runs it under physics at a table. A VR headset, a recording or a vision-language-action model can drive it.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
+<script src="viewer.js" defer></script>
 <script src="clips.js" defer></script>
 </head>
 <body>
@@ -40,7 +41,7 @@
     </p>
     <p class="small">Free for noncommercial use under the PolyForm Noncommercial License. For Linux, Windows and macOS.</p>
     <div class="clip shot hero-shot">
-      <video src="media/hero.mp4" poster="media/hero.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Scramble Reference Robot walking in the X-ray view, with its actuators, sensors and frame showing through the shell"></video>
+      <a class="shot-link" href="media/hero.mp4"><video src="media/hero.mp4" poster="media/hero.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Scramble Reference Robot walking in the X-ray view, with its actuators, sensors and frame showing through the shell"></video></a>
       <button type="button" data-pause="Pause the recording" data-play="Play the recording"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
     </div>
     <p class="small">The Scramble Reference Robot, Scramble Tools' own humanoid, one of the six robots that come with dreem.</p>
@@ -120,10 +121,10 @@
     </div>
 
     <div class="gallery">
-      <figure><div class="clip shot"><video src="media/network.mp4" poster="media/network.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Unitree G1 with Inspire Hands in the network view, with wires to its actuators and sensors running along its limbs in each stream's color, and the tsLAN switches and modules in amber"></video><button type="button" data-pause="Pause the recording" data-play="Play the recording"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption>The network view, on the Unitree G1 with Inspire Hands</figcaption></figure>
-      <figure><img class="shot" src="media/table.webp" alt="The Unitree G1 with Inspire Hands standing at the table, with an orange mug, a red cube, a yellow bowl and a blue pitcher on it" width="1600" height="1000" loading="lazy"><figcaption>The table scene</figcaption></figure>
-      <figure><img class="shot" src="media/views.webp" alt="The Unitree G1 with Inspire Hands drawn four ways: X-ray, solid, stick figure and skeleton" width="1600" height="1000" loading="lazy"><figcaption>Four of the five views</figcaption></figure>
-      <figure><img class="shot" src="media/robots.webp" alt="The six robots that come with dreem: the Scramble Reference Robot, the Unitree G1 with Dex1 grippers and the Unitree G1 with Inspire Hands, then Unitree's H2X humanoid, AS2 quadruped and Z1 arm" width="1600" height="1000" loading="lazy"><figcaption>The robots that come with dreem</figcaption></figure>
+      <figure><div class="clip shot"><a class="shot-link" href="media/network.mp4"><video src="media/network.mp4" poster="media/network.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Unitree G1 with Inspire Hands in the network view, with wires to its actuators and sensors running along its limbs in each stream's color, and the tsLAN switches and modules in amber"></video></a><button type="button" data-pause="Pause the recording" data-play="Play the recording"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption>The network view, on the Unitree G1 with Inspire Hands</figcaption></figure>
+      <figure><a class="shot-link" href="media/table.webp"><img class="shot" src="media/table.webp" alt="The Unitree G1 with Inspire Hands standing at the table, with an orange mug, a red cube, a yellow bowl and a blue pitcher on it" width="1600" height="1000" loading="lazy"></a><figcaption>The table scene</figcaption></figure>
+      <figure><a class="shot-link" href="media/views.webp"><img class="shot" src="media/views.webp" alt="The Unitree G1 with Inspire Hands drawn four ways: X-ray, solid, stick figure and skeleton" width="1600" height="1000" loading="lazy"></a><figcaption>Four of the five views</figcaption></figure>
+      <figure><a class="shot-link" href="media/robots.webp"><img class="shot" src="media/robots.webp" alt="The six robots that come with dreem: the Scramble Reference Robot, the Unitree G1 with Dex1 grippers and the Unitree G1 with Inspire Hands, then Unitree's H2X humanoid, AS2 quadruped and Z1 arm" width="1600" height="1000" loading="lazy"></a><figcaption>The robots that come with dreem</figcaption></figure>
     </div>
     <p class="more"><a class="button tonal" href="tour.html">Take the tour</a></p>
   </section>
@@ -169,5 +170,6 @@
     <a href="#licence">License</a> · <a href="#privacy">Privacy</a></p>
 </footer>
 
+<dialog class="viewer"><div class="viewer-frame"></div><button type="button" class="viewer-close" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button></dialog>
 </body>
 </html>

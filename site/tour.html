@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A tour of dreem</title>
-<meta name="description" content="What each part of dreem does and how to use it: robots, robot files and importing from URDF, the views, the network, faults, the table scene, objects, VR teleoperation, recordings and policy control.">
+<meta name="description" content="What each part of dreem does and how to use it: robots, robot files and importing from URDF, the views, the network, faults, the table scene, objects, VR teleoperation, recordings, policy control and updating dreem.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
+<script src="viewer.js" defer></script>
 <script src="clips.js" defer></script>
 </head>
 <body>
@@ -38,13 +39,14 @@
     <li><a href="#teleop">Teleoperation</a></li>
     <li><a href="#policy">Policy control</a></li>
     <li><a href="#settings">Settings and files</a></li>
+    <li><a href="#updates">Software updates</a></li>
   </ul>
 </nav>
 
 <h2 id="robots">Robots</h2>
 <p>The robot menu at the left of the toolbar lists the robots that come with dreem and the ones in your robots folder. Six come with dreem: the Scramble Reference Robot, an H2X with Wuji Hand 2 hands; the Unitree G1 with Dex1 grippers; the Unitree G1 with Inspire Hands, which dreem starts on; and Unitree's H2X humanoid, AS2 quadruped and Z1 arm. You can change them freely. dreem keeps your changes in your robots folder apart from the robot as shipped, so a later release's changes to the rest still come through, and Settings, Storage can undo them.</p>
 <p>Each robot is a folder of OpenUSD files: <code><em>name</em>.usda</code>, text that lists its links, joints, actuators, sensors and network, and <code><em>name</em>-geometry.usdc</code>, the shell for its body. The robots folder is <code>~/.local/share/dreem/robots</code> on Linux, <code>%APPDATA%\dreem\robots</code> on Windows and <code>~/Library/Application Support/dreem/robots</code> on macOS, unless you choose another under Settings, Storage. The robot on screen reloads whenever its files change, so you can edit a robot in any text editor and watch the change land. The <a href="formats.html">file formats</a> page describes the files, and the <a href="blender.html">Blender extension</a> edits them in Blender.</p>
-<figure><img class="shot" src="media/robots.webp" alt="The six robots that come with dreem: the Scramble Reference Robot, the Unitree G1 with Dex1 grippers and the Unitree G1 with Inspire Hands, then Unitree's H2X humanoid, AS2 quadruped and Z1 arm" width="1600" height="1000" loading="lazy"><figcaption>The robots that come with dreem</figcaption></figure>
+<figure><a class="shot-link" href="media/robots.webp"><img class="shot" src="media/robots.webp" alt="The six robots that come with dreem: the Scramble Reference Robot, the Unitree G1 with Dex1 grippers and the Unitree G1 with Inspire Hands, then Unitree's H2X humanoid, AS2 quadruped and Z1 arm" width="1600" height="1000" loading="lazy"></a><figcaption>The robots that come with dreem</figcaption></figure>
 <h3 id="import">Importing a robot</h3>
 <p>To bring in a robot of your own, open Settings, Robots, enter the folder that holds its URDF and press Import. The URDF gives the links and joints. If the folder also has a STEP assembly, dreem takes the actuator housings, joint axes and sensor bodies from it by their names: <code>actuator-<em>name</em> <em>motor</em></code>, <code>axis-<em>joint</em></code> and <code>sensor-<em>link</em></code>. An OBJ file whose objects are named after the links becomes the robot's shell. dreem saves the result as a robot folder in the robots folder, loads it, and notes anything it couldn't fit.</p>
 
@@ -57,18 +59,18 @@
   <li><strong>Network</strong> draws the robot's tsLAN network over its skeleton.</li>
 </ul>
 <p>Drag to turn the view, drag with the right button to move it, and scroll to zoom. Click a part to inspect it. The button beside Settings switches between light and dark.</p>
-<figure><img class="shot" src="media/views.webp" alt="The Unitree G1 with Inspire Hands drawn four ways: X-ray, solid, stick figure and skeleton" width="1600" height="1000" loading="lazy"><figcaption>X-ray, solid, stick figure and skeleton</figcaption></figure>
+<figure><a class="shot-link" href="media/views.webp"><img class="shot" src="media/views.webp" alt="The Unitree G1 with Inspire Hands drawn four ways: X-ray, solid, stick figure and skeleton" width="1600" height="1000" loading="lazy"></a><figcaption>X-ray, solid, stick figure and skeleton</figcaption></figure>
 
 <h2 id="network">Network</h2>
 <p>The network view shows how the robot's parts talk: the compute, the zone switches and the endpoint modules, and a wire to every actuator and sensor, run along the links through each joint the way a cable runs down a limb. Each stream is a line in its kind's color: actuator control, pressure sensors, other sensors, video and audio. A soft glow pulses once a beat, and dots run the way the data flows.</p>
 <p>The tsLAN parts are amber: the switches, the modules, and a mark on each device with a tsLAN endpoint of its own, such as a joint actuator. Devices without one, such as IMUs, cameras, microphones and touch pads, hang from an endpoint module on a local bus, drawn dashed. Click a switch, a module or the compute to see in the inspector what it hangs from, the streams it carries and the devices behind it.</p>
 <p>A robot file can describe its own network. For a robot without one, dreem draws a zonal layout.</p>
-<figure><div class="clip shot"><video src="media/network.mp4" poster="media/network.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Unitree G1 with Inspire Hands in the network view, with wires to its actuators and sensors running along its limbs in each stream's color, and the tsLAN switches and modules in amber"></video><button type="button" data-pause="Pause the recording" data-play="Play the recording"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption>The network view</figcaption></figure>
+<figure><div class="clip shot"><a class="shot-link" href="media/network.mp4"><video src="media/network.mp4" poster="media/network.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Unitree G1 with Inspire Hands in the network view, with wires to its actuators and sensors running along its limbs in each stream's color, and the tsLAN switches and modules in amber"></video></a><button type="button" data-pause="Pause the recording" data-play="Play the recording"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption>The network view</figcaption></figure>
 
 <h2 id="running">Running and faults</h2>
 <p>The toolbar runs, pauses and steps the simulation one frame at a time, and resets it. It has two stop buttons. The warning sign is a soft stop: it damps every safety group, then cuts the torque. The button beside it is safe torque off, which cuts every joint's torque at once.</p>
 <p>The side panel sets the control rate (500 Hz to 4 kHz), the links' scale, and the motion's speed and amplitude, along with the joints' stiffness and damping. Under Safety &amp; Fault Injection you can flip a CRC bit in a frame, or fault one safety group, such as a leg or an arm, and see the safety stack respond. Clear &amp; Re-Arm brings the robot back. Values that went past their parts' ratings are listed there until you clear them.</p>
-<figure><img class="shot" src="media/panel.webp" alt="dreem with the side panel open beside the Unitree G1 with Inspire Hands in X-ray: the control rate, the sliders for the motion and the joints, a fault button for each safety group, and the switches for the 3D world" width="1600" height="1000" loading="lazy"><figcaption>The side panel</figcaption></figure>
+<figure><a class="shot-link" href="media/panel.webp"><img class="shot" src="media/panel.webp" alt="dreem with the side panel open beside the Unitree G1 with Inspire Hands in X-ray: the control rate, the sliders for the motion and the joints, a fault button for each safety group, and the switches for the 3D world" width="1600" height="1000" loading="lazy"></a><figcaption>The side panel</figcaption></figure>
 <p>Live TSN Telemetry counts the control cycles, the wire's throughput and the CRC rejections, and lists each safety group's state and each joint's angle and torque. Click a part in the view, or a joint in the list, to see its ratings and current values in the inspector.</p>
 
 <h2 id="motion">Motion and recordings</h2>
@@ -78,7 +80,7 @@
 <p>Turn on Table Scene in the side panel and a table appears in front of the robot, just below its hands, with a wooden cube, a plastic bowl, a ceramic mug and a plastic pitcher. They're under physics: they fall, slide and tip. The robot's arms and hands push whatever they press into, and nothing pushes back on the robot.</p>
 <p>A hand whose thumb and fingers close on an object from opposite sides takes hold of it, and so do two hands pressing on it from either side. The object rides along until the hand opens, then drops. A hand sent down onto the table stops on it, and fingers stop where they meet what they close on.</p>
 <p>While the table scene is on, the robot's own motion holds at its home pose, so a pattern doesn't sweep its arms through the objects. The table stays put while the robot walks, so walking up to it brings it nearer.</p>
-<figure><img class="shot" src="media/table.webp" alt="The Unitree G1 with Inspire Hands standing at the table, with an orange mug, a red cube, a yellow bowl and a blue pitcher on it" width="1600" height="1000" loading="lazy"><figcaption>The table scene</figcaption></figure>
+<figure><a class="shot-link" href="media/table.webp"><img class="shot" src="media/table.webp" alt="The Unitree G1 with Inspire Hands standing at the table, with an orange mug, a red cube, a yellow bowl and a blue pitcher on it" width="1600" height="1000" loading="lazy"></a><figcaption>The table scene</figcaption></figure>
 
 <h3 id="liquid">Liquid</h3>
 <p>Liquid in the Pitcher is experimental and off unless you turn it on. It fills the pitcher with about half a liter of water that sloshes, pours when the pitcher tips, fills the mug, and splashes and spreads on the table. A mug filling up gets heavier. The robot's hands don't stir it yet.</p>
@@ -103,6 +105,10 @@
 
 <h2 id="settings">Settings and files</h2>
 <p>Settings has a tab each for general settings, display, robots, objects, storage, teleoperation and policy. dreem keeps them in <code>dreem.toml</code>, which you can edit by hand while dreem is closed. On Linux that's <code>~/.config/dreem.toml</code>, and your robots, objects and teleoperation files are under <code>~/.local/share/dreem</code>. On Windows they're all in <code>%APPDATA%\dreem</code>, and on macOS in <code>~/Library/Application Support/dreem</code>.</p>
+<h2 id="updates">Software updates</h2>
+<p>dreem doesn't check for new versions itself. The <a href="https://github.com/scrambletools/dreem-releases/releases">Releases</a> page lists each version and what changed in it, and the front page's <a href="./#download">download</a> section always has the latest. To hear of each new one, watch the releases of <code>scrambletools/dreem-releases</code> on GitHub.</p>
+<p>To update, close dreem and install the new version the way you installed the one you have. The .deb, the .rpm and the Windows installer replace it in place. On Arch, run <code>makepkg -si</code> in the folder holding the new release's <code>PKGBUILD</code>. On macOS, drag the new dreem to Applications and choose to replace the old one. A tarball or .zip goes in place of the old folder.</p>
+<p>Your settings, robots, objects and recordings are kept apart from dreem itself, so an update leaves them as they are. The robots that come with dreem update with it, and the changes you made to them still apply. When a new version brings a newer Blender extension, dreem asks at its next start whether to install it in each Blender that has an older one.</p>
 </main>
 
 <footer>
@@ -112,5 +118,6 @@
     <a href="./#licence">License</a> · <a href="./#privacy">Privacy</a></p>
 </footer>
 
+<dialog class="viewer"><div class="viewer-frame"></div><button type="button" class="viewer-close" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button></dialog>
 </body>
 </html>

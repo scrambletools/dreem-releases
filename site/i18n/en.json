@@ -368,6 +368,11 @@
   "text": "The six robots that come with dreem: the Scramble Reference Robot, the Unitree G1 with Dex1 grippers and the Unitree G1 with Inspire Hands, then Unitree's H2X humanoid, AS2 quadruped and Z1 arm",
   "attribute": true
  },
+ "bbfa773e5a63": {
+  "page": "index.html",
+  "text": "Close",
+  "attribute": true
+ },
  "20e34d460ec6": {
   "page": "tour.html",
   "text": "A tour of dreem"
@@ -415,6 +420,10 @@
  "a839c77af69e": {
   "page": "tour.html",
   "text": "<a1>Settings and files</a1>"
+ },
+ "b0cbce98436c": {
+  "page": "tour.html",
+  "text": "<a1>Software updates</a1>"
  },
  "be46f2ffbe68": {
   "page": "tour.html",
@@ -596,9 +605,25 @@
   "page": "tour.html",
   "text": "Settings has a tab each for general settings, display, robots, objects, storage, teleoperation and policy. dreem keeps them in <code>dreem.toml</code>, which you can edit by hand while dreem is closed. On Linux that's <code>~/.config/dreem.toml</code>, and your robots, objects and teleoperation files are under <code>~/.local/share/dreem</code>. On Windows they're all in <code>%APPDATA%\\dreem</code>, and on macOS in <code>~/Library/Application Support/dreem</code>."
  },
- "f767c0dbe809": {
+ "d41c24b72a78": {
   "page": "tour.html",
-  "text": "What each part of dreem does and how to use it: robots, robot files and importing from URDF, the views, the network, faults, the table scene, objects, VR teleoperation, recordings and policy control.",
+  "text": "Software updates"
+ },
+ "bcfddffe9e7a": {
+  "page": "tour.html",
+  "text": "dreem doesn't check for new versions itself. The <a1>Releases</a1> page lists each version and what changed in it, and the front page's <a2>download</a2> section always has the latest. To hear of each new one, watch the releases of <code>scrambletools/dreem-releases</code> on GitHub."
+ },
+ "0d4090749c86": {
+  "page": "tour.html",
+  "text": "To update, close dreem and install the new version the way you installed the one you have. The .deb, the .rpm and the Windows installer replace it in place. On Arch, run <code>makepkg -si</code> in the folder holding the new release's <code>PKGBUILD</code>. On macOS, drag the new dreem to Applications and choose to replace the old one. A tarball or .zip goes in place of the old folder."
+ },
+ "90c0fbec5667": {
+  "page": "tour.html",
+  "text": "Your settings, robots, objects and recordings are kept apart from dreem itself, so an update leaves them as they are. The robots that come with dreem update with it, and the changes you made to them still apply. When a new version brings a newer Blender extension, dreem asks at its next start whether to install it in each Blender that has an older one."
+ },
+ "27b413b204d7": {
+  "page": "tour.html",
+  "text": "What each part of dreem does and how to use it: robots, robot files and importing from URDF, the views, the network, faults, the table scene, objects, VR teleoperation, recordings, policy control and updating dreem.",
   "attribute": true
  },
  "f5cbdf6bfb51": {
