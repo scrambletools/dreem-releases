@@ -1,0 +1,154 @@
+{
+ "ar": {
+  "name": "العربية",
+  "label": "اللغة"
+ },
+ "bn": {
+  "name": "বাংলা",
+  "label": "ভাষা"
+ },
+ "ca": {
+  "name": "Català",
+  "label": "Llengua"
+ },
+ "cs": {
+  "name": "Čeština",
+  "label": "Jazyk"
+ },
+ "da": {
+  "name": "Dansk",
+  "label": "Sprog"
+ },
+ "de": {
+  "name": "Deutsch",
+  "label": "Sprache"
+ },
+ "el": {
+  "name": "Ελληνικά",
+  "label": "Γλώσσα"
+ },
+ "en": {
+  "name": "English",
+  "label": "Language"
+ },
+ "en-GB": {
+  "name": "English (UK)",
+  "label": "Language"
+ },
+ "es": {
+  "name": "Español",
+  "label": "Idioma"
+ },
+ "fa": {
+  "name": "فارسی",
+  "label": "زبان"
+ },
+ "fi": {
+  "name": "Suomi",
+  "label": "Kieli"
+ },
+ "fr": {
+  "name": "Français",
+  "label": "Langue"
+ },
+ "he": {
+  "name": "עברית",
+  "label": "שפה"
+ },
+ "hi": {
+  "name": "हिन्दी",
+  "label": "भाषा"
+ },
+ "hu": {
+  "name": "Magyar",
+  "label": "Nyelv"
+ },
+ "id": {
+  "name": "Bahasa Indonesia",
+  "label": "Bahasa"
+ },
+ "it": {
+  "name": "Italiano",
+  "label": "Lingua"
+ },
+ "ja": {
+  "name": "日本語",
+  "label": "言語"
+ },
+ "ko": {
+  "name": "한국어",
+  "label": "언어"
+ },
+ "ms": {
+  "name": "Bahasa Melayu",
+  "label": "Bahasa"
+ },
+ "nb": {
+  "name": "Norsk bokmål",
+  "label": "Språk"
+ },
+ "nl": {
+  "name": "Nederlands",
+  "label": "Taal"
+ },
+ "pl": {
+  "name": "Polski",
+  "label": "Język"
+ },
+ "pt-BR": {
+  "name": "Português (Brasil)",
+  "label": "Idioma"
+ },
+ "pt-PT": {
+  "name": "Português (Portugal)",
+  "label": "Idioma"
+ },
+ "ro": {
+  "name": "Română",
+  "label": "Limbă"
+ },
+ "ru": {
+  "name": "Русский",
+  "label": "Язык"
+ },
+ "sv": {
+  "name": "Svenska",
+  "label": "Språk"
+ },
+ "sw": {
+  "name": "Kiswahili",
+  "label": "Lugha"
+ },
+ "ta": {
+  "name": "தமிழ்",
+  "label": "மொழி"
+ },
+ "th": {
+  "name": "ไทย",
+  "label": "ภาษา"
+ },
+ "tr": {
+  "name": "Türkçe",
+  "label": "Dil"
+ },
+ "uk": {
+  "name": "Українська",
+  "label": "Мова"
+ },
+ "ur": {
+  "name": "اردو",
+  "label": "زبان"
+ },
+ "vi": {
+  "name": "Tiếng Việt",
+  "label": "Ngôn ngữ"
+ },
+ "zh-CN": {
+  "name": "简体中文",
+  "label": "语言"
+ },
+ "zh-TW": {
+  "name": "繁體中文",
+  "label": "語言"
+ }
+}

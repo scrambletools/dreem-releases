@@ -42,9 +42,9 @@
 </nav>
 
 <h2 id="robots">Robots</h2>
-<p>The robot menu at the left of the toolbar lists the robots that come with dreem and the ones in your robots folder. Six come with dreem: the Scramble Reference Robot, an H2X with Wuji Hand 2 hands; the Unitree G1 with Dex1 grippers; the Unitree G1 with Inspire hands, which dreem starts on; and Unitree's H2X humanoid, AS2 quadruped and Z1 arm. You can change them freely. dreem keeps your changes in your robots folder apart from the robot as shipped, so a later release's changes to the rest still come through, and Settings, Storage can undo them.</p>
+<p>The robot menu at the left of the toolbar lists the robots that come with dreem and the ones in your robots folder. Six come with dreem: the Scramble Reference Robot, an H2X with Wuji Hand 2 hands; the Unitree G1 with Dex1 grippers; the Unitree G1 with Inspire Hands, which dreem starts on; and Unitree's H2X humanoid, AS2 quadruped and Z1 arm. You can change them freely. dreem keeps your changes in your robots folder apart from the robot as shipped, so a later release's changes to the rest still come through, and Settings, Storage can undo them.</p>
 <p>Each robot is a folder of OpenUSD files: <code><em>name</em>.usda</code>, text that lists its links, joints, actuators, sensors and network, and <code><em>name</em>-geometry.usdc</code>, the shell for its body. The robots folder is <code>~/.local/share/dreem/robots</code> on Linux, <code>%APPDATA%\dreem\robots</code> on Windows and <code>~/Library/Application Support/dreem/robots</code> on macOS, unless you choose another under Settings, Storage. The robot on screen reloads whenever its files change, so you can edit a robot in any text editor and watch the change land. The <a href="formats.html">file formats</a> page describes the files, and the <a href="blender.html">Blender extension</a> edits them in Blender.</p>
-<figure><img class="shot" src="media/robots.webp" alt="The six robots that come with dreem: the Scramble Reference Robot, the Unitree G1 with Dex1 grippers and the Unitree G1 with Inspire hands, then Unitree's H2X humanoid, AS2 quadruped and Z1 arm" width="1600" height="1000" loading="lazy"><figcaption>The robots that come with dreem</figcaption></figure>
+<figure><img class="shot" src="media/robots.webp" alt="The six robots that come with dreem: the Scramble Reference Robot, the Unitree G1 with Dex1 grippers and the Unitree G1 with Inspire Hands, then Unitree's H2X humanoid, AS2 quadruped and Z1 arm" width="1600" height="1000" loading="lazy"><figcaption>The robots that come with dreem</figcaption></figure>
 <h3 id="import">Importing a robot</h3>
 <p>To bring in a robot of your own, open Settings, Robots, enter the folder that holds its URDF and press Import. The URDF gives the links and joints. If the folder also has a STEP assembly, dreem takes the actuator housings, joint axes and sensor bodies from it by their names: <code>actuator-<em>name</em> <em>motor</em></code>, <code>axis-<em>joint</em></code> and <code>sensor-<em>link</em></code>. An OBJ file whose objects are named after the links becomes the robot's shell. dreem saves the result as a robot folder in the robots folder, loads it, and notes anything it couldn't fit.</p>
 
@@ -53,7 +53,7 @@
 <ul>
   <li><strong>X-ray</strong> shows the shell as glass, with the actuators, sensors and frame inside.</li>
   <li><strong>Solid</strong> shows the body as it would look.</li>
-  <li><strong>Stick figure</strong> shows just the links and joints, and <strong>skeleton</strong> adds the actuators.</li>
+  <li><strong>Stick</strong> shows just the links and joints, and <strong>Skeleton</strong> adds the actuators.</li>
   <li><strong>Network</strong> draws the robot's tsLAN network over its skeleton.</li>
 </ul>
 <p>Drag to turn the view, drag with the right button to move it, and scroll to zoom. Click a part to inspect it. The button beside Settings switches between light and dark.</p>
@@ -77,7 +77,7 @@
 <h2 id="table">Table scene</h2>
 <p>Turn on Table Scene in the side panel and a table appears in front of the robot, just below its hands, with a wooden cube, a plastic bowl, a ceramic mug and a plastic pitcher. They're under physics: they fall, slide and tip. The robot's arms and hands push whatever they press into, and nothing pushes back on the robot.</p>
 <p>A hand whose thumb and fingers close on an object from opposite sides takes hold of it, and so do two hands pressing on it from either side. The object rides along until the hand opens, then drops. A hand sent down onto the table stops on it, and fingers stop where they meet what they close on.</p>
-<p>While the scene is out, the robot's own motion holds at its home pose, so a pattern doesn't sweep its arms through the objects. The table stays put while the robot walks, so walking up to it brings it nearer.</p>
+<p>While the table scene is on, the robot's own motion holds at its home pose, so a pattern doesn't sweep its arms through the objects. The table stays put while the robot walks, so walking up to it brings it nearer.</p>
 <figure><img class="shot" src="media/table.webp" alt="The Unitree G1 with Inspire Hands standing at the table, with an orange mug, a red cube, a yellow bowl and a blue pitcher on it" width="1600" height="1000" loading="lazy"><figcaption>The table scene</figcaption></figure>
 
 <h3 id="liquid">Liquid</h3>
@@ -93,10 +93,10 @@
 <p>The first time a headset connects, dreem asks on the desktop whether to allow it, and both show the same code. After that dreem knows the headset, and the Teleop tab can forget it.</p>
 <p>In VR the robot stands in front of you. Stand or sit the way it stands and hold still for a moment, or press A, and from then on its head follows yours and its hands go where yours are, scaled to its size. With hand tracking, every finger follows yours. With controllers, the trigger or grip closes a hand and the left stick walks the robot. B moves you between standing behind the robot, facing it and seeing from its head, and Y pauses.</p>
 <p>The limiter keeps the robot within its joints' ratings, and the collision setting keeps its parts from passing through each other. You can turn either off. With the limiter off, a joint pushed past a rating faults until you re-arm it.</p>
-<p>Turn your left palm toward your face and pinch, or press X, for the headset menu: pause, view, the limiter, collisions, calibrate, ghost hands, record and help. dreem's window shows a copy of it for anyone watching. Record counts down from three and keeps everything until you press it again. Recordings go in <code>teleop/recordings</code> in dreem's data folder (<code>~/.local/share/dreem</code> on Linux), and show up in the motion menu.</p>
+<p>Turn your left palm toward your face and pinch, or press X, for the headset menu, with Pause, View, Limiter, Collisions, Calibrate, Show hands, Record and Help. dreem's window shows a copy of it for anyone watching. Record counts down from three and keeps everything until you press it again. Recordings go in <code>teleop/recordings</code> in dreem's data folder (<code>~/.local/share/dreem</code> on Linux), and show up in the motion menu.</p>
 
 <h2 id="policy">Policy control</h2>
-<p>A vision-language-action policy served by NVIDIA's GR00T can drive the robot's hands. Under Settings, Policy, give the server's address, write the task in words, and turn on Policy control. The table scene comes out, and dreem sends the policy the head camera's picture, each hand's state and the task. The policy answers with a chunk of actions, which dreem runs within the joints' ratings, as it does a headset's. The Policy tab shows the picture the policy last saw and how long each chunk took.</p>
+<p>A vision-language-action policy served by NVIDIA's GR00T can drive the robot's hands. Under Settings, Policy, give the server's address, write the task in words, and turn on Policy control. That turns on the table scene, and dreem sends the policy the head camera's picture, each hand's state and the task. The policy answers with a chunk of actions, which dreem runs within the joints' ratings, as it does a headset's. The Policy tab shows the picture the policy last saw and how long each chunk took.</p>
 
 <h3 id="policy-experimental">Experimental policies</h3>
 <p>Two more are still being worked on, and you choose them in the settings file. With <code>harness = "unifolm"</code> under <code>[policy]</code>, Unitree's UnifoLM-WLA drives the whole robot from its own model server. With <code>harness = "gemini"</code>, Google's Gemini Robotics ER 2 plans for the robot: it sees the head camera's picture and the task, and calls tools to move, raise, lower, open and close a hand. Start dreem with your API key in <code>GEMINI_API_KEY</code>. Google bills each call.</p>
@@ -109,7 +109,7 @@
   <p>dreem is free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
     Made by <a href="https://scramble.tools">Scramble Tools</a>.
     NVIDIA, GR00T, Unitree, Wuji, Google, Gemini, Meta Quest, Blender, Windows and macOS are trademarks of their owners, who don't make or endorse dreem.
-    <a href="./#licence">Licence</a> · <a href="./#privacy">Privacy</a></p>
+    <a href="./#licence">License</a> · <a href="./#privacy">Privacy</a></p>
 </footer>
 
 </body>

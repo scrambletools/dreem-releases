@@ -1,0 +1,2659 @@
+{
+ "dc5cc1d4485f": {
+  "page": "index.html",
+  "text": "dreem: a real-time 3D robot simulator for Linux, Windows and macOS"
+ },
+ "5ee45e93bc8f": {
+  "page": "index.html",
+  "text": "<img1>dreem"
+ },
+ "fc338f87a058": {
+  "page": "index.html",
+  "text": "Features"
+ },
+ "a479c9c34e87": {
+  "page": "index.html",
+  "text": "Download"
+ },
+ "cd9e8f38bcfe": {
+  "page": "index.html",
+  "text": "Tour"
+ },
+ "7b4379a60050": {
+  "page": "index.html",
+  "text": "Specs"
+ },
+ "8fa41d59c259": {
+  "page": "index.html",
+  "text": "Releases"
+ },
+ "ef6e066c831a": {
+  "page": "index.html",
+  "text": "dreem"
+ },
+ "fb8d61cd2922": {
+  "page": "index.html",
+  "text": "<span1>A real-time 3D simulator for robots and their networks.</span1> <span2>It shows every joint, actuator and sensor and the tsLAN network that joins them. Put the robot at a table under physics and drive it from a VR headset, a recording or a vision-language-action&nbsp;model.</span2>"
+ },
+ "6ad24c14c943": {
+  "page": "index.html",
+  "text": "<!-- released --> <a1>Download <span1>{v}</span1></a1> <a2>Release notes</a2> <!-- /released --> <!-- unreleased --> <a3>Take the tour</a3> <a4>First release</a4> <!-- /unreleased -->"
+ },
+ "6c23b14c587f": {
+  "page": "index.html",
+  "text": "Free for noncommercial use under the PolyForm Noncommercial License. For Linux, Windows and macOS."
+ },
+ "7a73887eebd4": {
+  "page": "index.html",
+  "text": "The Scramble Reference Robot, Scramble Tools' own humanoid, one of the six robots that come with dreem."
+ },
+ "eddf2820e8a1": {
+  "page": "index.html",
+  "text": "What dreem does"
+ },
+ "12d938a8f046": {
+  "page": "index.html",
+  "text": "Every part, in four views"
+ },
+ "566e3a56355a": {
+  "page": "index.html",
+  "text": "X-ray, solid, stick figure or skeleton, with every joint, actuator and sensor where it sits as the robot moves. The robot runs on the tsLAN protocol and safety stack, so you can flip a CRC bit in a frame or fault a whole limb and see how it responds."
+ },
+ "013c9b45ea45": {
+  "page": "index.html",
+  "text": "The network inside"
+ },
+ "ea6a9af11d52": {
+  "page": "index.html",
+  "text": "The network view draws the robot's on-body tsLAN network over its skeleton: the compute, the zone switches, the endpoint modules and a wire to every actuator and sensor, each stream animated in its kind's color. Click a part to see what it carries."
+ },
+ "1df85db9916e": {
+  "page": "index.html",
+  "text": "Six robots to start"
+ },
+ "0cc5cee1e92b": {
+  "page": "index.html",
+  "text": "The Scramble Reference Robot, two Unitree G1s, one with Dex1 grippers and one with Inspire Hands, and Unitree's H2X humanoid, AS2 quadruped and Z1 arm come with dreem. You can change any of them, and dreem keeps your changes apart from the robot as shipped."
+ },
+ "1a0b005e3a13": {
+  "page": "index.html",
+  "text": "Robots as files"
+ },
+ "3ec010d38c46": {
+  "page": "index.html",
+  "text": "Each robot is a folder of OpenUSD files, which other USD tools can open too. Edit one and the robot on screen reloads."
+ },
+ "91d08bc0f6c9": {
+  "page": "index.html",
+  "text": "Design in Blender"
+ },
+ "cb6d46fd81fe": {
+  "page": "index.html",
+  "text": "The dreem robots extension for Blender 5.2 or later lets you lay out a robot's links, joints, actuators, sensors and wiring on the shell you model, then save it for dreem. dreem offers to install it."
+ },
+ "a850aea5c5c5": {
+  "page": "index.html",
+  "text": "Import from URDF"
+ },
+ "6b160b0ff203": {
+  "page": "index.html",
+  "text": "Give dreem a folder with a robot's URDF and it makes a robot file from it. A STEP assembly in the folder adds the actuator housings, joint axes and sensor bodies, and an OBJ file with objects named after the links becomes the shell."
+ },
+ "1d281d15f376": {
+  "page": "index.html",
+  "text": "Linkages"
+ },
+ "5532b03bcb98": {
+  "page": "index.html",
+  "text": "An actuator can turn its joint directly or through cranks and rods, a screw-driven rod or a pull-pull cable, the way a forearm motor works a finger. Each joint is rated by the torque and speed its motors can give it."
+ },
+ "fc9081cf187b": {
+  "page": "index.html",
+  "text": "Drive it from a headset"
+ },
+ "49c718af4782": {
+  "page": "index.html",
+  "text": "Open dreem's page in a VR headset's browser and pair it once with a code. The robot's head and hands then follow yours, down to each finger when the headset tracks your hands, within the joints' ratings and without the robot's parts passing through each other."
+ },
+ "2f29c4a41b78": {
+  "page": "index.html",
+  "text": "Record and replay"
+ },
+ "2b0f858b0356": {
+  "page": "index.html",
+  "text": "Record a headset session and play it back round and round, or run one of the built-in motion patterns."
+ },
+ "a1d1c7e116e5": {
+  "page": "index.html",
+  "text": "A table to work at"
+ },
+ "0d82f0501b0d": {
+  "page": "index.html",
+  "text": "Put the robot at a table under physics with a cube, blocks, a bowl, a mug and a pitcher, and its hands can push, lift and drop them. Drawers slide and doors swing when a hand pulls their handles."
+ },
+ "861937a0243b": {
+  "page": "index.html",
+  "text": "Your own objects"
+ },
+ "7d4c0d33263a": {
+  "page": "index.html",
+  "text": "Import OBJ and STL meshes, set their units, up axis, material and color in a preview, and place them on the table."
+ },
+ "f5372bd8822a": {
+  "page": "index.html",
+  "text": "Policy control"
+ },
+ "0b9c6d3dee12": {
+  "page": "index.html",
+  "text": "A vision-language-action model served by NVIDIA's GR00T can drive the robot. It sees the robot's head camera and gets its task in plain words."
+ },
+ "0d3b187ab1b3": {
+  "page": "index.html",
+  "text": "Still being worked on"
+ },
+ "0abb6008f94f": {
+  "page": "index.html",
+  "text": "These are off until you turn them on."
+ },
+ "b718f8c3a837": {
+  "page": "index.html",
+  "text": "Experimental"
+ },
+ "4ad3e2141b2a": {
+  "page": "index.html",
+  "text": "Liquid"
+ },
+ "5bb8950fc2c6": {
+  "page": "index.html",
+  "text": "Water in the pitcher sloshes, pours, fills the mug and spreads on the table. The robot's hands don't stir it yet."
+ },
+ "1671bd3ab12c": {
+  "page": "index.html",
+  "text": "UnifoLM-WLA"
+ },
+ "92b9c03946b8": {
+  "page": "index.html",
+  "text": "Unitree's UnifoLM-WLA drives the whole robot from its own model server. Walking sideways and turning aren't simulated yet."
+ },
+ "0c8ef35233c5": {
+  "page": "index.html",
+  "text": "Gemini Robotics ER 2"
+ },
+ "62f446ef31e9": {
+  "page": "index.html",
+  "text": "Google's Gemini Robotics ER 2 plans the robot's moves from the head camera's picture and a task. Google bills each call."
+ },
+ "e7a1f0289707": {
+  "page": "index.html",
+  "text": "The network view, on the Unitree G1 with Inspire Hands"
+ },
+ "855757101c4c": {
+  "page": "index.html",
+  "text": "The table scene"
+ },
+ "e98a76f5d9a2": {
+  "page": "index.html",
+  "text": "Four of the five views"
+ },
+ "5cfac96fecde": {
+  "page": "index.html",
+  "text": "The robots that come with dreem"
+ },
+ "ad3edae34bf7": {
+  "page": "index.html",
+  "text": "<a1>Take the tour</a1>"
+ },
+ "9ac25773ae70": {
+  "page": "index.html",
+  "text": "dreem <span1>{v}</span1> for Linux and Windows on x86_64, and for macOS on Apple silicon and Intel Macs. Every file is on the <a1>release page</a1>, and <code>SHA256SUMS</code> there lists their checksums. The Windows files are signed by Scramble Tools LLC, and the macOS app is notarized by Apple."
+ },
+ "bc0792d8dc81": {
+  "page": "index.html",
+  "text": "System"
+ },
+ "fd6c3ebf7bef": {
+  "page": "index.html",
+  "text": "Install"
+ },
+ "f4ed122a8f3a": {
+  "page": "index.html",
+  "text": "Debian 13, Ubuntu 24.04 and later"
+ },
+ "5c2ceb011c6e": {
+  "page": "index.html",
+  "text": ".deb: <span1></span1>"
+ },
+ "f0509c1d90ca": {
+  "page": "index.html",
+  "text": "Fedora 40 and later"
+ },
+ "cce5a375a053": {
+  "page": "index.html",
+  "text": ".rpm: <span1></span1>"
+ },
+ "0a89342e9fcb": {
+  "page": "index.html",
+  "text": "Arch Linux"
+ },
+ "05b79d11d024": {
+  "page": "index.html",
+  "text": "<a1>PKGBUILD</a1>"
+ },
+ "65639da05b17": {
+  "page": "index.html",
+  "text": "<code>makepkg -si</code> in a folder holding the PKGBUILD, which fetches the release's archive"
+ },
+ "87e41b5ab2fb": {
+  "page": "index.html",
+  "text": "Any Linux with glibc 2.39 or later"
+ },
+ "899270b24cbc": {
+  "page": "index.html",
+  "text": ".tar.gz: <span1></span1>"
+ },
+ "24f9c7625fa0": {
+  "page": "index.html",
+  "text": "Unpack it and run <code>usr/bin/dreem</code>"
+ },
+ "de89bebd80f9": {
+  "page": "index.html",
+  "text": "Windows 10 and 11"
+ },
+ "788c00d4d4cf": {
+  "page": "index.html",
+  "text": ".msi: <span1></span1>"
+ },
+ "d5ee7f6abe43": {
+  "page": "index.html",
+  "text": "Run it, then start dreem from the Start menu"
+ },
+ "2e5bc9017e82": {
+  "page": "index.html",
+  "text": "Windows, without installing"
+ },
+ "ac9e045e513d": {
+  "page": "index.html",
+  "text": ".zip: <span1></span1>"
+ },
+ "8976e9987765": {
+  "page": "index.html",
+  "text": "Unpack it and run <code>dreem\\bin\\dreem.exe</code>"
+ },
+ "aff7794e8dce": {
+  "page": "index.html",
+  "text": "macOS 12 and later"
+ },
+ "a0b6e9da338d": {
+  "page": "index.html",
+  "text": ".dmg: <span1></span1>"
+ },
+ "93bc38c408a6": {
+  "page": "index.html",
+  "text": "Open it and drag dreem to Applications"
+ },
+ "c1c852ec76ab": {
+  "page": "index.html",
+  "text": "dreem's first release is on its way, for Linux on x86_64. Its Debian, Fedora and Arch Linux packages will be here, along with a plain archive for any other distribution with glibc 2.39 or later."
+ },
+ "5ecb919e5eb2": {
+  "page": "index.html",
+  "text": "On Linux, dreem needs a GPU with a Vulkan driver, and Wayland or X11. The packages bring in the rest. The Debian and Fedora ones suggest Mesa's Vulkan drivers, and on Arch you install your GPU's Vulkan driver yourself. On Windows it needs a GPU that runs DirectX 12 or Vulkan. On every system, the release leaves out the CAD reader for the object library, so objects import from OBJ and STL files only. Robot import still reads STEP assemblies."
+ },
+ "3229609e1543": {
+  "page": "index.html",
+  "text": "License"
+ },
+ "ec4ad598b345": {
+  "page": "index.html",
+  "text": "dreem is free for any noncommercial purpose under the <a1>PolyForm Noncommercial License {v}</a1>. That covers personal research, study and hobby use, and use by charities, schools, universities, public research organizations and government. Using dreem in or for a business needs a commercial license from Scramble Tools, so <a2>get in touch</a2>."
+ },
+ "e9ee02866d59": {
+  "page": "index.html",
+  "text": "dreem's source code is not public. The third-party software dreem includes keeps its own licenses, listed in <code>THIRD-PARTY-LICENSES.txt</code>. Once dreem is installed, all its licenses are in <code>/usr/share/licenses/dreem</code> on Linux, in <code>share\\licenses\\dreem</code> where dreem is installed on Windows, and in <code>Contents/Resources/licenses</code> in <code>dreem.app</code> on macOS. The Unitree and Wuji licenses for the robots made from their robot descriptions are in <code>robots</code> there."
+ },
+ "cf01481f626d": {
+  "page": "index.html",
+  "text": "Privacy"
+ },
+ "afde8cdcca90": {
+  "page": "index.html",
+  "text": "dreem has no accounts and sends no telemetry. It talks to other computers only for features you turn on. The teleoperation page it serves goes to your headset on your own network, and loads three.js from jsDelivr into the headset's browser. A policy server at the address you give gets the robot's camera pictures, its state and the task. With Gemini Robotics ER 2 chosen, Google's API gets the head camera's pictures and the task. This website sets no cookies and loads nothing from other sites."
+ },
+ "dd5a598602fa": {
+  "page": "index.html",
+  "text": "dreem is free for noncommercial use under the <a1>PolyForm Noncommercial License {v}</a1>. Made by <a2>Scramble Tools</a2>. NVIDIA, GR00T, Unitree, Wuji, Google, Gemini, Meta Quest, Blender, Windows and macOS are trademarks of their owners, who don't make or endorse dreem. <a3>License</a3> · <a4>Privacy</a4>"
+ },
+ "038bc6542f65": {
+  "page": "index.html",
+  "text": "dreem is a real-time 3D simulator for robots and their tsLAN networks, free for noncommercial use. It shows every joint, actuator and sensor as the robot moves and runs it under physics at a table. A VR headset, a recording or a vision-language-action model can drive it.",
+  "attribute": true
+ },
+ "e0aa6f1c8314": {
+  "page": "index.html",
+  "text": "The dreem icon",
+  "attribute": true
+ },
+ "a493d85003dd": {
+  "page": "index.html",
+  "text": "The Scramble Reference Robot walking in the X-ray view, with its actuators, sensors and frame showing through the shell",
+  "attribute": true
+ },
+ "7ca89d5b248a": {
+  "page": "index.html",
+  "text": "Pause the recording",
+  "attribute": true
+ },
+ "7cadc22287aa": {
+  "page": "index.html",
+  "text": "Play the recording",
+  "attribute": true
+ },
+ "ea8138afbb83": {
+  "page": "index.html",
+  "text": "The Unitree G1 with Inspire Hands in the network view, with wires to its actuators and sensors running along its limbs in each stream's color, and the tsLAN switches and modules in amber",
+  "attribute": true
+ },
+ "0870c6db37d3": {
+  "page": "index.html",
+  "text": "The Unitree G1 with Inspire Hands standing at the table, with an orange mug, a red cube, a yellow bowl and a blue pitcher on it",
+  "attribute": true
+ },
+ "b06d8ba1628f": {
+  "page": "index.html",
+  "text": "The Unitree G1 with Inspire Hands drawn four ways: X-ray, solid, stick figure and skeleton",
+  "attribute": true
+ },
+ "c44403f79b45": {
+  "page": "index.html",
+  "text": "The six robots that come with dreem: the Scramble Reference Robot, the Unitree G1 with Dex1 grippers and the Unitree G1 with Inspire Hands, then Unitree's H2X humanoid, AS2 quadruped and Z1 arm",
+  "attribute": true
+ },
+ "20e34d460ec6": {
+  "page": "tour.html",
+  "text": "A tour of dreem"
+ },
+ "5b4cb4c0c05a": {
+  "page": "tour.html",
+  "text": "What each part of dreem does and how to use it. The Blender extension that comes with dreem has <a1>a tour of its own</a1>."
+ },
+ "c3f2f26ce4d4": {
+  "page": "tour.html",
+  "text": "<a1>Robots</a1>"
+ },
+ "e075cf6396e1": {
+  "page": "tour.html",
+  "text": "<a1>Views</a1>"
+ },
+ "a5feb210b1af": {
+  "page": "tour.html",
+  "text": "<a1>Network</a1>"
+ },
+ "e6924aec553c": {
+  "page": "tour.html",
+  "text": "<a1>Running and faults</a1>"
+ },
+ "57e09635e73b": {
+  "page": "tour.html",
+  "text": "<a1>Motion and recordings</a1>"
+ },
+ "784172e69468": {
+  "page": "tour.html",
+  "text": "<a1>Table scene</a1>"
+ },
+ "ca0a21820599": {
+  "page": "tour.html",
+  "text": "<a1>Objects</a1>"
+ },
+ "004de45e7677": {
+  "page": "tour.html",
+  "text": "<a1>Teleoperation</a1>"
+ },
+ "ff2097c85a1b": {
+  "page": "tour.html",
+  "text": "<a1>Policy control</a1>"
+ },
+ "a839c77af69e": {
+  "page": "tour.html",
+  "text": "<a1>Settings and files</a1>"
+ },
+ "be46f2ffbe68": {
+  "page": "tour.html",
+  "text": "Robots"
+ },
+ "7fb5155a7ed9": {
+  "page": "tour.html",
+  "text": "The robot menu at the left of the toolbar lists the robots that come with dreem and the ones in your robots folder. Six come with dreem: the Scramble Reference Robot, an H2X with Wuji Hand 2 hands; the Unitree G1 with Dex1 grippers; the Unitree G1 with Inspire Hands, which dreem starts on; and Unitree's H2X humanoid, AS2 quadruped and Z1 arm. You can change them freely. dreem keeps your changes in your robots folder apart from the robot as shipped, so a later release's changes to the rest still come through, and Settings, Storage can undo them."
+ },
+ "ceba011370e5": {
+  "page": "tour.html",
+  "text": "Each robot is a folder of OpenUSD files: <code><em>name</em>.usda</code>, text that lists its links, joints, actuators, sensors and network, and <code><em>name</em>-geometry.usdc</code>, the shell for its body. The robots folder is <code>~/.local/share/dreem/robots</code> on Linux, <code>%APPDATA%\\dreem\\robots</code> on Windows and <code>~/Library/Application Support/dreem/robots</code> on macOS, unless you choose another under Settings, Storage. The robot on screen reloads whenever its files change, so you can edit a robot in any text editor and watch the change land. The <a1>file formats</a1> page describes the files, and the <a2>Blender extension</a2> edits them in Blender."
+ },
+ "45f746576f83": {
+  "page": "tour.html",
+  "text": "Importing a robot"
+ },
+ "87de0967938a": {
+  "page": "tour.html",
+  "text": "To bring in a robot of your own, open Settings, Robots, enter the folder that holds its URDF and press Import. The URDF gives the links and joints. If the folder also has a STEP assembly, dreem takes the actuator housings, joint axes and sensor bodies from it by their names: <code>actuator-<em>name</em> <em>motor</em></code>, <code>axis-<em>joint</em></code> and <code>sensor-<em>link</em></code>. An OBJ file whose objects are named after the links becomes the robot's shell. dreem saves the result as a robot folder in the robots folder, loads it, and notes anything it couldn't fit."
+ },
+ "24be61285e09": {
+  "page": "tour.html",
+  "text": "Views"
+ },
+ "13e030248b9c": {
+  "page": "tour.html",
+  "text": "Two menus in the toolbar set the view. One turns the camera to iso, front, side or top, and the other draws the robot one of five ways:"
+ },
+ "4bdbb1534b7d": {
+  "page": "tour.html",
+  "text": "<strong>X-ray</strong> shows the shell as glass, with the actuators, sensors and frame inside."
+ },
+ "43c922590fa2": {
+  "page": "tour.html",
+  "text": "<strong>Solid</strong> shows the body as it would look."
+ },
+ "b0ef9493cbe2": {
+  "page": "tour.html",
+  "text": "<strong>Stick</strong> shows just the links and joints, and <strong>Skeleton</strong> adds the actuators."
+ },
+ "ee0439e5588b": {
+  "page": "tour.html",
+  "text": "<strong>Network</strong> draws the robot's tsLAN network over its skeleton."
+ },
+ "bfdd38a68c96": {
+  "page": "tour.html",
+  "text": "Drag to turn the view, drag with the right button to move it, and scroll to zoom. Click a part to inspect it. The button beside Settings switches between light and dark."
+ },
+ "990d6bfe9eb0": {
+  "page": "tour.html",
+  "text": "X-ray, solid, stick figure and skeleton"
+ },
+ "53ebc572b4a4": {
+  "page": "tour.html",
+  "text": "Network"
+ },
+ "e8f202f9fe69": {
+  "page": "tour.html",
+  "text": "The network view shows how the robot's parts talk: the compute, the zone switches and the endpoint modules, and a wire to every actuator and sensor, run along the links through each joint the way a cable runs down a limb. Each stream is a line in its kind's color: actuator control, pressure sensors, other sensors, video and audio. A soft glow pulses once a beat, and dots run the way the data flows."
+ },
+ "dad9de2dfb82": {
+  "page": "tour.html",
+  "text": "The tsLAN parts are amber: the switches, the modules, and a mark on each device with a tsLAN endpoint of its own, such as a joint actuator. Devices without one, such as IMUs, cameras, microphones and touch pads, hang from an endpoint module on a local bus, drawn dashed. Click a switch, a module or the compute to see in the inspector what it hangs from, the streams it carries and the devices behind it."
+ },
+ "54a00322fd93": {
+  "page": "tour.html",
+  "text": "A robot file can describe its own network. For a robot without one, dreem draws a zonal layout."
+ },
+ "f227170bde74": {
+  "page": "tour.html",
+  "text": "The network view"
+ },
+ "cb3a083ef1f0": {
+  "page": "tour.html",
+  "text": "Running and faults"
+ },
+ "ecf34bb7b798": {
+  "page": "tour.html",
+  "text": "The toolbar runs, pauses and steps the simulation one frame at a time, and resets it. It has two stop buttons. The warning sign is a soft stop: it damps every safety group, then cuts the torque. The button beside it is safe torque off, which cuts every joint's torque at once."
+ },
+ "3a583c98a67b": {
+  "page": "tour.html",
+  "text": "The side panel sets the control rate (500 Hz to 4 kHz), the links' scale, and the motion's speed and amplitude, along with the joints' stiffness and damping. Under Safety &amp; Fault Injection you can flip a CRC bit in a frame, or fault one safety group, such as a leg or an arm, and see the safety stack respond. Clear &amp; Re-Arm brings the robot back. Values that went past their parts' ratings are listed there until you clear them."
+ },
+ "6b83573d56d4": {
+  "page": "tour.html",
+  "text": "The side panel"
+ },
+ "d67263dd5ead": {
+  "page": "tour.html",
+  "text": "Live TSN Telemetry counts the control cycles, the wire's throughput and the CRC rejections, and lists each safety group's state and each joint's angle and torque. Click a part in the view, or a joint in the list, to see its ratings and current values in the inspector."
+ },
+ "10223c71d28f": {
+  "page": "tour.html",
+  "text": "Motion and recordings"
+ },
+ "4dfa6aea5663": {
+  "page": "tour.html",
+  "text": "The motion menu in the toolbar lists the built-in patterns: a gait, a reach and wave, a step response, and holding home. Under them are the recordings made with the robot on screen, newest first. A recording plays the joints and the floor's travel round and round, blending from its end back to its start each time, at the motion speed set in the side panel. The robot eases over to whichever one you choose."
+ },
+ "bd7c011b0716": {
+  "page": "tour.html",
+  "text": "Table scene"
+ },
+ "90e1ae3a7172": {
+  "page": "tour.html",
+  "text": "Turn on Table Scene in the side panel and a table appears in front of the robot, just below its hands, with a wooden cube, a plastic bowl, a ceramic mug and a plastic pitcher. They're under physics: they fall, slide and tip. The robot's arms and hands push whatever they press into, and nothing pushes back on the robot."
+ },
+ "a65dff9e0e19": {
+  "page": "tour.html",
+  "text": "A hand whose thumb and fingers close on an object from opposite sides takes hold of it, and so do two hands pressing on it from either side. The object rides along until the hand opens, then drops. A hand sent down onto the table stops on it, and fingers stop where they meet what they close on."
+ },
+ "02eb5739b1b0": {
+  "page": "tour.html",
+  "text": "While the table scene is on, the robot's own motion holds at its home pose, so a pattern doesn't sweep its arms through the objects. The table stays put while the robot walks, so walking up to it brings it nearer."
+ },
+ "b1d855028408": {
+  "page": "tour.html",
+  "text": "Liquid in the Pitcher is experimental and off unless you turn it on. It fills the pitcher with about half a liter of water that sloshes, pours when the pitcher tips, fills the mug, and splashes and spreads on the table. A mug filling up gets heavier. The robot's hands don't stir it yet."
+ },
+ "72a83add2c5e": {
+  "page": "tour.html",
+  "text": "Objects"
+ },
+ "3546c17e1924": {
+  "page": "tour.html",
+  "text": "What's on the table comes from the object library. Open it with Object Library in the side panel, or the Objects tab in Settings. It lists what's on the table, with a button to take each off, and every object in the library, with Place to put one on the table at the clear spot nearest the robot."
+ },
+ "58009110ddbb": {
+  "page": "tour.html",
+  "text": "The library comes with a cube, a green and a yellow block, a bowl, a mug, a pitcher, the Scrambox, a chair, stairs, a cabinet for the table with three drawers, and a kitchen cabinet with two doors. Place puts the ones that stand on the floor, such as the chair and the kitchen cabinet, beside the table, clear of everything else. A hand that takes hold of a drawer's or a door's handle pulls the drawer out or swings the door round its hinge."
+ },
+ "6bb777b8d02c": {
+  "page": "tour.html",
+  "text": "Import adds your own. Pick an OBJ or STL file, and a preview shows it standing on a patch of table ruled every centimeter, with its size and roughly its mass. Set its name, its units (m, cm, mm or in), which axis is up, a quarter turn if it needs one, what it's made of and its color. Wood, plastic, ceramic, metal and rubber each have their own density and friction. Save splits the mesh into convex pieces for the physics and adds it to the library."
+ },
+ "b1539baab28c": {
+  "page": "tour.html",
+  "text": "Teleoperation"
+ },
+ "a3517829640c": {
+  "page": "tour.html",
+  "text": "You can drive the robot from a VR headset whose browser runs WebXR, such as a Meta Quest's. Under Settings, Teleop, turn on Teleoperation. dreem then serves a page over HTTPS on port 8443, at this computer's name (<code>https://<em>hostname</em>.local:8443/</code>) or its address. Open it in the headset's browser on the same network. The certificate is dreem's own, so the browser asks about it once, and your firewall has to let the port through."
+ },
+ "6a12c34e21de": {
+  "page": "tour.html",
+  "text": "The first time a headset connects, dreem asks on the desktop whether to allow it, and both show the same code. After that dreem knows the headset, and the Teleop tab can forget it."
+ },
+ "8a0ff30d1804": {
+  "page": "tour.html",
+  "text": "In VR the robot stands in front of you. Stand or sit the way it stands and hold still for a moment, or press A, and from then on its head follows yours and its hands go where yours are, scaled to its size. With hand tracking, every finger follows yours. With controllers, the trigger or grip closes a hand and the left stick walks the robot. B moves you between standing behind the robot, facing it and seeing from its head, and Y pauses."
+ },
+ "59077892b2bc": {
+  "page": "tour.html",
+  "text": "The limiter keeps the robot within its joints' ratings, and the collision setting keeps its parts from passing through each other. You can turn either off. With the limiter off, a joint pushed past a rating faults until you re-arm it."
+ },
+ "5b4aaad57a92": {
+  "page": "tour.html",
+  "text": "Turn your left palm toward your face and pinch, or press X, for the headset menu, with Pause, View, Limiter, Collisions, Calibrate, Show hands, Record and Help. dreem's window shows a copy of it for anyone watching. Record counts down from three and keeps everything until you press it again. Recordings go in <code>teleop/recordings</code> in dreem's data folder (<code>~/.local/share/dreem</code> on Linux), and show up in the motion menu."
+ },
+ "b91b28124f2d": {
+  "page": "tour.html",
+  "text": "A vision-language-action policy served by NVIDIA's GR00T can drive the robot's hands. Under Settings, Policy, give the server's address, write the task in words, and turn on Policy control. That turns on the table scene, and dreem sends the policy the head camera's picture, each hand's state and the task. The policy answers with a chunk of actions, which dreem runs within the joints' ratings, as it does a headset's. The Policy tab shows the picture the policy last saw and how long each chunk took."
+ },
+ "ace0fbc2582b": {
+  "page": "tour.html",
+  "text": "Experimental policies"
+ },
+ "176138259be2": {
+  "page": "tour.html",
+  "text": "Two more are still being worked on, and you choose them in the settings file. With <code>harness = \"unifolm\"</code> under <code>[policy]</code>, Unitree's UnifoLM-WLA drives the whole robot from its own model server. With <code>harness = \"gemini\"</code>, Google's Gemini Robotics ER 2 plans for the robot: it sees the head camera's picture and the task, and calls tools to move, raise, lower, open and close a hand. Start dreem with your API key in <code>GEMINI_API_KEY</code>. Google bills each call."
+ },
+ "9d8ef0490e4c": {
+  "page": "tour.html",
+  "text": "Settings and files"
+ },
+ "89f6c4a25e0d": {
+  "page": "tour.html",
+  "text": "Settings has a tab each for general settings, display, robots, objects, storage, teleoperation and policy. dreem keeps them in <code>dreem.toml</code>, which you can edit by hand while dreem is closed. On Linux that's <code>~/.config/dreem.toml</code>, and your robots, objects and teleoperation files are under <code>~/.local/share/dreem</code>. On Windows they're all in <code>%APPDATA%\\dreem</code>, and on macOS in <code>~/Library/Application Support/dreem</code>."
+ },
+ "f767c0dbe809": {
+  "page": "tour.html",
+  "text": "What each part of dreem does and how to use it: robots, robot files and importing from URDF, the views, the network, faults, the table scene, objects, VR teleoperation, recordings and policy control.",
+  "attribute": true
+ },
+ "f5cbdf6bfb51": {
+  "page": "tour.html",
+  "text": "Contents",
+  "attribute": true
+ },
+ "66ea11b14be8": {
+  "page": "tour.html",
+  "text": "dreem with the side panel open beside the Unitree G1 with Inspire Hands in X-ray: the control rate, the sliders for the motion and the joints, a fault button for each safety group, and the switches for the 3D world",
+  "attribute": true
+ },
+ "a9886337c4a2": {
+  "page": "blender.html",
+  "text": "A tour of dreem robots for Blender"
+ },
+ "0bd58960c3fe": {
+  "page": "blender.html",
+  "text": "dreem robots for Blender"
+ },
+ "73035cd3fc41": {
+  "page": "blender.html",
+  "text": "dreem comes with an extension for Blender, for designing a robot's body: its links and joints, actuators, sensors and wiring, on the shell you model."
+ },
+ "a72dd560c2f5": {
+  "page": "blender.html",
+  "text": "<a1>Getting it</a1>"
+ },
+ "3fc0a93c76f8": {
+  "page": "blender.html",
+  "text": "<a1>Opening a robot</a1>"
+ },
+ "4640aea4b06b": {
+  "page": "blender.html",
+  "text": "<a1>The dreem view</a1>"
+ },
+ "7bb8be4df7ac": {
+  "page": "blender.html",
+  "text": "<a1>Selecting and joints</a1>"
+ },
+ "20155bab4bc0": {
+  "page": "blender.html",
+  "text": "<a1>Actuators and pushrods</a1>"
+ },
+ "f02f19e288c2": {
+  "page": "blender.html",
+  "text": "<a1>Wiring</a1>"
+ },
+ "e55aad4324b7": {
+  "page": "blender.html",
+  "text": "<a1>Adding parts</a1>"
+ },
+ "e2fce7785287": {
+  "page": "blender.html",
+  "text": "<a1>Saving</a1>"
+ },
+ "719e1944790e": {
+  "page": "blender.html",
+  "text": "<a1>The robot in Blender</a1>"
+ },
+ "b4f67e424077": {
+  "page": "blender.html",
+  "text": "Getting it"
+ },
+ "ea14d1b4a069": {
+  "page": "blender.html",
+  "text": "The extension works in Blender 5.2 or later. When dreem finds a Blender without it, it offers to install it there, and Settings, Robots installs it at any time. Everything it adds is in the 3D viewport's sidebar: press N and pick the dreem tab."
+ },
+ "2ed65390b34e": {
+  "page": "blender.html",
+  "text": "The extension reads and writes robot files through dreem-mcp, the robot tool that comes with dreem, so a robot saved from Blender goes through the same checks as any other edit. It finds dreem-mcp where dreem installed it. If it can't, set the path in the extension's preferences. The extension is free software under the GPL, version 3 or later, as Blender requires of its extensions."
+ },
+ "fe3e1ec22ee1": {
+  "page": "blender.html",
+  "text": "Opening a robot"
+ },
+ "6e8bf15f4626": {
+  "page": "blender.html",
+  "text": "Open robot, at the top of the dreem tab, lists the robots in dreem's robots folder by name and ticks the one that's open. Other file… opens a robot file from anywhere. Choosing a robot builds it in the scene. A scene holds one robot, so if it already has one, Blender asks before replacing it, and Ctrl+Z brings it back."
+ },
+ "ece5d2a12b8f": {
+  "page": "blender.html",
+  "text": "The robots that come with dreem aren't in your robots folder, so the list leaves them out. Open one with Other file…, from <code>/usr/share/dreem/robots</code> if you installed a Linux package, or from wherever <a1>dreem keeps its data</a1> on your system. Edit it and save it, and your changes go to your robots folder, as they do when you edit it any other way. Its shell stays as shipped: dreem-mcp refuses a save that changes it. Robot files from dreem {v} show grayed out until dreem converts them, which it does when it starts."
+ },
+ "4d04dac1fe18": {
+  "page": "blender.html",
+  "text": "The Open robot menu, with nothing in the robots folder yet"
+ },
+ "1b1ea5e9f9f1": {
+  "page": "blender.html",
+  "text": "The dreem view"
+ },
+ "4856836faa73": {
+  "page": "blender.html",
+  "text": "The dreem view button in the Robot panel draws the robot the way dreem does: the shell as a blue X-ray glow on a dark stage, brighter where you look across a surface, with the shell's lines drawn over it. Press it again to go back to Solid. Iso, Front, Side and Top turn the view the way dreem's camera views do, and Open robot starts at Iso, dreem's opening view."
+ },
+ "13705b58915e": {
+  "page": "blender.html",
+  "text": "The buttons under Show turn each kind of drawing on and off: the joint chain, the joint axes, the network links and the bus wires. The joint chain draws a line from each joint to the joints after it, through the link between them, starting at the root link and splitting where a link carries more than one joint. Orbit, pan and zoom stay Blender's own: middle drag, Shift and middle drag, and the wheel."
+ },
+ "9d43d2a7a62f": {
+  "page": "blender.html",
+  "text": "The dreem view, from the front"
+ },
+ "d0cea45adb17": {
+  "page": "blender.html",
+  "text": "Selecting and joints"
+ },
+ "82d6b1e312b2": {
+  "page": "blender.html",
+  "text": "Opening a robot makes the dreem Select tool active. It picks the way dreem does: the item nearest the cursor, within a reach that grows with the item, so a link's small cross or a motor inside the body is easy to hit. A click goes through the shell to the parts inside. Selectable, in the Robot panel, picks which kinds of item a click can select: turn Shell on to select the meshes themselves, or turn the other kinds off to pick only wires where items crowd together."
+ },
+ "e2aca62378c6": {
+  "page": "blender.html",
+  "text": "The selected item's body turns amber, and its settings appear under Selected. A link's settings are those of the joint that leads into it: its kind (revolute, continuous, prismatic or fixed), its axis, its limits, effort and velocity, and Follows, which makes it copy another joint times a multiplier, plus an offset. Type the axis, or put the 3D cursor along it and click Axis to cursor."
+ },
+ "1065e1aeef4a": {
+  "page": "blender.html",
+  "text": "Each joint's marker shows how it moves. A turning joint gets a ring around its axis, drawn as the arc it can turn through, with an arrow the positive way and a pointer at its position. A sliding joint gets an arrow as long as its travel. The color is the axis: X red, Y green, Z blue. The selected link's joint is drawn larger, with a label giving its axis, limits and position."
+ },
+ "057e724610f9": {
+  "page": "blender.html",
+  "text": "Position turns or slides the selected joint to try a pose. Zero pose puts every joint back, and saving always writes the zero pose."
+ },
+ "092119a0f424": {
+  "page": "blender.html",
+  "text": "The left knee, bent with Position"
+ },
+ "c3a96ca6eeaa": {
+  "page": "blender.html",
+  "text": "Actuators and pushrods"
+ },
+ "77b3991a7064": {
+  "page": "blender.html",
+  "text": "An actuator is a housing on its link, drawn as a wire cylinder, with a motor from dreem's parts catalog. A rotary actuator's output turns about the housing's axis. It drives its joints directly, or works them through a pushrod's crank or a screw. A linear actuator slides prismatic joints, as a gripper's jaw or a slide is driven. Selected shows which it is and how it works its joints, along with its motor, its diameter, the joints it drives and its wires."
+ },
+ "d2076f57c1c9": {
+  "page": "blender.html",
+  "text": "A pushrod joins an actuator's crank pin to a ball joint on the link a joint moves, and it's drawn as a green line between the two. Move the ball joint to another link and the rod moves to that link's joint. When you pose the robot, dreem works out the crank's angle from the joints."
+ },
+ "00eef46e0650": {
+  "page": "blender.html",
+  "text": "An ankle motor that works its joints through a pushrod"
+ },
+ "233c1d63c1ce": {
+  "page": "blender.html",
+  "text": "Wiring"
+ },
+ "cca29fe4f8e4": {
+  "page": "blender.html",
+  "text": "A robot's wiring comes in two kinds, each with its own button under Show. Network links are tsLAN links over Ethernet, such as 100BASE-T1, between network nodes and the devices that have a tsLAN endpoint of their own. They're drawn solid magenta. Bus wires are local buses, such as SPI, CAN FD, RS-485 or an analog line, from an endpoint module to a device without an endpoint. They're drawn dashed and teal. Both run the way dreem routes them, along the links and through each joint on the way."
+ },
+ "61608174dfe3": {
+  "page": "blender.html",
+  "text": "The robots that come with dreem have no network of their own. dreem lays out a reference network for any robot without one when it runs it. To edit that network in Blender, write it into the robot with dreem-mcp's <code>generate_network</code>, then open the robot."
+ },
+ "2623cbc2e725": {
+  "page": "blender.html",
+  "text": "To connect two places, select them, Shift-clicking the second, then click Connect wire and pick the physical layer. A place is a network node, an actuator or a sensor. Select one to list its wires under Selected, where you can point a wire at another place, change its physical layer, jump to its far end or remove it. Click a wire to select it on its own, and Disconnect removes it. Wires follow their ends: rename a place and its wires go with it."
+ },
+ "77ffbf6500c8": {
+  "page": "blender.html",
+  "text": "An endpoint module and its wires"
+ },
+ "aa6b61eac02d": {
+  "page": "blender.html",
+  "text": "Adding parts"
+ },
+ "98bcacdfdf90": {
+  "page": "blender.html",
+  "text": "The Add panel appears once a robot is open. It puts a new link, rotary actuator, sensor or network node at the 3D cursor, on the selected link. Add linear actuator and Add pushrod need two items, so Shift-click the second. Make shell objects hands the selected meshes to a link, as its body."
+ },
+ "42072d063220": {
+  "page": "blender.html",
+  "text": "A joint comes with the link it moves. To add one:"
+ },
+ "1baae9a74032": {
+  "page": "blender.html",
+  "text": "Click the link the new one hangs from."
+ },
+ "5774981ef790": {
+  "page": "blender.html",
+  "text": "Put the 3D cursor where the joint goes, with Shift and a right-click."
+ },
+ "ea818762e709": {
+  "page": "blender.html",
+  "text": "Click Add link. A link appears at the cursor, with a revolute joint named after it that turns about its Z axis."
+ },
+ "01d52a2525a6": {
+  "page": "blender.html",
+  "text": "Under Selected, pick the joint's kind and axis, and tick Limits to set its range, effort and velocity."
+ },
+ "5047cb2e7088": {
+  "page": "blender.html",
+  "text": "Select the meshes for its body, then the link last, and click Make shell objects."
+ },
+ "c8dd31e96ce5": {
+  "page": "blender.html",
+  "text": "Drag Position to try the joint, then click Zero pose and Save robot."
+ },
+ "a63e31e23abb": {
+  "page": "blender.html",
+  "text": "The extension edits robots you open. It can't start a robot from nothing yet."
+ },
+ "bbbd9641de09": {
+  "page": "blender.html",
+  "text": "A new link on the robot's back"
+ },
+ "369c534df344": {
+  "page": "blender.html",
+  "text": "Saving"
+ },
+ "48e1d1f5f91d": {
+  "page": "blender.html",
+  "text": "Save robot hands the robot to dreem-mcp, which checks it as dreem does before it writes the robot file. A robot that doesn't hold together is refused with the reason, and nothing is saved. That includes a linear actuator on a joint that isn't prismatic, or a bus that doesn't join a device to an endpoint module. dreem-mcp also refuses a save when the robot file has changed since you opened it. dreem reloads the robot on screen when its file changes, so a save from Blender shows up there right away."
+ },
+ "ff897bb8b08d": {
+  "page": "blender.html",
+  "text": "A robot that was only opened and saved comes back the same, digit for digit, and a shell part you didn't touch keeps the geometry stored in the robot."
+ },
+ "8fb35ecd9e24": {
+  "page": "blender.html",
+  "text": "The robot in Blender"
+ },
+ "79de23c3ac9e": {
+  "page": "blender.html",
+  "text": "The scene is in meters, Z up, with the robot facing +X at its zero pose. Everything is in one collection named after the robot, with the shell meshes in a collection inside it. A link is an empty at its frame, parented to the link that carries it, and its joint's settings are on that empty. A shell object is a mesh parented to its link. An actuator is a wire cylinder on its link, a sensor is a cube empty and a network node is a sphere empty. Renaming any of them in Blender renames it wherever the robot refers to it. Cables and safety groups ride along unchanged; edit them with dreem-mcp."
+ },
+ "c195f12762a5": {
+  "page": "blender.html",
+  "text": "dreem is free for noncommercial use under the <a1>PolyForm Noncommercial License {v}</a1>. The dreem robots extension for Blender is licensed GPL-3.0-or-later. Made by <a2>Scramble Tools</a2>. Blender and Unitree are trademarks of their owners, who don't make or endorse dreem. <a3>License</a3> · <a4>Privacy</a4>"
+ },
+ "4d1a029af061": {
+  "page": "blender.html",
+  "text": "How to design a dreem robot's body in Blender with the dreem robots extension: opening robots, the dreem view, joints, actuators and pushrods, wiring, adding parts and saving.",
+  "attribute": true
+ },
+ "c3cf185eabca": {
+  "page": "blender.html",
+  "text": "Blender with the dreem tab open in the sidebar and the Scramble Reference Robot opened from /usr/share/dreem/robots. The Open robot menu shows the robots folder, ~/.local/share/dreem/robots, with no robots in it yet, then Other file…",
+  "attribute": true
+ },
+ "108744cbb4c5": {
+  "page": "blender.html",
+  "text": "The Scramble Reference Robot from the front in the dreem view, a blue glow on a dark stage with its joint chain drawn over it, beside the Robot panel with the dreem view button pressed",
+  "attribute": true
+ },
+ "df44b5bff9ce": {
+  "page": "blender.html",
+  "text": "The Scramble Reference Robot's left leg from the side in the dreem view, with the knee bent and the shin glowing amber as the selected link. A green ring at the knee carries the label left_knee_joint: turns about Y, -10° to 145°, at 52°, and Selected shows the joint's kind, axis, limits and position",
+  "attribute": true
+ },
+ "9126208a31b9": {
+  "page": "blender.html",
+  "text": "The Scramble Reference Robot's lower legs in the dreem view, with the left ankle's upper motor selected. Selected says it's rotary and working one rod through cranks, with a 5019-16 motor driving the ankle's pitch and roll joints. The pushrods run as green lines from the motors down to the feet",
+  "attribute": true
+ },
+ "6da4801d168d": {
+  "page": "blender.html",
+  "text": "The Scramble Reference Robot's arms from its left side in the dreem view, with the network generate_network wrote into it. The left wrist's endpoint module is selected, and its network link to the wrist yaw motor and its SPI bus to the wrist IMU glow amber. The other network links run magenta along the arms and body, the right hand's SPI bus is dashed teal, and Selected lists the module's two wires",
+  "attribute": true
+ },
+ "0d37373c6a91": {
+  "page": "blender.html",
+  "text": "The Scramble Reference Robot from behind in the dreem view, with a new link added on its back at the 3D cursor. A blue ring marks its joint, labeled link_joint: turns about Z, no limits set, at 0°, and Selected shows the new revolute joint",
+  "attribute": true
+ },
+ "c403440290bc": {
+  "page": "specs.html",
+  "text": "dreem specifications"
+ },
+ "0c709f9886c3": {
+  "page": "specs.html",
+  "text": "Specifications"
+ },
+ "0d6ef671ef28": {
+  "page": "specs.html",
+  "text": "What dreem runs on and what it simulates."
+ },
+ "e26dfc1f8d96": {
+  "page": "specs.html",
+  "text": "Systems"
+ },
+ "83ad8510bbd3": {
+  "page": "specs.html",
+  "text": "Linux"
+ },
+ "b852f08e19c7": {
+  "page": "specs.html",
+  "text": "glibc 2.39 or later (Debian 13, Ubuntu 24.04, Fedora 40, Arch Linux and newer) on x86_64, with a GPU that has a Vulkan driver, and Wayland or X11"
+ },
+ "26d9c28d789c": {
+  "page": "specs.html",
+  "text": "Windows"
+ },
+ "8ea56c93ae11": {
+  "page": "specs.html",
+  "text": "Windows 10 or 11 on x86_64, with a GPU that runs DirectX 12 or Vulkan"
+ },
+ "cd6fdcbf5a86": {
+  "page": "specs.html",
+  "text": "macOS"
+ },
+ "31cb8ffc6f60": {
+  "page": "specs.html",
+  "text": "macOS 12 or later, on Apple silicon or an Intel Mac"
+ },
+ "0a999012ffb8": {
+  "page": "specs.html",
+  "text": "Packages"
+ },
+ "d15d112a3777": {
+  "page": "specs.html",
+  "text": "For Linux, a Debian package, an RPM package, an Arch Linux PKGBUILD and a plain archive. For Windows, an MSI installer and a zip, signed by Scramble Tools LLC. For macOS, a disk image holding <code>dreem.app</code>, signed by Scramble Tools LLC and notarized by Apple."
+ },
+ "3e2c5704094d": {
+  "page": "specs.html",
+  "text": "Included"
+ },
+ "dd97434b6f58": {
+  "page": "specs.html",
+  "text": "The Scramble Reference Robot, an H2X with Wuji Hand 2 hands and 31 actuators (its fingers have none yet); the Unitree G1 with Dex1 grippers, with 29 actuators; the Unitree G1 with Inspire Hands, with 41; and Unitree's H2X humanoid with 31, AS2 quadruped with 12 and Z1 arm with 7. dreem starts on the G1 with Inspire Hands."
+ },
+ "919d778bf2de": {
+  "page": "specs.html",
+  "text": "Robot files"
+ },
+ "3757ac680eb3": {
+  "page": "specs.html",
+  "text": "OpenUSD, a folder per robot (see <a1>formats</a1>). The robot on screen reloads when its files change."
+ },
+ "e1ed43f54355": {
+  "page": "specs.html",
+  "text": "Blender"
+ },
+ "d5d5274e54e8": {
+  "page": "specs.html",
+  "text": "dreem comes with the dreem robots extension, for designing robots in Blender 5.2 or later. When dreem finds a Blender without it, it offers to install it there, and Settings, Robots installs it at any time. The <a1>Blender tour</a1> shows what it does."
+ },
+ "d6fbc9d2bdd5": {
+  "page": "specs.html",
+  "text": "Import"
+ },
+ "9d268b0aea39": {
+  "page": "specs.html",
+  "text": "A URDF for the links and joints and an OBJ shell whose objects are named after the links, with an optional STEP assembly for the actuator housings, joint axes and sensor bodies"
+ },
+ "630a975eceb2": {
+  "page": "specs.html",
+  "text": "Joints"
+ },
+ "d467f97e5745": {
+  "page": "specs.html",
+  "text": "Revolute, continuous, prismatic and fixed, with limits, and joints that follow others"
+ },
+ "9ee6da187231": {
+  "page": "specs.html",
+  "text": "Actuators"
+ },
+ "6e111184779d": {
+  "page": "specs.html",
+  "text": "Driving a joint directly, through cranks and rods, through a screw-driven rod, or through pull-pull cables crossing the joints on the way. Each joint is held to its motors' rated torque, which falls along their torque-speed envelope as they turn faster."
+ },
+ "711bf3598846": {
+  "page": "specs.html",
+  "text": "Sensors"
+ },
+ "73eb2e56e56e": {
+  "page": "specs.html",
+  "text": "IMUs, cameras and depth cameras, lidar, hands' touch arrays, foot contact pads, microphones and speakers, the battery and the onboard computers"
+ },
+ "87caaf99e0b6": {
+  "page": "specs.html",
+  "text": "The robot's tsLAN network: its compute, zone switches and endpoint modules, a wire to every actuator and sensor, and local buses such as SPI, MIPI CSI-2, I2S and RS-485 to devices without an endpoint of their own. For a robot without one, dreem draws a zonal layout."
+ },
+ "b16e64b80ff0": {
+  "page": "specs.html",
+  "text": "X-ray, solid, stick figure, skeleton and network, from iso, front, side or top"
+ },
+ "8e34943c353e": {
+  "page": "specs.html",
+  "text": "Simulation"
+ },
+ "443ff8661270": {
+  "page": "specs.html",
+  "text": "Control rate"
+ },
+ "5d3356aec096": {
+  "page": "specs.html",
+  "text": "500 Hz, 1, 2 or 4 kHz"
+ },
+ "1ed77c3f7ffc": {
+  "page": "specs.html",
+  "text": "Protocol"
+ },
+ "cf6e90f99510": {
+  "page": "specs.html",
+  "text": "The tsLAN protocol and safety stack, with end-to-end CRC checks"
+ },
+ "e08aa1b9a066": {
+  "page": "specs.html",
+  "text": "Fault injection"
+ },
+ "0009087eaa6a": {
+  "page": "specs.html",
+  "text": "A flipped CRC bit, a fault in one safety group, or a soft stop or safe torque off for the whole robot, then clear and re-arm"
+ },
+ "6dd4fe806eb6": {
+  "page": "specs.html",
+  "text": "Telemetry"
+ },
+ "85349a26eec1": {
+  "page": "specs.html",
+  "text": "Control cycles, wire throughput, CRC rejections, each safety group's state, and each joint's angle and torque"
+ },
+ "e040db2b7f13": {
+  "page": "specs.html",
+  "text": "Motion"
+ },
+ "7899882ce278": {
+  "page": "specs.html",
+  "text": "A gait, a reach and wave, a step response, holding home, or a recording, at the speed and amplitude you set"
+ },
+ "96b6180545f8": {
+  "page": "specs.html",
+  "text": "Physics"
+ },
+ "c1f65ddb75ed": {
+  "page": "specs.html",
+  "text": "Engine"
+ },
+ "3b93c08d3268": {
+  "page": "specs.html",
+  "text": "Rapier, stepped at 500 Hz"
+ },
+ "949db9b19f93": {
+  "page": "specs.html",
+  "text": "A table set below the robot's hands, with a cube, a bowl, a mug and a pitcher. The robot's arms and hands push what they press into, and a hand closing on an object from opposite sides takes hold of it."
+ },
+ "a3f6f9211f45": {
+  "page": "specs.html",
+  "text": "Blocks, discs, ring walls and convex hulls, made of wood, plastic, ceramic, metal or rubber, for density and friction"
+ },
+ "e7f399106ca1": {
+  "page": "specs.html",
+  "text": "OBJ and STL, with units (m, cm, mm or in), up axis, a quarter turn, material and color set in a preview. An imported mesh is split into up to 16 convex pieces for the physics."
+ },
+ "a410ac4cd3a8": {
+  "page": "specs.html",
+  "text": "Liquid (experimental)"
+ },
+ "511287eb9c55": {
+  "page": "specs.html",
+  "text": "About half a liter as some 650 particles, moved as a nearly incompressible fluid at 120 steps a second"
+ },
+ "c998dfecf2dc": {
+  "page": "specs.html",
+  "text": "Headsets"
+ },
+ "70b887813d9d": {
+  "page": "specs.html",
+  "text": "Any headset whose browser runs WebXR, a Meta Quest's for one, on the same network"
+ },
+ "6512ee1541e9": {
+  "page": "specs.html",
+  "text": "Connection"
+ },
+ "48aeebd9ba3d": {
+  "page": "specs.html",
+  "text": "HTTPS on port 8443 (you can change it) at the computer's <code>.local</code> name or its address, with a self-signed certificate. Each headset is paired once, by a code shown on it and on the desktop."
+ },
+ "e81a151bd050": {
+  "page": "specs.html",
+  "text": "Tracking"
+ },
+ "0c74559971f6": {
+  "page": "specs.html",
+  "text": "Head, controllers, and all 25 joints of each tracked hand"
+ },
+ "61a0ae3b849d": {
+  "page": "specs.html",
+  "text": "Limits"
+ },
+ "b144dce68928": {
+  "page": "specs.html",
+  "text": "A limiter holds the robot to its joints' ratings, and the collision setting keeps its parts from passing through each other. You can turn either off."
+ },
+ "e236fb7a5ad2": {
+  "page": "specs.html",
+  "text": "Headset menu"
+ },
+ "c087e819ca9b": {
+  "page": "specs.html",
+  "text": "Pause, View, Limiter, Collisions, Calibrate, Show hands, Record and Help"
+ },
+ "38adb0a14125": {
+  "page": "specs.html",
+  "text": "Recordings"
+ },
+ "569dc09af6a6": {
+  "page": "specs.html",
+  "text": "Everything the headset sent and every frame of the robot, as JSON lines"
+ },
+ "a6dda0b08ac0": {
+  "page": "specs.html",
+  "text": "NVIDIA GR00T"
+ },
+ "91b8a7f82c86": {
+  "page": "specs.html",
+  "text": "A vision-language-action model served by GR00T, over its own protocol (ZeroMQ with msgpack). It gets the head camera at 256 by 256 pixels, each hand's state and the task, and its actions run at 20 steps a second."
+ },
+ "dcb734cb1d7e": {
+  "page": "specs.html",
+  "text": "UnifoLM-WLA (experimental)"
+ },
+ "4d401cba6383": {
+  "page": "specs.html",
+  "text": "Unitree's model server, over openpi's WebSocket protocol, driving the whole robot"
+ },
+ "b663637ee702": {
+  "page": "specs.html",
+  "text": "Gemini Robotics ER 2 (experimental)"
+ },
+ "37e94d29c9b0": {
+  "page": "specs.html",
+  "text": "Google's API, with your key in <code>GEMINI_API_KEY</code>. It plans with three tools: move a hand to a point in the picture, raise or lower a hand, open or close a hand. Google bills each call."
+ },
+ "2804d9f16a38": {
+  "page": "specs.html",
+  "text": "Formats"
+ },
+ "cb67e6905cdc": {
+  "page": "specs.html",
+  "text": "The <a1>file formats</a1> page describes each robot and object file in detail, with every schema and property dreem adds, and the exchange folder other programs edit robots through."
+ },
+ "3b14e7e507e7": {
+  "page": "specs.html",
+  "text": "OpenUSD. Each robot is a folder named after it, holding <code>&lt;name&gt;.usda</code>, the robot as text, and <code>&lt;name&gt;-geometry.usdc</code>, its shell meshes and their materials. Links and joints use the standard UsdPhysics schemas, so other USD tools can open, show and simulate the robot. Actuators, sensors, the network and safety groups use dreem's own schemas, which other tools keep and ignore. Lengths are in meters, Z is up and the robot faces +X."
+ },
+ "30d6fc1850e0": {
+  "page": "specs.html",
+  "text": "Robot import"
+ },
+ "93567186fede": {
+  "page": "specs.html",
+  "text": "A folder with a URDF for the links and joints, an OBJ shell whose objects are named after the links, and optionally a STEP assembly for the actuator housings, joint axes and sensor bodies"
+ },
+ "7f7812e8cd1b": {
+  "page": "specs.html",
+  "text": "Robot export"
+ },
+ "fdd23e5f3d54": {
+  "page": "specs.html",
+  "text": "The whole robot and its shell as one OpenUSD file, <code>.usda</code> or <code>.usdc</code>, for tools that want a single file. <code>dreem-mcp</code>, the MCP server for editing robots that comes with dreem, writes it."
+ },
+ "ea5cb2616f4d": {
+  "page": "specs.html",
+  "text": "OpenUSD, <code>&lt;name&gt;.usda</code>, with UsdPhysics for the body and dreem's object schema for what it's made of, its color, its solid pieces, and whether it stands on the table or the floor. Parts such as drawers and doors are bodies of their own, each sliding or turning on a joint between two stops, and an object can be fixed where it stands. An object made from a mesh keeps the mesh beside it in <code>&lt;name&gt;-geometry.usdc</code>."
+ },
+ "cf2d82b7dc07": {
+  "page": "specs.html",
+  "text": "Object import"
+ },
+ "f5077642fc0f": {
+  "page": "specs.html",
+  "text": "OBJ and STL meshes"
+ },
+ "9b677118a72c": {
+  "page": "specs.html",
+  "text": "Parts catalog"
+ },
+ "5b7ddf3c5941": {
+  "page": "specs.html",
+  "text": "<code>parts.toml</code>, in TOML: the real parts behind the actuators and sensors, with their datasheet ratings"
+ },
+ "c7f73bb54d92": {
+  "page": "specs.html",
+  "text": "Settings"
+ },
+ "275aedbc8d82": {
+  "page": "specs.html",
+  "text": "<code>dreem.toml</code>, in TOML, which you can edit by hand while dreem is closed"
+ },
+ "5971669b91ae": {
+  "page": "specs.html",
+  "text": "JSON lines, a file per teleoperation recording"
+ },
+ "b3f33223e5fc": {
+  "page": "specs.html",
+  "text": "Format numbers"
+ },
+ "694fbe4af244": {
+  "page": "specs.html",
+  "text": "Each robot and object file names the format it was written in: robots are format 2, and objects are format 1, or 2 when they use parts, the floor or fixing. A newer dreem reads older files, and an older one says when a file needs a newer dreem."
+ },
+ "7bfdca460d08": {
+  "page": "specs.html",
+  "text": "Files from dreem {v}"
+ },
+ "209ff07a13a3": {
+  "page": "specs.html",
+  "text": "Its TOML robot and object files are converted to OpenUSD when dreem starts, and the originals move to <code>toml-originals</code> beside them."
+ },
+ "1a8bf76f5cf8": {
+  "page": "specs.html",
+  "text": "Where dreem keeps its data"
+ },
+ "d9fe61fa39b7": {
+  "page": "specs.html",
+  "text": "dreem keeps your files apart from the data it comes with. An update replaces what dreem ships and leaves your settings, robots, objects and recordings alone."
+ },
+ "8b65c0958d31": {
+  "page": "specs.html",
+  "text": "Your folders"
+ },
+ "438eebe095e3": {
+  "page": "specs.html",
+  "text": "Settings in <code>~/.config/dreem.toml</code> and data in <code>~/.local/share/dreem</code>, or under <code>$XDG_CONFIG_HOME</code> and <code>$XDG_DATA_HOME</code> where those are set"
+ },
+ "fa6f6e9867b0": {
+  "page": "specs.html",
+  "text": "Settings and data in <code>~/Library/Application Support/dreem</code>"
+ },
+ "c924077ed93b": {
+  "page": "specs.html",
+  "text": "Settings and data in <code>%APPDATA%\\dreem</code>"
+ },
+ "7a3ffb8a324c": {
+  "page": "specs.html",
+  "text": "In your data folder"
+ },
+ "92c0f1e18726": {
+  "page": "specs.html",
+  "text": "A folder per robot, unless you choose another robots folder under Settings, Storage. When you change a robot that comes with dreem, only your changes are saved here, as a layer over the shipped robot, so a later release's fixes to it still come through."
+ },
+ "8ff8f36b8fa0": {
+  "page": "specs.html",
+  "text": "Your own objects. One with the same name as a shipped object is used in its place."
+ },
+ "1133ecd3d852": {
+  "page": "specs.html",
+  "text": "The headset connection's self-signed certificate and key, <code>cert.der</code> and <code>key.der</code>, with the key readable only by you where the system has file permissions. <code>names.txt</code> lists the names and addresses the certificate covers. While a headset drives the robot, <code>trace.jsonl</code> gets a line every tenth of a second of how the robot's hands stand against yours. It starts afresh each time, keeps the one before as <code>trace.previous.jsonl</code> and stops at 50 MB."
+ },
+ "31ebf0d31d79": {
+  "page": "specs.html",
+  "text": "A file per recording, named for when it started in UTC, such as <code>teleop-2026-12-14-193000.jsonl</code>"
+ },
+ "5aab3d210ce0": {
+  "page": "specs.html",
+  "text": "Data that comes with dreem"
+ },
+ "0f33e9c74989": {
+  "page": "specs.html",
+  "text": "<code>/usr/share/dreem</code> from the packages, or <code>usr/share/dreem</code> in the plain archive"
+ },
+ "7caaaa479628": {
+  "page": "specs.html",
+  "text": "<code>Contents/Resources/dreem</code> in <code>dreem.app</code>"
+ },
+ "8f677a83d8fc": {
+  "page": "specs.html",
+  "text": "<code>share\\dreem</code> in the install folder, which the installer puts in <code>C:\\Program Files\\dreem</code>"
+ },
+ "b36bd3985acc": {
+  "page": "specs.html",
+  "text": "What's in it"
+ },
+ "041cedcff43f": {
+  "page": "specs.html",
+  "text": "<code>robots</code>, a folder per robot; <code>objects</code>; <code>parts.toml</code>, the parts catalog; <code>blender</code>, the dreem robots extension for Blender; and <code>contents</code>, which lists what the release ships, so a robot a release drops goes away even when an update only adds and replaces files"
+ },
+ "c6c8308be2ee": {
+  "page": "specs.html",
+  "text": "Another folder"
+ },
+ "46e8664cf38c": {
+  "page": "specs.html",
+  "text": "Set <code>DREEM_DATA_DIR</code> to read the shipped data from another folder instead"
+ },
+ "d018b082e8a3": {
+  "page": "specs.html",
+  "text": "Technology"
+ },
+ "1d73e93dd0a8": {
+  "page": "specs.html",
+  "text": "Written in"
+ },
+ "e2ae20d9ae7f": {
+  "page": "specs.html",
+  "text": "Rust"
+ },
+ "7b4db7ef1fa2": {
+  "page": "specs.html",
+  "text": "Interface"
+ },
+ "c6e51b17de04": {
+  "page": "specs.html",
+  "text": "iced, drawn on the GPU through Vulkan"
+ },
+ "6801548a26fe": {
+  "page": "specs.html",
+  "text": "Rapier"
+ },
+ "bef020fa479b": {
+  "page": "specs.html",
+  "text": "License and privacy"
+ },
+ "662ab722867e": {
+  "page": "specs.html",
+  "text": "Free for noncommercial use under the <a1>PolyForm Noncommercial License {v}</a1>. Commercial use needs a license from <a2>Scramble Tools</a2>."
+ },
+ "cc295855776f": {
+  "page": "specs.html",
+  "text": "No accounts and no telemetry. See <a1>what dreem sends, and when</a1>."
+ },
+ "457cf8804e44": {
+  "page": "specs.html",
+  "text": "What dreem runs on, the robots it simulates, its physics, teleoperation and policy control, the file formats it reads and writes, and where it keeps its data.",
+  "attribute": true
+ },
+ "094e1bda3a61": {
+  "page": "formats.html",
+  "text": "dreem file formats"
+ },
+ "05a91092a66e": {
+  "page": "formats.html",
+  "text": "File formats"
+ },
+ "faf0e5660100": {
+  "page": "formats.html",
+  "text": "dreem's robots and library objects are OpenUSD files. This page sets out how each file is laid out, every schema and property dreem adds where no standard schema fits, and the exchange folder that other programs, such as the Blender extension, edit robots through. The <a1>specifications</a1> sum them up."
+ },
+ "27fa297019bf": {
+  "page": "formats.html",
+  "text": "<a1>Conventions</a1>"
+ },
+ "7651bbbb622f": {
+  "page": "formats.html",
+  "text": "<a1>Robot files</a1>"
+ },
+ "dc6cf45e2e05": {
+  "page": "formats.html",
+  "text": "<a1>Robot schemas</a1>"
+ },
+ "a440c60afb0c": {
+  "page": "formats.html",
+  "text": "<a1>Object files</a1>"
+ },
+ "d6b50a64481c": {
+  "page": "formats.html",
+  "text": "<a1>Object schemas</a1>"
+ },
+ "2c634a72cb74": {
+  "page": "formats.html",
+  "text": "<a1>The exchange folder</a1>"
+ },
+ "481b8d8d22d3": {
+  "page": "formats.html",
+  "text": "<a1>Format numbers</a1>"
+ },
+ "61856b8c17a4": {
+  "page": "formats.html",
+  "text": "Conventions"
+ },
+ "c88209f8eebf": {
+  "page": "formats.html",
+  "text": "Every layer sets <code>metersPerUnit = 1</code>, <code>kilogramsPerUnit = 1</code> and <code>upAxis = \"Z\"</code>. A robot faces +X."
+ },
+ "5c55be9341fc": {
+  "page": "formats.html",
+  "text": "Lengths are meters, masses kilograms, torques N m and forces N. dreem's own attributes give angles in radians. UsdPhysics gives them in degrees, as its schemas define."
+ },
+ "3ea1937260c2": {
+  "page": "formats.html",
+  "text": "Bodies, joints, limits, drives, collision shapes and physics materials use the standard UsdPhysics schemas, so other USD tools can open, show and simulate dreem's files."
+ },
+ "3ccf6224c60c": {
+  "page": "formats.html",
+  "text": "What no standard schema covers is in single-apply API schemas named <code>Dreem…API</code>, with their properties in the <code>dreem:</code> namespace. A tool that doesn't load dreem's schemas keeps these properties when it saves a file, and ignores them."
+ },
+ "fc094dcc65a3": {
+  "page": "formats.html",
+  "text": "Each file gives the format it was written in, in its layer metadata. Robots and objects number their formats separately (see <a1>format numbers</a1>):"
+ },
+ "836afe6727f2": {
+  "page": "formats.html",
+  "text": "A robot folder"
+ },
+ "e5b6cb999dcf": {
+  "page": "formats.html",
+  "text": "A robot is a folder named by its slug: the robot's name in lower case, with a hyphen for each character other than a letter or digit. Your robots are in <code>robots</code> in your <a1>data folder</a1>, or in the folder chosen under Settings, Storage. The robots dreem comes with are in its <a2>shipped data</a2>."
+ },
+ "2c3cafa4db3f": {
+  "page": "formats.html",
+  "text": "File"
+ },
+ "b1c8168d6aa8": {
+  "page": "formats.html",
+  "text": "Holds"
+ },
+ "c47bdd7d562d": {
+  "page": "formats.html",
+  "text": "The robot, as text: links, joints, actuators, sensors, the network, safety groups and linkages. Its default prim is <code>/Robot</code>."
+ },
+ "c0c4cd68c2e2": {
+  "page": "formats.html",
+  "text": "The shell, binary: its meshes, the lines the X-ray view draws, and their materials. The robot file names it as a sublayer."
+ },
+ "93f46edce354": {
+  "page": "formats.html",
+  "text": "An edit to the robot rewrites only the robot file, so the geometry file changes only when the shell does."
+ },
+ "f33843608271": {
+  "page": "formats.html",
+  "text": "What is where"
+ },
+ "c4a698fc939e": {
+  "page": "formats.html",
+  "text": "Prim"
+ },
+ "24d8d995232c": {
+  "page": "formats.html",
+  "text": "Type and schemas"
+ },
+ "55cd19be4006": {
+  "page": "formats.html",
+  "text": "Stands for"
+ },
+ "38534971b251": {
+  "page": "formats.html",
+  "text": "Xform, PhysicsArticulationRootAPI, DreemRobotAPI"
+ },
+ "163780a3d1bc": {
+  "page": "formats.html",
+  "text": "The robot: its name, root link, and the order of its actuators, sensors and network nodes"
+ },
+ "1fa199378fb6": {
+  "page": "formats.html",
+  "text": "Xform, PhysicsRigidBodyAPI"
+ },
+ "f5bda267ef36": {
+  "page": "formats.html",
+  "text": "A link, placed where it sits at the zero pose"
+ },
+ "4114d4f79c42": {
+  "page": "formats.html",
+  "text": "Xform referencing <code>/Shell/&lt;object&gt;</code>"
+ },
+ "e526ae1ec52c": {
+  "page": "formats.html",
+  "text": "A shell object fixed to the link"
+ },
+ "2e50e7ca172d": {
+  "page": "formats.html",
+  "text": "Xform, DreemActuatorAPI"
+ },
+ "0f3abdc0d3cd": {
+  "page": "formats.html",
+  "text": "An actuator: rotary or linear, its motor, its housing and the joints it drives"
+ },
+ "5641584b7d06": {
+  "page": "formats.html",
+  "text": "Xform at the sensor frame, DreemSensorAPI"
+ },
+ "30c47bfecf9f": {
+  "page": "formats.html",
+  "text": "A sensor"
+ },
+ "7c89ebebfb25": {
+  "page": "formats.html",
+  "text": "Xform, DreemNetworkNodeAPI"
+ },
+ "b6882fe8fec4": {
+  "page": "formats.html",
+  "text": "An onboard computer, a switch or an endpoint module"
+ },
+ "f568231c54fd": {
+  "page": "formats.html",
+  "text": "PhysicsRevoluteJoint, PhysicsPrismaticJoint or PhysicsFixedJoint, DreemJointAPI"
+ },
+ "74d0a1766da9": {
+  "page": "formats.html",
+  "text": "A joint between two links"
+ },
+ "3ecbc9dc2cda": {
+  "page": "formats.html",
+  "text": "DreemWireAPI"
+ },
+ "08e135a86758": {
+  "page": "formats.html",
+  "text": "A wire"
+ },
+ "0088e6ce0f76": {
+  "page": "formats.html",
+  "text": "DreemSafetyGroupAPI"
+ },
+ "9bc8c9c6bfcd": {
+  "page": "formats.html",
+  "text": "Joints that stop together"
+ },
+ "1b16ffb2c6ef": {
+  "page": "formats.html",
+  "text": "Xform with DreemPushrodAPI, or DreemCableAPI"
+ },
+ "0399aa72f51d": {
+  "page": "formats.html",
+  "text": "A crank and rod, or a cable drive"
+ },
+ "f194db411297": {
+  "page": "formats.html",
+  "text": "Material with a UsdPreviewSurface, DreemXrayAPI"
+ },
+ "0fea85780cc9": {
+  "page": "formats.html",
+  "text": "A shell material, in the geometry layer"
+ },
+ "cfef2b3a4abc": {
+  "page": "formats.html",
+  "text": "An abstract class holding a <code>Surface</code> Mesh and <code>Edges</code> BasisCurves"
+ },
+ "7b70885c1abf": {
+  "page": "formats.html",
+  "text": "A shell object's mesh, in the geometry layer"
+ },
+ "74649a9496aa": {
+  "page": "formats.html",
+  "text": "Links are children of <code>/Robot</code> side by side, each placed in the robot's frame where it sits with every joint at zero; the joints say how they hang together. The root link is the one <code>dreem:rootLink</code> names. Actuators, sensors and network nodes are listed in order by relationships on <code>/Robot</code>, and links and joints keep the order of their scopes."
+ },
+ "2b7c08c3ab75": {
+  "page": "formats.html",
+  "text": "Names"
+ },
+ "d17cdf07603f": {
+  "page": "formats.html",
+  "text": "A name that is a valid USD identifier, and isn't one of the scope names above, becomes its prim's name as it is. Any other name becomes the nearest identifier followed by <code>_</code> and a short hash, and the prim keeps the original in <code>dreem:name</code>, applying DreemNameAPI. When two names would land on the same prim name, the later ones get <code>_2</code>, <code>_3</code> and so on. Relationships, such as an actuator's <code>dreem:drives</code>, point at prims, so a reader takes each element's name from its <code>dreem:name</code> where it has one, and from its prim's name where it doesn't."
+ },
+ "bc1da9847356": {
+  "page": "formats.html",
+  "text": "UsdPhysics keeps positions and angles as 32-bit floats, and angles in degrees, which can't hold a robot's numbers exactly. So DreemJointAPI keeps each joint's exact values, and the standard attributes are worked out from them when the file is written. On reading, an exact value counts only while it agrees with its standard attribute. When another tool has changed the standard attribute, the standard one wins."
+ },
+ "eaf215bfb34a": {
+  "page": "formats.html",
+  "text": "A turning joint is a PhysicsRevoluteJoint, a sliding one a PhysicsPrismaticJoint, and a fixed one a PhysicsFixedJoint. <code>physics:body0</code> is the parent link and <code>physics:body1</code> the child."
+ },
+ "408af5fe1866": {
+  "page": "formats.html",
+  "text": "<code>physics:axis</code> is X, Y or Z when the joint's axis is one of them. Any other axis becomes X, with the joint frame turned to lie along it."
+ },
+ "83bf2f28c218": {
+  "page": "formats.html",
+  "text": "<code>physics:localPos0</code> and <code>physics:localRot0</code> place the joint in the parent link at the zero pose. <code>physics:localPos1</code> is zero, and <code>physics:localRot1</code> holds the turn onto the axis."
+ },
+ "0a9d7c08f813": {
+  "page": "formats.html",
+  "text": "<code>physics:lowerLimit</code> and <code>physics:upperLimit</code> are degrees for a turning joint and meters for a sliding one. A joint that turns without limits has neither, and sets <code>dreem:continuous</code>."
+ },
+ "0a4f46c51caf": {
+  "page": "formats.html",
+  "text": "A driven joint applies <code>PhysicsDriveAPI:angular</code> or <code>PhysicsDriveAPI:linear</code>, whose <code>maxForce</code> is its peak torque or force. Peak speed has no standard attribute, so it is only in <code>dreem:velocity</code>."
+ },
+ "aa9436ace2b8": {
+  "page": "formats.html",
+  "text": "A joint that follows another through a linkage applies NewtonMimicAPI: <code>newton:mimicJoint</code> names the leader, <code>newton:mimicCoef1</code> is the multiplier and <code>newton:mimicCoef0</code> the offset, in each joint's own units."
+ },
+ "438b47e44e75": {
+  "page": "formats.html",
+  "text": "Actuators, sensors and the network"
+ },
+ "37b89dcf0859": {
+  "page": "formats.html",
+  "text": "An actuator's housing is a cylinder from <code>dreem:start</code> to <code>dreem:end</code>, the centers of its end faces, with <code>dreem:diameter</code>, in its link's frame. Xforms under the actuator bring in its housing's shell objects. A rotary actuator turns the joints it drives; with more than one, a linkage connects them, such as two motors working an ankle's pitch and roll through rods. A linear actuator slides its prismatic joints directly."
+ },
+ "dd36b881b9b5": {
+  "page": "formats.html",
+  "text": "<code>dreem:motor</code> and <code>dreem:part</code> name parts by their model number in the parts catalog, <code>parts.toml</code>, which rates a rotary motor in N m and rad/s and a linear actuator in N, m/s and stroke."
+ },
+ "7c1060f7051b": {
+  "page": "formats.html",
+  "text": "A sensor's Xform is placed at its measurement frame. <code>dreem:rpy</code> keeps that frame's turn exactly, and its body is a box given by <code>dreem:bodyCenter</code> and <code>dreem:bodySize</code> in the sensor frame."
+ },
+ "fd6da5f448a1": {
+  "page": "formats.html",
+  "text": "A wire's <code>dreem:from</code> and <code>dreem:to</code> point at network nodes, actuators or sensors. With an Ethernet physical layer, or none named, it is a tsLAN link; with any other, such as SPI or I2S, it is a local bus from an endpoint module to a device without an endpoint of its own. A robot with no network gets one laid out by dreem."
+ },
+ "ef81296e4327": {
+  "page": "formats.html",
+  "text": "A robot with no safety groups has its joints grouped by limb."
+ },
+ "28983e4cbcbe": {
+  "page": "formats.html",
+  "text": "The shell"
+ },
+ "ce3ec5731487": {
+  "page": "formats.html",
+  "text": "Each shell object is a class prim, <code>/Shell/&lt;object&gt;</code>, in the geometry layer. Its points are meters in the robot's frame with every joint at zero. The links, actuators and linkages that own an object bring it in with a reference, under a transform that puts it back where it was modeled."
+ },
+ "63e5f9c60c86": {
+  "page": "formats.html",
+  "text": "<code>Surface</code> is a Mesh of triangles, with <code>subdivisionScheme = \"none\"</code> and vertex normals where they are known. It is bound to its material, or, when its faces use more than one, split into GeomSubsets of the <code>materialBind</code> family, each bound to one."
+ },
+ "1318fab2029e": {
+  "page": "formats.html",
+  "text": "<code>Edges</code> holds the lines the X-ray view draws as linear BasisCurves, one prim per material: <code>Edges</code>, <code>Edges_2</code> and so on."
+ },
+ "e0340805cdab": {
+  "page": "formats.html",
+  "text": "Each material is a Material under <code>/Robot/Materials</code> with a UsdPreviewSurface shader, whose <code>inputs:diffuseColor</code> is the material's color, and DreemXrayAPI for its look in the X-ray view."
+ },
+ "7c9736745894": {
+  "page": "formats.html",
+  "text": "Changes to a shipped robot"
+ },
+ "12572010d32e": {
+  "page": "formats.html",
+  "text": "The robots dreem comes with stay as they shipped. When you edit one, your robots folder gets <code>&lt;slug&gt;/&lt;slug&gt;.usda</code> holding only what you changed: <code>over</code>s with the changed values, inactive prims for anything removed, and blocked attributes for values cleared. Its layer metadata names the shipped robot by slug, so the pair survives an install moving:"
+ },
+ "4889e99ac07c": {
+  "page": "formats.html",
+  "text": "Reading puts your changes over the shipped robot, so a later release's changes to anything you left alone still come through. A shipped robot's shell stays as it shipped. Settings, Storage marks each robot Shipped, Shipped with your changes, or Yours."
+ },
+ "c1ba4c5ef4fd": {
+  "page": "formats.html",
+  "text": "One file"
+ },
+ "9a97bbe68a6c": {
+  "page": "formats.html",
+  "text": "For tools that want a single file, <code>dreem-mcp</code>'s <code>export_robot</code> writes any robot, a changed shipped robot included, as one layer holding everything, its shell too, as <code>.usda</code> or <code>.usdc</code>."
+ },
+ "9ea26de55669": {
+  "page": "formats.html",
+  "text": "An example"
+ },
+ "528fc969b402": {
+  "page": "formats.html",
+  "text": "A link of the Unitree Z1, with its shell object and the actuator on it, and the joint that actuator turns, from <code>unitree-z1.usda</code>:"
+ },
+ "a7fa149c8b23": {
+  "page": "formats.html",
+  "text": "Robot schemas"
+ },
+ "d3052be42790": {
+  "page": "formats.html",
+  "text": "Every robot schema is a single-apply API schema of the <code>dreemRobot</code> library. A property with no fallback is left out when the robot has no value for it."
+ },
+ "c020b171f1b3": {
+  "page": "formats.html",
+  "text": "DreemRobotAPI"
+ },
+ "7c2df6ff4dbd": {
+  "page": "formats.html",
+  "text": "A robot, on its root prim beside PhysicsArticulationRootAPI. Its links are the child Xforms with PhysicsRigidBodyAPI, and its joints are in its <code>Joints</code> scope."
+ },
+ "9ae33a7d0ecb": {
+  "page": "formats.html",
+  "text": "Property"
+ },
+ "3deb74565196": {
+  "page": "formats.html",
+  "text": "Type"
+ },
+ "b4a100ebc4c1": {
+  "page": "formats.html",
+  "text": "Fallback"
+ },
+ "ecb252044b5e": {
+  "page": "formats.html",
+  "text": "string"
+ },
+ "d84b23faec16": {
+  "page": "formats.html",
+  "text": "The robot's name as people see it"
+ },
+ "4e4b162c26be": {
+  "page": "formats.html",
+  "text": "rel"
+ },
+ "d90795708417": {
+  "page": "formats.html",
+  "text": "The link the kinematic tree starts from"
+ },
+ "5039d155a71c": {
+  "page": "formats.html",
+  "text": "bool"
+ },
+ "7cb6efb98ba5": {
+  "page": "formats.html",
+  "text": "false"
+ },
+ "8f6c6051f516": {
+  "page": "formats.html",
+  "text": "Its maker names no parts, so every part was chosen to fit"
+ },
+ "8cb4fb0756ec": {
+  "page": "formats.html",
+  "text": "Every actuator, in order"
+ },
+ "313e6747973a": {
+  "page": "formats.html",
+  "text": "Every sensor, in order"
+ },
+ "42bad8dc0228": {
+  "page": "formats.html",
+  "text": "Every network node, in order"
+ },
+ "7241f52aefc9": {
+  "page": "formats.html",
+  "text": "DreemNameAPI"
+ },
+ "f4292b56f937": {
+  "page": "formats.html",
+  "text": "An element whose name can't be its prim's name: one that isn't a USD identifier, such as a name with a space, or one whose prim name another element already took. Since robot format 2; format 1 files keep the name without applying this."
+ },
+ "edf274bd41cd": {
+  "page": "formats.html",
+  "text": "The element's name in the robot, as people and tools see it"
+ },
+ "7e1fb4ea9b73": {
+  "page": "formats.html",
+  "text": "DreemJointAPI"
+ },
+ "4af33c69e3c7": {
+  "page": "formats.html",
+  "text": "A joint's exact values, on a UsdPhysics joint. See <a1>joints</a1> for how they relate to the standard attributes."
+ },
+ "69731be8c350": {
+  "page": "formats.html",
+  "text": "double3"
+ },
+ "f9bba94b0a83": {
+  "page": "formats.html",
+  "text": "The child link's origin in the parent link's frame at the zero pose, meters"
+ },
+ "bdc0d3b01673": {
+  "page": "formats.html",
+  "text": "Its fixed-axis roll, pitch and yaw there, radians"
+ },
+ "cff84afca7b1": {
+  "page": "formats.html",
+  "text": "The axis it turns about or slides along, in the child link's frame"
+ },
+ "1ca9f1f2aeb3": {
+  "page": "formats.html",
+  "text": "It turns without limits"
+ },
+ "bdb36bb22deb": {
+  "page": "formats.html",
+  "text": "double"
+ },
+ "332bd72e4017": {
+  "page": "formats.html",
+  "text": "Lowest position, radians or meters"
+ },
+ "f61df635918f": {
+  "page": "formats.html",
+  "text": "Highest position, radians or meters"
+ },
+ "6020115ac43b": {
+  "page": "formats.html",
+  "text": "Peak torque or force, N m or N"
+ },
+ "9a2ae880b5ea": {
+  "page": "formats.html",
+  "text": "Peak speed, rad/s or m/s"
+ },
+ "e6f963accb14": {
+  "page": "formats.html",
+  "text": "For a joint that follows another: its position per unit of the leader's"
+ },
+ "db867921728c": {
+  "page": "formats.html",
+  "text": "For a joint that follows another: its position when the leader is at zero"
+ },
+ "1b668e6c14a4": {
+  "page": "formats.html",
+  "text": "DreemActuatorAPI"
+ },
+ "76b3e9291673": {
+  "page": "formats.html",
+  "text": "An actuator, on an Xform in its link's <code>Actuators</code> scope: a motor in a cylindrical housing fixed to the link, driving one joint, or more through a linkage. A linear actuator's housing is its body, along its rod. The Xforms under it bring in its housing's shell objects."
+ },
+ "426b4938b532": {
+  "page": "formats.html",
+  "text": "uniform token: <code>rotary</code>, <code>linear</code>"
+ },
+ "d84282d35a6a": {
+  "page": "formats.html",
+  "text": "How its output moves. A rotary actuator turns its joints, or works them through a crank, a cable spool or a pushrod's screw, and its part is rated in N m and rad/s. A linear one pushes its prismatic joints directly, and its part is rated in N and m/s. Since robot format 2, and written only when linear."
+ },
+ "967edc238888": {
+  "page": "formats.html",
+  "text": "The motor's model number in the parts catalog, such as N7520-22.5, or a linear actuator's"
+ },
+ "a4df63e29758": {
+  "page": "formats.html",
+  "text": "The center of one end face of the housing, in the link frame, meters"
+ },
+ "0ee251c660ba": {
+  "page": "formats.html",
+  "text": "The center of the other end face, in the link frame, meters"
+ },
+ "c1919558f1db": {
+  "page": "formats.html",
+  "text": "The housing's diameter, meters"
+ },
+ "39fd3ce6d4fb": {
+  "page": "formats.html",
+  "text": "The joints it drives"
+ },
+ "e7519c29b1ca": {
+  "page": "formats.html",
+  "text": "A name to show for it"
+ },
+ "0a5e76ca6781": {
+  "page": "formats.html",
+  "text": "How it drives its joints, such as a two-stage planetary PMSM"
+ },
+ "47a2951ec2b9": {
+  "page": "formats.html",
+  "text": "What it reports, such as rotor and output encoders"
+ },
+ "d97c03368be5": {
+  "page": "formats.html",
+  "text": "DreemSensorAPI"
+ },
+ "5096765d69da": {
+  "page": "formats.html",
+  "text": "A sensor, on an Xform in its link's <code>Sensors</code> scope, placed at its measurement frame."
+ },
+ "164d2c24f74d": {
+  "page": "formats.html",
+  "text": "token: <code>imu</code>, <code>camera</code>, <code>depth_camera</code>, <code>lidar</code>, <code>tactile</code>, <code>foot_contact</code>, <code>microphone</code>, <code>speaker</code>, <code>battery</code>, <code>compute</code>, <code>other</code>"
+ },
+ "169b26188406": {
+  "page": "formats.html",
+  "text": "What it senses. <code>tactile</code> is a hand's touch array, <code>foot_contact</code> a sole pad or a foot's load cell, <code>battery</code> the pack and its management system, and <code>compute</code> an onboard computer."
+ },
+ "9f642cd7bbe5": {
+  "page": "formats.html",
+  "text": "The frame's fixed-axis roll, pitch and yaw in the link frame, radians, exactly"
+ },
+ "4562a92bc5fa": {
+  "page": "formats.html",
+  "text": "The center of its body box in the sensor frame, meters"
+ },
+ "f45ada62855d": {
+  "page": "formats.html",
+  "text": "The body box's full size, meters"
+ },
+ "5f67d8907980": {
+  "page": "formats.html",
+  "text": "The fitted part's model number in the parts catalog"
+ },
+ "684fec382903": {
+  "page": "formats.html",
+  "text": "Where on the robot it is, such as the left foot's heel"
+ },
+ "e99e27023be3": {
+  "page": "formats.html",
+  "text": "What it does, in a line"
+ },
+ "3896c2497f29": {
+  "page": "formats.html",
+  "text": "How it connects, in a line"
+ },
+ "46f8ab7c0cff": {
+  "page": "formats.html",
+  "text": "int"
+ },
+ "f7661a48ab19": {
+  "page": "formats.html",
+  "text": "Sensing elements, for a touch array"
+ },
+ "ef343645bfea": {
+  "page": "formats.html",
+  "text": "Joints whose load it reads. Left out, the joint that moves its link."
+ },
+ "ecb6553cbb5f": {
+  "page": "formats.html",
+  "text": "DreemNetworkNodeAPI"
+ },
+ "a1b1624fac78": {
+  "page": "formats.html",
+  "text": "A device of the robot's own network, on an Xform in its link's <code>Network</code> scope: an onboard computer, a TSN switch, or a tsLAN endpoint module."
+ },
+ "e606baa0165e": {
+  "page": "formats.html",
+  "text": "token: <code>compute</code>, <code>switch</code>, <code>endpoint</code>"
+ },
+ "f8c94a3b4b1e": {
+  "page": "formats.html",
+  "text": "What it is"
+ },
+ "8a7fc698f3e4": {
+  "page": "formats.html",
+  "text": "A wire between two network nodes, actuators or sensors, on a prim in the robot's <code>Network</code> scope."
+ },
+ "bcdd2645f293": {
+  "page": "formats.html",
+  "text": "One end"
+ },
+ "a102f2a0862b": {
+  "page": "formats.html",
+  "text": "The other end"
+ },
+ "c0b44a9e94d2": {
+  "page": "formats.html",
+  "text": "Its physical layer, such as 100BASE-T1, SPI or I2S. Ethernet, or none named, makes it a tsLAN link; anything else is a local bus."
+ },
+ "2ed4b551243e": {
+  "page": "formats.html",
+  "text": "Driven joints commanded and faulted together, on a prim in the robot's <code>SafetyGroups</code> scope."
+ },
+ "efcf2d8f4b09": {
+  "page": "formats.html",
+  "text": "The joints in the group"
+ },
+ "65ce871b0b17": {
+  "page": "formats.html",
+  "text": "The group carries the robot's weight, so stopping it means falling. A fault in one locomotion group stops all of them."
+ },
+ "0f518e0f3a56": {
+  "page": "formats.html",
+  "text": "DreemPushrodAPI"
+ },
+ "fe9eb3baffbf": {
+  "page": "formats.html",
+  "text": "A crank and rod, on an Xform in the robot's <code>Linkages</code> scope: an actuator turns a crank whose rod pushes a joint's child link through a ball joint. The rod is cut to fit with every joint at zero, so the crank's angle follows from the joints' positions. With <code>dreem:screwLead</code>, the actuator instead turns a screw that sets the rod's length, <code>dreem:crankPin</code> is the rod's fixed pivot, and the housing swings with the rod. The Xforms under it bring in the rod's shell objects."
+ },
+ "d756cf323da5": {
+  "page": "formats.html",
+  "text": "The actuator whose output turns the crank"
+ },
+ "a01787ad92a8": {
+  "page": "formats.html",
+  "text": "The crank pin at rest, in the actuator's link frame, meters"
+ },
+ "f3ff0f47dc68": {
+  "page": "formats.html",
+  "text": "The joint whose child link carries the ball joint"
+ },
+ "c1d25b4d8e43": {
+  "page": "formats.html",
+  "text": "The ball joint, in that link's frame, meters"
+ },
+ "678a2f78b446": {
+  "page": "formats.html",
+  "text": "For a screw-driven rod: how far it lengthens per turn of its screw, meters"
+ },
+ "f0e638720a05": {
+  "page": "formats.html",
+  "text": "DreemCableAPI"
+ },
+ "d102153f9158": {
+  "page": "formats.html",
+  "text": "A pull-pull cable, on a prim in the robot's <code>Linkages</code> scope: an actuator's spool works a joint's pulley both ways, as a tendon does. The cable crosses the joints on the way on their axes, so only its own joint turns the spool, by the ratio of pulley to spool."
+ },
+ "9048626e3f39": {
+  "page": "formats.html",
+  "text": "The actuator whose output turns the spool"
+ },
+ "4b658a297b07": {
+  "page": "formats.html",
+  "text": "The joint whose pulley the cable wraps"
+ },
+ "64aa34083022": {
+  "page": "formats.html",
+  "text": "The spool's radius, meters"
+ },
+ "23791e08d3c1": {
+  "page": "formats.html",
+  "text": "The pulley's radius, meters: the cable's lever on the joint"
+ },
+ "8f01b293637f": {
+  "page": "formats.html",
+  "text": "string[]"
+ },
+ "877a639640d8": {
+  "page": "formats.html",
+  "text": "Where the cable runs, spool to pulley, for drawing: each point's link"
+ },
+ "4a6e85a21251": {
+  "page": "formats.html",
+  "text": "double3[]"
+ },
+ "c0ecf85bdac2": {
+  "page": "formats.html",
+  "text": "Each point in its link's frame, meters"
+ },
+ "61e6cce60378": {
+  "page": "formats.html",
+  "text": "DreemXrayAPI"
+ },
+ "8b24aa590fd5": {
+  "page": "formats.html",
+  "text": "How a shell material looks in dreem's X-ray view, on a Material."
+ },
+ "685e80366130": {
+  "page": "formats.html",
+  "text": "float"
+ },
+ "a6da0c0baf1b": {
+  "page": "formats.html",
+  "text": "How strongly its surfaces glow through in the X-ray view"
+ },
+ "6b261473d702": {
+  "page": "formats.html",
+  "text": "How strongly their rims glow"
+ },
+ "c257ef402196": {
+  "page": "formats.html",
+  "text": "How heavy its lines are drawn"
+ },
+ "5d07b951848e": {
+  "page": "formats.html",
+  "text": "Object files"
+ },
+ "029e36840ab2": {
+  "page": "formats.html",
+  "text": "An object file"
+ },
+ "66b5fb513ae2": {
+  "page": "formats.html",
+  "text": "An object is <code>&lt;id&gt;.usda</code>, in <code>objects</code> in your <a1>data folder</a1> or in dreem's <a2>shipped data</a2>. An object of yours with the same id as a shipped one is used in its place. An object made from a mesh keeps the mesh beside it in <code>&lt;id&gt;-geometry.usdc</code>, whose default prim is a Mesh, <code>/Look</code>. The object file's default prim is <code>/Object</code>, of kind <code>component</code>, in the object's own frame with its base at the bottom."
+ },
+ "d3e730d5dca9": {
+  "page": "formats.html",
+  "text": "Xform, PhysicsRigidBodyAPI, DreemObjectAPI, MaterialBindingAPI"
+ },
+ "62fca969454c": {
+  "page": "formats.html",
+  "text": "The object, a rigid body. One fixed where it stands leaves out PhysicsRigidBodyAPI, which makes it a static collider."
+ },
+ "47889d180c62": {
+  "page": "formats.html",
+  "text": "Material, PhysicsMaterialAPI"
+ },
+ "3e43664cc107": {
+  "page": "formats.html",
+  "text": "Its density and friction, from what it is made of, and a UsdPreviewSurface shader, <code>Surface</code>, whose <code>inputs:diffuseColor</code> is its color in linear RGB"
+ },
+ "c9f10aba1076": {
+  "page": "formats.html",
+  "text": "Mesh referencing <code>./&lt;id&gt;-geometry.usdc</code>"
+ },
+ "03dc40c3d317": {
+  "page": "formats.html",
+  "text": "The mesh it is drawn with, when it has one"
+ },
+ "2f6d96235d91": {
+  "page": "formats.html",
+  "text": "Cube, Cylinder, Xform or Mesh, PhysicsCollisionAPI, DreemPieceAPI"
+ },
+ "dd6920455c8d": {
+  "page": "formats.html",
+  "text": "A solid piece of its shape. When the object has a look, its pieces' purpose is <code>guide</code>, so viewers draw the mesh."
+ },
+ "88eb0a046efd": {
+  "page": "formats.html",
+  "text": "A part that moves on it, such as a drawer or a door, translated to where it sits shut"
+ },
+ "ea7a6899e93d": {
+  "page": "formats.html",
+  "text": "As the object's pieces"
+ },
+ "c4b8417d792a": {
+  "page": "formats.html",
+  "text": "A piece of the part, in the part's frame"
+ },
+ "e3f4a5c438d7": {
+  "page": "formats.html",
+  "text": "PhysicsPrismaticJoint or PhysicsRevoluteJoint, PhysicsDriveAPI"
+ },
+ "7ad05af5e518": {
+  "page": "formats.html",
+  "text": "The joint holding the part to the object"
+ },
+ "cfb369a510a1": {
+  "page": "formats.html",
+  "text": "Pieces"
+ },
+ "3a9c14a8e4e7": {
+  "page": "formats.html",
+  "text": "dreem reads a block, disc or ring from its <code>dreem:</code> attributes, and a hull from its mesh's points. The standard shape beside them lets other tools show and simulate the same piece."
+ },
+ "bdc89e68ce3b": {
+  "page": "formats.html",
+  "text": "Piece"
+ },
+ "c17ef03e4221": {
+  "page": "formats.html",
+  "text": "As written"
+ },
+ "82dd2cdf36f9": {
+  "page": "formats.html",
+  "text": "Block"
+ },
+ "da05b039ae4b": {
+  "page": "formats.html",
+  "text": "A Cube of size 2, translated to its center and scaled by its half size along each axis"
+ },
+ "a7a34eaccaff": {
+  "page": "formats.html",
+  "text": "Disc"
+ },
+ "0d1cd9829539": {
+  "page": "formats.html",
+  "text": "A Cylinder along Z, with its radius and height, translated to its center"
+ },
+ "96ddaccf581f": {
+  "page": "formats.html",
+  "text": "Ring"
+ },
+ "136961092abc": {
+  "page": "formats.html",
+  "text": "An Xform holding 24 Cubes, <code>Wall0</code> to <code>Wall23</code>, set in a ring to make the wall, each turned about Z to face out and a little longer than its share, as dreem's physics builds a ring"
+ },
+ "dc04075740af": {
+  "page": "formats.html",
+  "text": "Hull"
+ },
+ "68678459c1ce": {
+  "page": "formats.html",
+  "text": "A Mesh of its convex hull, with PhysicsMeshCollisionAPI's <code>convexHull</code> approximation"
+ },
+ "802730913e9d": {
+  "page": "formats.html",
+  "text": "Parts that move"
+ },
+ "0efd38c437e9": {
+  "page": "formats.html",
+  "text": "A part is a rigid body of its own, held to the object by one joint, <code>Joint</code>, under it. A drawer slides on a PhysicsPrismaticJoint and a door turns on a PhysicsRevoluteJoint."
+ },
+ "4a59b873adea": {
+  "page": "formats.html",
+  "text": "<code>physics:body0</code> is <code>/Object</code> and <code>physics:body1</code> the part."
+ },
+ "51aa55c57ff9": {
+  "page": "formats.html",
+  "text": "<code>physics:axis</code> is X, Y or Z, in the object's frame."
+ },
+ "3abef465b8bc": {
+  "page": "formats.html",
+  "text": "<code>physics:localPos0</code> is the joint's anchor in the object's frame, and <code>physics:localPos1</code> the same point in the part's frame. The two must meet. The joint frames are not turned: dreem refuses a joint whose <code>physics:localRot0</code> or <code>physics:localRot1</code> is anything but the identity."
+ },
+ "68a981b38886": {
+  "page": "formats.html",
+  "text": "Both limits are required: meters for a slide, degrees for a hinge. The part sits shut at zero, so a drawer that pulls out 22 cm toward −X slides from −0.22 to 0."
+ },
+ "96593ce6f02f": {
+  "page": "formats.html",
+  "text": "A force drive, <code>drive:linear</code> or <code>drive:angular</code>, with a target velocity of 0 and a damping that slows the part while nothing holds it."
+ },
+ "b39f79f0bf26": {
+  "page": "formats.html",
+  "text": "<code>physics:collisionEnabled</code> is off, so a part doesn't collide with the object it hangs on."
+ },
+ "e79df198c877": {
+  "page": "formats.html",
+  "text": "A part may have any identifier for a name except <code>Material</code>, <code>Look</code>, or one starting with <code>Piece</code>, and no two parts of an object share one."
+ },
+ "cda043027f7d": {
+  "page": "formats.html",
+  "text": "What it's made of"
+ },
+ "e68823dfc14d": {
+  "page": "formats.html",
+  "text": "Density (kg/m³)"
+ },
+ "14fa56812c66": {
+  "page": "formats.html",
+  "text": "Friction, static and dynamic"
+ },
+ "9112da5be455": {
+  "page": "formats.html",
+  "text": "<code>metal</code>, as aluminum"
+ },
+ "88d5e4cac104": {
+  "page": "formats.html",
+  "text": "Colors"
+ },
+ "85ac6c252793": {
+  "page": "formats.html",
+  "text": "Each color as dreem draws it, in sRGB. The material's <code>inputs:diffuseColor</code> holds the same color in linear RGB."
+ },
+ "e27860d0dbe4": {
+  "page": "formats.html",
+  "text": "Red, green, blue"
+ },
+ "013ea711ead7": {
+  "page": "formats.html",
+  "text": "The start of the mug, and the top drawer's joint in the drawer cabinet:"
+ },
+ "c297afd16714": {
+  "page": "formats.html",
+  "text": "Object schemas"
+ },
+ "0124020c0bb2": {
+  "page": "formats.html",
+  "text": "The object schemas are single-apply API schemas of the <code>dreemObject</code> library. Their properties are uniform."
+ },
+ "4044236b4725": {
+  "page": "formats.html",
+  "text": "DreemObjectAPI"
+ },
+ "c8640e0388df": {
+  "page": "formats.html",
+  "text": "An object, on its root prim. The density and friction on its material's PhysicsMaterialAPI, and the color of its UsdPreviewSurface, are written from <code>dreem:madeOf</code> and <code>dreem:color</code>."
+ },
+ "9df545445929": {
+  "page": "formats.html",
+  "text": "The object's name as people see it. Required."
+ },
+ "760510dbf420": {
+  "page": "formats.html",
+  "text": "token: <code>wood</code>, <code>plastic</code>, <code>ceramic</code>, <code>metal</code>, <code>rubber</code>"
+ },
+ "fad59da29ea6": {
+  "page": "formats.html",
+  "text": "What it is made of, which sets its density and friction. Required."
+ },
+ "e1c6d32d5589": {
+  "page": "formats.html",
+  "text": "token: <code>grey</code>, <code>slate</code>, <code>amber</code>, <code>orange</code>, <code>red</code>, <code>green</code>, <code>yellow</code>"
+ },
+ "487639596623": {
+  "page": "formats.html",
+  "text": "Its color, one of dreem's. Required."
+ },
+ "0e006885c08f": {
+  "page": "formats.html",
+  "text": "How deep a liquid it starts with, inside its ring wall, meters"
+ },
+ "3c7312bfcce5": {
+  "page": "formats.html",
+  "text": "token: <code>table</code>, <code>floor</code>"
+ },
+ "68b1f0e02790": {
+  "page": "formats.html",
+  "text": "What it is put on: the table's top, or the floor beside the table. Written only for the floor."
+ },
+ "b06089ecc02c": {
+  "page": "formats.html",
+  "text": "DreemPieceAPI"
+ },
+ "e88c9dbb1df9": {
+  "page": "formats.html",
+  "text": "One solid piece of an object's shape, on a child of its root prim or of a part's. See <a1>pieces</a1> for the standard shape each is written as."
+ },
+ "e36ae27a7f85": {
+  "page": "formats.html",
+  "text": "token: <code>block</code>, <code>disc</code>, <code>ring</code>, <code>hull</code>"
+ },
+ "a4cc972eaf30": {
+  "page": "formats.html",
+  "text": "Which kind of piece it is"
+ },
+ "b50be760ab65": {
+  "page": "formats.html",
+  "text": "float3"
+ },
+ "cb178eefb6b9": {
+  "page": "formats.html",
+  "text": "A block's, disc's or ring's center in the object's frame, or its part's, meters"
+ },
+ "54aef8489fc3": {
+  "page": "formats.html",
+  "text": "A block's half size along each axis, meters"
+ },
+ "583046c3c0af": {
+  "page": "formats.html",
+  "text": "A disc's radius, or the outside radius of a ring's wall, meters"
+ },
+ "a74f9e77043f": {
+  "page": "formats.html",
+  "text": "How thick a ring's wall is, meters"
+ },
+ "659e8e546c91": {
+  "page": "formats.html",
+  "text": "Half a disc's or ring's height, meters"
+ },
+ "c858c46401a0": {
+  "page": "formats.html",
+  "text": "The exchange folder"
+ },
+ "ba8795b29f06": {
+  "page": "formats.html",
+  "text": "A program can edit a robot without reading OpenUSD. <code>dreem-mcp</code> pulls the robot into an exchange folder as JSON and OBJ, the program edits those, and <code>dreem-mcp</code> pushes the folder back into the robot's files. The Blender extension works this way."
+ },
+ "bc1c649ba7a4": {
+  "page": "formats.html",
+  "text": "Pulling and pushing"
+ },
+ "07c1a07f07f0": {
+  "page": "formats.html",
+  "text": "The robot file is a robot's <code>&lt;slug&gt;.usda</code>."
+ },
+ "9910572eed82": {
+  "page": "formats.html",
+  "text": "<code>pull</code> makes the folder if it isn't there and writes <code>robot.json</code> and <code>shell.obj</code> into it, over any already there."
+ },
+ "90c0f6471870": {
+  "page": "formats.html",
+  "text": "<code>push</code> saves the folder over the robot. <code>--robots-dir</code> says where changes to a shipped robot go. Left out, they go to dreem's robots folder, the one Settings, Storage chooses."
+ },
+ "037d15feb08b": {
+  "page": "formats.html",
+  "text": "On success each prints one line of JSON and exits with 0. When it refuses, it says why on standard error and exits with 1. Wrong arguments exit with 2."
+ },
+ "d060f0631d40": {
+  "page": "formats.html",
+  "text": "<code>dreem-mcp</code> comes with dreem: <code>/usr/bin/dreem-mcp</code> on Linux, <code>bin\\dreem-mcp.exe</code> in dreem's install folder on Windows, and <code>dreem.app/Contents/MacOS/dreem-mcp</code> on macOS. Run with no command, it is an MCP server for editing robots."
+ },
+ "5de71722d284": {
+  "page": "formats.html",
+  "text": "Report key"
+ },
+ "c805e9dd22b3": {
+  "page": "formats.html",
+  "text": "Where the robot is now. Pushing changes to a shipped robot puts them in the robots folder."
+ },
+ "2d7ba9733dbe": {
+  "page": "formats.html",
+  "text": "The robot's fingerprint as pulled or saved, for the next push"
+ },
+ "180a08682749": {
+  "page": "formats.html",
+  "text": "How many shell objects came from <code>shell.obj</code>"
+ },
+ "e92d632b01f4": {
+  "page": "formats.html",
+  "text": "How many kept the geometry the robot already had"
+ },
+ "bcba91f8ff9d": {
+  "page": "formats.html",
+  "text": "robot.json"
+ },
+ "a9226fc5307f": {
+  "page": "formats.html",
+  "text": "UTF-8 JSON. JSON has no infinity, so a limit with no bound is <code>null</code>: in <code>lower</code> it means no lower limit, and in <code>upper</code>, <code>effort</code> or <code>velocity</code> none above. Any other <code>null</code> reads as if the key were left out. Lengths are meters and angles radians, as in the robot schemas."
+ },
+ "c67dd20ee842": {
+  "page": "formats.html",
+  "text": "Key"
+ },
+ "b56db2505f25": {
+  "page": "formats.html",
+  "text": "The exchange format, 1. A push refuses any other, saying which side to update."
+ },
+ "2ddb68f559c1": {
+  "page": "formats.html",
+  "text": "The robot file it was pulled from, for reference. A push takes the robot file from its command line."
+ },
+ "e850ebba04d7": {
+  "page": "formats.html",
+  "text": "A digest of the robot and its shell as pulled, 16 hexadecimal digits. Leave it as it is: a push refuses when the robot file has changed since, so edits made elsewhere meanwhile aren't lost."
+ },
+ "7487cbc2bbe1": {
+  "page": "formats.html",
+  "text": "<a1>The robot</a1>"
+ },
+ "6ce71eb8a8d8": {
+  "page": "formats.html",
+  "text": "The shell's <code>materials</code> and <code>objects</code> (<a1>below</a1>)"
+ },
+ "7079476e1d73": {
+  "page": "formats.html",
+  "text": "The robot"
+ },
+ "07cc245c4405": {
+  "page": "formats.html",
+  "text": "A key marked optional may be left out."
+ },
+ "9eb4ef0f8dce": {
+  "page": "formats.html",
+  "text": "The robot format, 2"
+ },
+ "a95952ce1db8": {
+  "page": "formats.html",
+  "text": "The link the tree starts from"
+ },
+ "95e2fdc3cb92": {
+  "page": "formats.html",
+  "text": "<code>[x, y, z]</code>: where the root link sits at the zero pose, with a standing robot's soles at z = 0"
+ },
+ "3c117f282855": {
+  "page": "formats.html",
+  "text": "Its links, in order"
+ },
+ "e3c89e76d952": {
+  "page": "formats.html",
+  "text": "Its joints, in order"
+ },
+ "517a4325c404": {
+  "page": "formats.html",
+  "text": "Its actuators, in order"
+ },
+ "508eb7d654f4": {
+  "page": "formats.html",
+  "text": "Its sensors, in order"
+ },
+ "3b76e5760294": {
+  "page": "formats.html",
+  "text": "Optional: its cranks and rods"
+ },
+ "77734bc05207": {
+  "page": "formats.html",
+  "text": "Optional: its cable drives"
+ },
+ "dd829f05cbfa": {
+  "page": "formats.html",
+  "text": "Optional: its safety groups. Left out, joints are grouped by limb."
+ },
+ "49d4bebd787d": {
+  "page": "formats.html",
+  "text": "Optional: <code>true</code> when its maker names no parts"
+ },
+ "9a3fd1148bd6": {
+  "page": "formats.html",
+  "text": "Optional: <code>nodes</code> and <code>wires</code>. Left out, dreem lays a network out."
+ },
+ "37f837cc14ea": {
+  "page": "formats.html",
+  "text": "Where the shell is kept, as pulled: <code>obj</code> and <code>unit_scale</code>. Leave it as it is."
+ },
+ "49fa9fd83109": {
+  "page": "formats.html",
+  "text": "Element"
+ },
+ "e5651c683f14": {
+  "page": "formats.html",
+  "text": "Keys"
+ },
+ "d0517071aa37": {
+  "page": "formats.html",
+  "text": "Link"
+ },
+ "f6d56a167e61": {
+  "page": "formats.html",
+  "text": "<code>name</code>; optional <code>shell_objects</code>, the names of the shell objects fixed to it"
+ },
+ "e08e57447bc4": {
+  "page": "formats.html",
+  "text": "Joint"
+ },
+ "19d0889e6359": {
+  "page": "formats.html",
+  "text": "<code>name</code>; <code>kind</code>: <code>revolute</code>, <code>continuous</code>, <code>prismatic</code> or <code>fixed</code>; <code>parent</code> and <code>child</code>, link names; <code>xyz</code> and <code>rpy</code>, the child's frame in the parent's at zero; <code>axis</code>, in the child's frame, <code>[1, 0, 0]</code> when left out; optional <code>limits</code>: <code>lower</code>, <code>upper</code>, <code>effort</code> and <code>velocity</code>; optional <code>follows</code>: <code>joint</code>, <code>multiplier</code> and <code>offset</code>, its position being the multiplier times the leader's plus the offset"
+ },
+ "5178b8ee5014": {
+  "page": "formats.html",
+  "text": "Actuator"
+ },
+ "6b1cb55da4d4": {
+  "page": "formats.html",
+  "text": "<code>name</code>; optional <code>kind</code>, <code>linear</code> (left out for rotary); <code>motor</code>; <code>link</code>; <code>start</code>, <code>end</code> and <code>diameter</code>, its housing in the link's frame; <code>drives</code>, joint names; optional <code>label</code>, <code>drive</code>, <code>feedback</code> and <code>shell_objects</code>"
+ },
+ "9101fc1744ab": {
+  "page": "formats.html",
+  "text": "Sensor"
+ },
+ "9f8417ff21c7": {
+  "page": "formats.html",
+  "text": "<code>name</code>; <code>kind</code>, one of the <a1>sensor kinds</a1>; <code>link</code>; <code>xyz</code> and <code>rpy</code>, its measurement frame in the link's; optional <code>body_center</code>, <code>body_size</code>, <code>part</code>, <code>label</code>, <code>section</code>, <code>capabilities</code>, <code>interface</code>, <code>taxels</code> and <code>joints</code>"
+ },
+ "68c8f1966b91": {
+  "page": "formats.html",
+  "text": "Pushrod"
+ },
+ "b59e53b7fd86": {
+  "page": "formats.html",
+  "text": "<code>name</code>; <code>actuator</code>; <code>crank_pin</code>; <code>joint</code>; <code>anchor</code>; optional <code>screw_lead</code> and <code>shell_objects</code>"
+ },
+ "ea1bd070cdc7": {
+  "page": "formats.html",
+  "text": "Cable"
+ },
+ "c87f03bc1622": {
+  "page": "formats.html",
+  "text": "<code>name</code>; <code>actuator</code>; <code>joint</code>; <code>spool_radius</code>; <code>pulley_radius</code>; optional <code>route</code>, points from spool to pulley, each <code>{\"link\", \"xyz\"}</code>"
+ },
+ "7bb8263ddb5a": {
+  "page": "formats.html",
+  "text": "Safety group"
+ },
+ "a08057a42fda": {
+  "page": "formats.html",
+  "text": "<code>name</code>; <code>joints</code>; optional <code>locomotion</code>"
+ },
+ "3e5b17ec7e03": {
+  "page": "formats.html",
+  "text": "Network node"
+ },
+ "edb34f889ade": {
+  "page": "formats.html",
+  "text": "<code>name</code>; <code>kind</code>: <code>compute</code>, <code>switch</code> or <code>endpoint</code>; <code>link</code>; <code>xyz</code>, in the link's frame; optional <code>label</code> and <code>part</code>"
+ },
+ "663953f719c4": {
+  "page": "formats.html",
+  "text": "Wire"
+ },
+ "1885fe0999c2": {
+  "page": "formats.html",
+  "text": "<code>from</code> and <code>to</code>, names of network nodes, actuators or sensors; optional <code>phy</code>"
+ },
+ "1ec31e331c3a": {
+  "page": "formats.html",
+  "text": "Each key holds what the matching <a1>robot schema</a1> property does: <code>root_link</code> is <code>dreem:rootLink</code>, <code>crank_pin</code> is <code>dreem:crankPin</code>, and a joint's <code>limits</code> and <code>follows</code> are DreemJointAPI's limits, effort, velocity and follow values. Elements refer to each other by name. A push checks the whole robot as every edit in dreem is checked, and saves nothing when it fails."
+ },
+ "560e97aa62ff": {
+  "page": "formats.html",
+  "text": "Each material: <code>name</code>; <code>color</code>, <code>[red, green, blue]</code> from 0 to 1, as its <code>inputs:diffuseColor</code> holds it; optional <code>xray_fill</code>, <code>xray_rim</code> and <code>xray_line_weight</code>"
+ },
+ "5f9e09ec1955": {
+  "page": "formats.html",
+  "text": "Each shell object, in order: <code>name</code>, and optionally <code>keep</code>"
+ },
+ "9883635b546d": {
+  "page": "formats.html",
+  "text": "An object with <code>keep</code> takes the geometry of the robot's own shell object of that name, so <code>shell.obj</code> needn't hold it, and it can be renamed this way without sending its geometry. Any other object's geometry comes from the <code>shell.obj</code> object of the same name. No two objects may share a name, and an object in <code>shell.obj</code> that <code>objects</code> doesn't list is left out."
+ },
+ "7703e98cf1d3": {
+  "page": "formats.html",
+  "text": "shell.obj"
+ },
+ "00a1004c853b": {
+  "page": "formats.html",
+  "text": "Wavefront OBJ text, with no MTL file: the materials are <code>robot.json</code>'s, named by <code>usemtl</code>."
+ },
+ "ea9676003762": {
+  "page": "formats.html",
+  "text": "Line"
+ },
+ "0e5d479b7f19": {
+  "page": "formats.html",
+  "text": "Starts an object, named as in <code>robot.json</code>. <code>g</code> works too."
+ },
+ "8fc082cf7f5a": {
+  "page": "formats.html",
+  "text": "A position, meters, in the robot's frame with every joint at zero. A pull writes each one exactly as stored."
+ },
+ "b804fe62b7d5": {
+  "page": "formats.html",
+  "text": "A normal. A pull writes one for each position where the robot has them, and a push keeps an object's normals only when every face corner gives one."
+ },
+ "fc8406dd9161": {
+  "page": "formats.html",
+  "text": "The material of the faces and lines after it, one of <code>robot.json</code>'s"
+ },
+ "576296c9dc68": {
+  "page": "formats.html",
+  "text": "A face. A pull writes triangles as <code>f 1//1 2//2 3//3</code>. A push splits larger polygons into fans of triangles and ignores texture coordinates."
+ },
+ "65dc80a81605": {
+  "page": "formats.html",
+  "text": "A line the X-ray view draws. A push splits a polyline into its segments."
+ },
+ "fb09b1ed9055": {
+  "page": "formats.html",
+  "text": "What a push does"
+ },
+ "d2dac22f817f": {
+  "page": "formats.html",
+  "text": "It refuses an exchange format other than 1, and a robot still in dreem {v}'s TOML. dreem converts those when it starts."
+ },
+ "057bc0a176fd": {
+  "page": "formats.html",
+  "text": "It refuses when the robot file's fingerprint no longer matches the one in <code>robot.json</code>, saying to open the robot again and redo the edits there."
+ },
+ "de43fba35979": {
+  "page": "formats.html",
+  "text": "It builds the shell from <code>robot.json</code> and <code>shell.obj</code> and checks the robot. A shell material a kept object uses must still be among <code>robot.json</code>'s materials."
+ },
+ "0fdbc3ee67e5": {
+  "page": "formats.html",
+  "text": "For a robot of yours, it rewrites the robot file, and the geometry file only when the shell changed."
+ },
+ "3187a29bf24e": {
+  "page": "formats.html",
+  "text": "For a robot dreem ships, or your changes to one, it saves the changes as a <a1>layer over the shipped robot</a1>, as any edit in dreem does. A shipped robot keeps the shell it shipped with, so a push that changes the shell is refused. To change its shell, make a robot of your own from it."
+ },
+ "8d725177f0d9": {
+  "page": "formats.html",
+  "text": "It reads the robot back and prints the report, with the new fingerprint for the next push."
+ },
+ "2f2746b88f69": {
+  "page": "formats.html",
+  "text": "The start of the Unitree Z1's exchange folder, shortened. Its shell came without normals, so <code>shell.obj</code> has no <code>vn</code> lines:"
+ },
+ "aa9c4bbff0af": {
+  "page": "formats.html",
+  "text": "Robots, objects and the exchange folder each have a format number. A robot or object format goes up with any change to its schemas: a new schema, property or allowed token, or a changed meaning. An addition counts too, since an older dreem that doesn't know a property drops it when it saves the file again. A schema whose meaning changes takes USD's version suffix, such as <code>DreemActuatorAPI_1</code>."
+ },
+ "be6a5658b9d7": {
+  "page": "formats.html",
+  "text": "A newer dreem reads every older format, upgrading a file one step at a time as it loads it. An older dreem says when a file needs a newer one, such as \"This robot needs a newer dreem: it uses robot format 2, and this version reads up to 1.\""
+ },
+ "7d3f77eb33a2": {
+  "page": "formats.html",
+  "text": "Robot format"
+ },
+ "22a4ed66c623": {
+  "page": "formats.html",
+  "text": "Since"
+ },
+ "00ba094e4898": {
+  "page": "formats.html",
+  "text": "What it holds"
+ },
+ "df4f424a8e42": {
+  "page": "formats.html",
+  "text": "December 2026"
+ },
+ "310bb6c59c62": {
+  "page": "formats.html",
+  "text": "The first OpenUSD robot files: everything on this page but what format 2 added"
+ },
+ "40569c8eeb74": {
+  "page": "formats.html",
+  "text": "<code>dreem:kind</code> on DreemActuatorAPI, for linear actuators; format 1 files read as all rotary. DreemNameAPI on every prim that keeps its element's name in <code>dreem:name</code>, which format 1 wrote without declaring it."
+ },
+ "8556ba5292dd": {
+  "page": "formats.html",
+  "text": "dreem writes every robot in the newest robot format."
+ },
+ "4c101750b869": {
+  "page": "formats.html",
+  "text": "Object format"
+ },
+ "18543870c349": {
+  "page": "formats.html",
+  "text": "The first OpenUSD objects: a rigid body of pieces, what it is made of, its color, a liquid and a mesh to draw"
+ },
+ "4cb11580155f": {
+  "page": "formats.html",
+  "text": "Parts that move, standing on the floor, and being fixed where it stands"
+ },
+ "71c6edfa2cdc": {
+  "page": "formats.html",
+  "text": "dreem writes an object in the oldest object format that holds it, so an object with no parts, on the table and free to move, stays format 1."
+ },
+ "3ae7bf5c229b": {
+  "page": "formats.html",
+  "text": "Exchange format"
+ },
+ "cc404f6c8ba1": {
+  "page": "formats.html",
+  "text": "<code>robot.json</code> and <code>shell.obj</code>, as above"
+ },
+ "a569e3e58ca7": {
+  "page": "formats.html",
+  "text": "dreem's robot and object files in detail: how each OpenUSD file is laid out, every schema and property dreem adds, and the exchange folder other programs edit robots through.",
+  "attribute": true
+ },
+ "extra:licence-note": {
+  "page": "index.html",
+  "text": "This translation is given for convenience. The English version of this section is the one that applies."
+ }
+}

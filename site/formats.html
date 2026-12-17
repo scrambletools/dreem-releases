@@ -54,7 +54,7 @@
 <h2 id="robots">Robot files</h2>
 
 <h3 id="robot-folder">A robot folder</h3>
-<p>A robot is a folder named by its slug: the robot's name in lower case, with a dash for each character other than a letter or digit. Your robots are in <code>robots</code> in your <a href="specs.html#your-folders">data folder</a>, or in the folder chosen under Settings, Storage. The robots dreem comes with are in its <a href="specs.html#shipped-data">shipped data</a>.</p>
+<p>A robot is a folder named by its slug: the robot's name in lower case, with a hyphen for each character other than a letter or digit. Your robots are in <code>robots</code> in your <a href="specs.html#your-folders">data folder</a>, or in the folder chosen under Settings, Storage. The robots dreem comes with are in its <a href="specs.html#shipped-data">shipped data</a>.</p>
 <div class="table"><table>
 <thead><tr><th>File</th><th>Holds</th></tr></thead>
 <tbody>
@@ -271,7 +271,7 @@ def PhysicsRevoluteJoint "joint2" (
 </tbody></table></div>
 
 <h3 id="DreemWireAPI">DreemWireAPI</h3>
-<p>A cable between two network nodes, actuators or sensors, on a prim in the robot's <code>Network</code> scope.</p>
+<p>A wire between two network nodes, actuators or sensors, on a prim in the robot's <code>Network</code> scope.</p>
 <div class="table"><table>
 <thead><tr><th>Property</th><th>Type</th><th>Fallback</th><th>Holds</th></tr></thead>
 <tbody>
@@ -347,7 +347,7 @@ def PhysicsRevoluteJoint "joint2" (
 <tbody>
 <tr><td>Block</td><td>A Cube of size 2, translated to its center and scaled by its half size along each axis</td></tr>
 <tr><td>Disc</td><td>A Cylinder along Z, with its radius and height, translated to its center</td></tr>
-<tr><td>Ring</td><td>An Xform holding 24 Cubes, <code>Wall0</code> to <code>Wall23</code>, standing round the wall, each turned about Z to face out and a little longer than its share, as dreem's physics builds a ring</td></tr>
+<tr><td>Ring</td><td>An Xform holding 24 Cubes, <code>Wall0</code> to <code>Wall23</code>, set in a ring to make the wall, each turned about Z to face out and a little longer than its share, as dreem's physics builds a ring</td></tr>
 <tr><td>Hull</td><td>A Mesh of its convex hull, with PhysicsMeshCollisionAPI's <code>convexHull</code> approximation</td></tr>
 </tbody></table></div>
 
@@ -370,12 +370,12 @@ def PhysicsRevoluteJoint "joint2" (
 <tr><td><code>wood</code></td><td>700</td><td>0.8</td></tr>
 <tr><td><code>plastic</code></td><td>900</td><td>0.8</td></tr>
 <tr><td><code>ceramic</code></td><td>2300</td><td>0.7</td></tr>
-<tr><td><code>metal</code>, as aluminium</td><td>2700</td><td>0.5</td></tr>
+<tr><td><code>metal</code>, as aluminum</td><td>2700</td><td>0.5</td></tr>
 <tr><td><code>rubber</code></td><td>1100</td><td>1.0</td></tr>
 </tbody></table></div>
 
 <h3 id="colors">Colors</h3>
-<p>Each color as dreem's solid views draw it, in sRGB. The material's <code>inputs:diffuseColor</code> holds the same color in linear RGB.</p>
+<p>Each color as dreem draws it, in sRGB. The material's <code>inputs:diffuseColor</code> holds the same color in linear RGB.</p>
 <div class="table"><table>
 <thead><tr><th><code>dreem:color</code></th><th>Red, green, blue</th></tr></thead>
 <tbody>
@@ -648,7 +648,7 @@ f 1 2 3
 …</code></pre>
 
 <h2 id="format-numbers">Format numbers</h2>
-<p>Robots, objects and the exchange folder each have a format number. A robot or object format goes up with any change to its schemas: a new schema, property or allowed token, or a changed meaning. An addition counts too, since a program that doesn't know a property drops it when it saves the file again. A schema whose meaning changes takes USD's version suffix, such as <code>DreemActuatorAPI_1</code>.</p>
+<p>Robots, objects and the exchange folder each have a format number. A robot or object format goes up with any change to its schemas: a new schema, property or allowed token, or a changed meaning. An addition counts too, since an older dreem that doesn't know a property drops it when it saves the file again. A schema whose meaning changes takes USD's version suffix, such as <code>DreemActuatorAPI_1</code>.</p>
 <p>A newer dreem reads every older format, upgrading a file one step at a time as it loads it. An older dreem says when a file needs a newer one, such as "This robot needs a newer dreem: it uses robot format 2, and this version reads up to 1."</p>
 <div class="table"><table>
 <thead><tr><th>Robot format</th><th>Since</th><th>What it holds</th></tr></thead>
@@ -675,7 +675,7 @@ f 1 2 3
   <p>dreem is free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
     Made by <a href="https://scramble.tools">Scramble Tools</a>.
     NVIDIA, GR00T, Unitree, Wuji, Google, Gemini, Meta Quest, Blender, Windows and macOS are trademarks of their owners, who don't make or endorse dreem.
-    <a href="./#licence">Licence</a> · <a href="./#privacy">Privacy</a></p>
+    <a href="./#licence">License</a> · <a href="./#privacy">Privacy</a></p>
 </footer>
 
 </body>

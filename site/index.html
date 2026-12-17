@@ -59,7 +59,7 @@
       </article>
       <article>
         <h3>Six robots to start</h3>
-        <p>The Scramble Reference Robot, the Unitree G1 with Dex1 grippers and with Inspire hands, and Unitree's H2X humanoid, AS2 quadruped and Z1 arm come with dreem. You can change any of them, and dreem keeps your changes apart from the robot as shipped.</p>
+        <p>The Scramble Reference Robot, two Unitree G1s, one with Dex1 grippers and one with Inspire Hands, and Unitree's H2X humanoid, AS2 quadruped and Z1 arm come with dreem. You can change any of them, and dreem keeps your changes apart from the robot as shipped.</p>
       </article>
       <article>
         <h3>Robots as files</h3>
@@ -123,7 +123,7 @@
       <figure><div class="clip shot"><video src="media/network.mp4" poster="media/network.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Unitree G1 with Inspire Hands in the network view, with wires to its actuators and sensors running along its limbs in each stream's color, and the tsLAN switches and modules in amber"></video><button type="button" data-pause="Pause the recording" data-play="Play the recording"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption>The network view, on the Unitree G1 with Inspire Hands</figcaption></figure>
       <figure><img class="shot" src="media/table.webp" alt="The Unitree G1 with Inspire Hands standing at the table, with an orange mug, a red cube, a yellow bowl and a blue pitcher on it" width="1600" height="1000" loading="lazy"><figcaption>The table scene</figcaption></figure>
       <figure><img class="shot" src="media/views.webp" alt="The Unitree G1 with Inspire Hands drawn four ways: X-ray, solid, stick figure and skeleton" width="1600" height="1000" loading="lazy"><figcaption>Four of the five views</figcaption></figure>
-      <figure><img class="shot" src="media/robots.webp" alt="The six robots that come with dreem: the Scramble Reference Robot, the Unitree G1 with Dex1 grippers and the Unitree G1 with Inspire hands, then Unitree's H2X humanoid, AS2 quadruped and Z1 arm" width="1600" height="1000" loading="lazy"><figcaption>The robots that come with dreem</figcaption></figure>
+      <figure><img class="shot" src="media/robots.webp" alt="The six robots that come with dreem: the Scramble Reference Robot, the Unitree G1 with Dex1 grippers and the Unitree G1 with Inspire Hands, then Unitree's H2X humanoid, AS2 quadruped and Z1 arm" width="1600" height="1000" loading="lazy"><figcaption>The robots that come with dreem</figcaption></figure>
     </div>
     <p class="more"><a class="button tonal" href="tour.html">Take the tour</a></p>
   </section>
@@ -150,13 +150,13 @@
     <!-- unreleased -->
     <p>dreem's first release is on its way, for Linux on x86_64. Its Debian, Fedora and Arch Linux packages will be here, along with a plain archive for any other distribution with glibc 2.39 or later.</p>
     <!-- /unreleased -->
-    <p class="small">On Linux, dreem needs a GPU with a Vulkan driver, and Wayland or X11. The packages bring in the rest. The Debian and Fedora ones suggest Mesa's Vulkan drivers, and on Arch you install your GPU's Vulkan driver yourself. On Windows it needs a GPU that runs DirectX 12 or Vulkan. These packages leave out the CAD reader for the object library, so objects import from OBJ and STL files only. Robot import still reads STEP assemblies.</p>
+    <p class="small">On Linux, dreem needs a GPU with a Vulkan driver, and Wayland or X11. The packages bring in the rest. The Debian and Fedora ones suggest Mesa's Vulkan drivers, and on Arch you install your GPU's Vulkan driver yourself. On Windows it needs a GPU that runs DirectX 12 or Vulkan. On every system, the release leaves out the CAD reader for the object library, so objects import from OBJ and STL files only. Robot import still reads STEP assemblies.</p>
   </section>
 
   <section id="licence" class="policy">
-    <h2>Licence</h2>
-    <p>dreem is free for any noncommercial purpose under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>. That covers personal research, study and hobby use, and use by charities, schools, universities, public research organizations and government. Using dreem in or for a business needs a commercial licence from Scramble Tools, so <a href="https://scramble.tools/contact/">get in touch</a>.</p>
-    <p>dreem's source code is not public. The third-party software dreem includes keeps its own licences, listed in <code>THIRD-PARTY-LICENSES.txt</code>. Once dreem is installed, all its licences are in <code>/usr/share/licenses/dreem</code> on Linux, in <code>share\licenses\dreem</code> where dreem is installed on Windows, and in <code>Contents/Resources/licenses</code> in <code>dreem.app</code> on macOS. The Unitree and Wuji licences for the robots made from their robot descriptions are in <code>robots</code> there.</p>
+    <h2>License</h2>
+    <p>dreem is free for any noncommercial purpose under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>. That covers personal research, study and hobby use, and use by charities, schools, universities, public research organizations and government. Using dreem in or for a business needs a commercial license from Scramble Tools, so <a href="https://scramble.tools/contact/">get in touch</a>.</p>
+    <p>dreem's source code is not public. The third-party software dreem includes keeps its own licenses, listed in <code>THIRD-PARTY-LICENSES.txt</code>. Once dreem is installed, all its licenses are in <code>/usr/share/licenses/dreem</code> on Linux, in <code>share\licenses\dreem</code> where dreem is installed on Windows, and in <code>Contents/Resources/licenses</code> in <code>dreem.app</code> on macOS. The Unitree and Wuji licenses for the robots made from their robot descriptions are in <code>robots</code> there.</p>
     <h3 id="privacy">Privacy</h3>
     <p>dreem has no accounts and sends no telemetry. It talks to other computers only for features you turn on. The teleoperation page it serves goes to your headset on your own network, and loads three.js from jsDelivr into the headset's browser. A policy server at the address you give gets the robot's camera pictures, its state and the task. With Gemini Robotics ER 2 chosen, Google's API gets the head camera's pictures and the task. This website sets no cookies and loads nothing from other sites.</p>
   </section>
@@ -166,7 +166,7 @@
   <p>dreem is free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
     Made by <a href="https://scramble.tools">Scramble Tools</a>.
     NVIDIA, GR00T, Unitree, Wuji, Google, Gemini, Meta Quest, Blender, Windows and macOS are trademarks of their owners, who don't make or endorse dreem.
-    <a href="#licence">Licence</a> · <a href="#privacy">Privacy</a></p>
+    <a href="#licence">License</a> · <a href="#privacy">Privacy</a></p>
 </footer>
 
 </body>

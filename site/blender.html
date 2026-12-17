@@ -45,7 +45,7 @@
 
 <h2 id="open">Opening a robot</h2>
 <p>Open robot, at the top of the dreem tab, lists the robots in dreem's robots folder by name and ticks the one that's open. Other file… opens a robot file from anywhere. Choosing a robot builds it in the scene. A scene holds one robot, so if it already has one, Blender asks before replacing it, and Ctrl+Z brings it back.</p>
-<p>The robots that come with dreem aren't in your robots folder, so the list leaves them out. Open one with Other file…, from <code>/usr/share/dreem/robots</code> if you installed a Linux package, or from wherever <a href="specs.html#shipped-data">dreem keeps its data</a> on your system. Edit it and save it, and your changes go to your robots folder, as they do when you edit it any other way. Its shell stays as shipped: dreem-mcp refuses a save that changes it. Robot files from dreem 0.1.0 show greyed out until dreem converts them, which it does when it starts.</p>
+<p>The robots that come with dreem aren't in your robots folder, so the list leaves them out. Open one with Other file…, from <code>/usr/share/dreem/robots</code> if you installed a Linux package, or from wherever <a href="specs.html#shipped-data">dreem keeps its data</a> on your system. Edit it and save it, and your changes go to your robots folder, as they do when you edit it any other way. Its shell stays as shipped: dreem-mcp refuses a save that changes it. Robot files from dreem 0.1.0 show grayed out until dreem converts them, which it does when it starts.</p>
 <figure><img class="shot" src="media/blender-open.webp" alt="Blender with the dreem tab open in the sidebar and the Scramble Reference Robot opened from /usr/share/dreem/robots. The Open robot menu shows the robots folder, ~/.local/share/dreem/robots, with no robots in it yet, then Other file…" width="1600" height="1000" loading="lazy"><figcaption>The Open robot menu, with nothing in the robots folder yet</figcaption></figure>
 
 <h2 id="view">The dreem view</h2>
@@ -54,7 +54,7 @@
 <figure><img class="shot" src="media/blender-view.webp" alt="The Scramble Reference Robot from the front in the dreem view, a blue glow on a dark stage with its joint chain drawn over it, beside the Robot panel with the dreem view button pressed" width="1600" height="1000" loading="lazy"><figcaption>The dreem view, from the front</figcaption></figure>
 
 <h2 id="joints">Selecting and joints</h2>
-<p>Opening a robot makes dreem Select the active tool. It picks the way dreem does: the item nearest the cursor, within a reach that grows with the item, so a link's small cross or a motor inside the body is easy to hit. A click goes through the shell to the parts inside. Selectable, in the Robot panel, picks which kinds of item a click can select: turn Shell on to select the meshes themselves, or turn the other kinds off to pick only wires where items crowd together.</p>
+<p>Opening a robot makes the dreem Select tool active. It picks the way dreem does: the item nearest the cursor, within a reach that grows with the item, so a link's small cross or a motor inside the body is easy to hit. A click goes through the shell to the parts inside. Selectable, in the Robot panel, picks which kinds of item a click can select: turn Shell on to select the meshes themselves, or turn the other kinds off to pick only wires where items crowd together.</p>
 <p>The selected item's body turns amber, and its settings appear under Selected. A link's settings are those of the joint that leads into it: its kind (revolute, continuous, prismatic or fixed), its axis, its limits, effort and velocity, and Follows, which makes it copy another joint times a multiplier, plus an offset. Type the axis, or put the 3D cursor along it and click Axis to cursor.</p>
 <p>Each joint's marker shows how it moves. A turning joint gets a ring around its axis, drawn as the arc it can turn through, with an arrow the positive way and a pointer at its position. A sliding joint gets an arrow as long as its travel. The color is the axis: X red, Y green, Z blue. The selected link's joint is drawn larger, with a label giving its axis, limits and position.</p>
 <p>Position turns or slides the selected joint to try a pose. Zero pose puts every joint back, and saving always writes the zero pose.</p>
@@ -83,7 +83,7 @@
   <li>Drag Position to try the joint, then click Zero pose and Save robot.</li>
 </ol>
 <p>The extension edits robots you open. It can't start a robot from nothing yet.</p>
-<figure><img class="shot" src="media/blender-add.webp" alt="The Scramble Reference Robot from behind in the dreem view, with a new link added on its back at the 3D cursor. A blue ring marks its joint, labelled link_joint: turns about Z, no limits set, at 0°, and Selected shows the new revolute joint" width="1600" height="1000" loading="lazy"><figcaption>A new link on the robot's back</figcaption></figure>
+<figure><img class="shot" src="media/blender-add.webp" alt="The Scramble Reference Robot from behind in the dreem view, with a new link added on its back at the 3D cursor. A blue ring marks its joint, labeled link_joint: turns about Z, no limits set, at 0°, and Selected shows the new revolute joint" width="1600" height="1000" loading="lazy"><figcaption>A new link on the robot's back</figcaption></figure>
 
 <h2 id="saving">Saving</h2>
 <p>Save robot hands the robot to dreem-mcp, which checks it as dreem does before it writes the robot file. A robot that doesn't hold together is refused with the reason, and nothing is saved. That includes a linear actuator on a joint that isn't prismatic, or a bus that doesn't join a device to an endpoint module. dreem-mcp also refuses a save when the robot file has changed since you opened it. dreem reloads the robot on screen when its file changes, so a save from Blender shows up there right away.</p>
@@ -98,7 +98,7 @@
     The dreem robots extension for Blender is licensed GPL-3.0-or-later.
     Made by <a href="https://scramble.tools">Scramble Tools</a>.
     Blender and Unitree are trademarks of their owners, who don't make or endorse dreem.
-    <a href="./#licence">Licence</a> · <a href="./#privacy">Privacy</a></p>
+    <a href="./#licence">License</a> · <a href="./#privacy">Privacy</a></p>
 </footer>
 
 </body>

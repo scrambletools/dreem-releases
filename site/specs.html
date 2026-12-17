@@ -30,17 +30,17 @@
 <tr><th>Linux</th><td>glibc 2.39 or later (Debian 13, Ubuntu 24.04, Fedora 40, Arch Linux and newer) on x86_64, with a GPU that has a Vulkan driver, and Wayland or X11</td></tr>
 <tr><th>Windows</th><td>Windows 10 or 11 on x86_64, with a GPU that runs DirectX 12 or Vulkan</td></tr>
 <tr><th>macOS</th><td>macOS 12 or later, on Apple silicon or an Intel Mac</td></tr>
-<tr><th>Packages</th><td>For Linux, a Debian package, an RPM package, an Arch Linux PKGBUILD and a plain archive. For Windows, an MSI installer and a zip, signed by Scramble Tools LLC. For macOS, a disk image holding <code>dreem.app</code>, signed, and notarized by Apple.</td></tr>
+<tr><th>Packages</th><td>For Linux, a Debian package, an RPM package, an Arch Linux PKGBUILD and a plain archive. For Windows, an MSI installer and a zip, signed by Scramble Tools LLC. For macOS, a disk image holding <code>dreem.app</code>, signed by Scramble Tools LLC and notarized by Apple.</td></tr>
 </tbody></table>
 
 <h2 id="robots">Robots</h2>
 <table class="spec"><tbody>
-<tr><th>Included</th><td>The Scramble Reference Robot, an H2X with Wuji Hand 2 hands and 31 actuators (its fingers have none yet); the Unitree G1 with Dex1 grippers, with 29 actuators; the Unitree G1 with Inspire hands, with 41; and Unitree's H2X humanoid with 31, AS2 quadruped with 12 and Z1 arm with 7. dreem starts on the G1 with Inspire hands.</td></tr>
+<tr><th>Included</th><td>The Scramble Reference Robot, an H2X with Wuji Hand 2 hands and 31 actuators (its fingers have none yet); the Unitree G1 with Dex1 grippers, with 29 actuators; the Unitree G1 with Inspire Hands, with 41; and Unitree's H2X humanoid with 31, AS2 quadruped with 12 and Z1 arm with 7. dreem starts on the G1 with Inspire Hands.</td></tr>
 <tr><th>Robot files</th><td>OpenUSD, a folder per robot (see <a href="#formats">formats</a>). The robot on screen reloads when its files change.</td></tr>
 <tr><th>Blender</th><td>dreem comes with the dreem robots extension, for designing robots in Blender 5.2 or later. When dreem finds a Blender without it, it offers to install it there, and Settings, Robots installs it at any time. The <a href="blender.html">Blender tour</a> shows what it does.</td></tr>
-<tr><th>Import</th><td>A URDF for the links and joints, with an optional STEP assembly for the actuator housings, joint axes and sensor bodies, and an OBJ shell whose objects are named after the links</td></tr>
+<tr><th>Import</th><td>A URDF for the links and joints and an OBJ shell whose objects are named after the links, with an optional STEP assembly for the actuator housings, joint axes and sensor bodies</td></tr>
 <tr><th>Joints</th><td>Revolute, continuous, prismatic and fixed, with limits, and joints that follow others</td></tr>
-<tr><th>Actuators</th><td>Driving a joint directly, through cranks and rods, through a screw-driven rod, or through pull-pull cables crossing the joints on the way. Each joint is rated by its motors' torque at rest and, where they turn faster than it, by their torque-speed envelope.</td></tr>
+<tr><th>Actuators</th><td>Driving a joint directly, through cranks and rods, through a screw-driven rod, or through pull-pull cables crossing the joints on the way. Each joint is held to its motors' rated torque, which falls along their torque-speed envelope as they turn faster.</td></tr>
 <tr><th>Sensors</th><td>IMUs, cameras and depth cameras, lidar, hands' touch arrays, foot contact pads, microphones and speakers, the battery and the onboard computers</td></tr>
 <tr><th>Network</th><td>The robot's tsLAN network: its compute, zone switches and endpoint modules, a wire to every actuator and sensor, and local buses such as SPI, MIPI CSI-2, I2S and RS-485 to devices without an endpoint of their own. For a robot without one, dreem draws a zonal layout.</td></tr>
 <tr><th>Views</th><td>X-ray, solid, stick figure, skeleton and network, from iso, front, side or top</td></tr>
@@ -70,7 +70,7 @@
 <tr><th>Connection</th><td>HTTPS on port 8443 (you can change it) at the computer's <code>.local</code> name or its address, with a self-signed certificate. Each headset is paired once, by a code shown on it and on the desktop.</td></tr>
 <tr><th>Tracking</th><td>Head, controllers, and all 25 joints of each tracked hand</td></tr>
 <tr><th>Limits</th><td>A limiter holds the robot to its joints' ratings, and the collision setting keeps its parts from passing through each other. You can turn either off.</td></tr>
-<tr><th>Headset menu</th><td>Pause, view, the limiter, collisions, calibrate, ghost hands, record and help</td></tr>
+<tr><th>Headset menu</th><td>Pause, View, Limiter, Collisions, Calibrate, Show hands, Record and Help</td></tr>
 <tr><th>Recordings</th><td>Everything the headset sent and every frame of the robot, as JSON lines</td></tr>
 </tbody></table>
 
@@ -130,9 +130,9 @@
 <tr><th>Physics</th><td>Rapier</td></tr>
 </tbody></table>
 
-<h2 id="licence">Licence and privacy</h2>
+<h2 id="licence">License and privacy</h2>
 <table class="spec"><tbody>
-<tr><th>Licence</th><td>Free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>. Commercial use needs a licence from <a href="https://scramble.tools/contact/">Scramble Tools</a>.</td></tr>
+<tr><th>License</th><td>Free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>. Commercial use needs a license from <a href="https://scramble.tools/contact/">Scramble Tools</a>.</td></tr>
 <tr><th>Privacy</th><td>No accounts and no telemetry. See <a href="./#privacy">what dreem sends, and when</a>.</td></tr>
 </tbody></table>
 </main>
@@ -141,7 +141,7 @@
   <p>dreem is free for noncommercial use under the <a href="https://github.com/scrambletools/dreem-releases/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
     Made by <a href="https://scramble.tools">Scramble Tools</a>.
     NVIDIA, GR00T, Unitree, Wuji, Google, Gemini, Meta Quest, Blender, Windows and macOS are trademarks of their owners, who don't make or endorse dreem.
-    <a href="./#licence">Licence</a> · <a href="./#privacy">Privacy</a></p>
+    <a href="./#licence">License</a> · <a href="./#privacy">Privacy</a></p>
 </footer>
 
 </body>
