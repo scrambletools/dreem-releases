@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Write winget's manifests of ScrambleTools.dreem for a release.
-
-  winget.py VERSION FOLDER DATE OUT
-
-They are made from the templates in winget/, so the first version and every later one are
-made the same way. The checksums and product codes are read from the release's MSIs, which
-are in FOLDER. A processor the release has no MSI for is left out.
-Needs msiinfo (Debian's msitools).
-"""
+"""Usage: winget.py VERSION FOLDER DATE OUT"""
 
 import hashlib
 import re
@@ -18,7 +10,6 @@ from pathlib import Path
 from common import stop
 
 TEMPLATES = Path(__file__).resolve().parent / "winget"
-# winget's name of each processor, and the one in the MSI's.
 PROCESSORS = {"x64": "x86_64", "arm64": "aarch64"}
 
 
@@ -53,7 +44,6 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for template in sorted(TEMPLATES.glob("*.yaml")):
         text = template.read_text()
-        # Each installer in the template is under a line that names its processor.
         for name in missing:
             text = re.sub(rf"^# {name}\n(?:[- ] .*\n)+", "", text, flags=re.M)
         text = re.sub(r"^# (x64|arm64)\n", "", text, flags=re.M)

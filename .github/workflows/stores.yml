@@ -1,11 +1,6 @@
 name: Stores
 
-# Prepares a published release for each store, and stops before anything can make it public:
-# winget's manifests as an artifact, the Microsoft Store's draft, and Apple's review of a version
-# that is then released by hand. Publishing to winget and the Microsoft Store takes the owner's
-# own approval each time, given by running this by hand with "publish". Run by hand it otherwise
-# only looks, or prepares again. A store that is not set up is passed over with a notice;
-# stores/README.md says how to set each up.
+# Submitting and publishing are run by hand, after the owner approves (stores/README.md).
 on:
   release:
     types: [published]
@@ -20,9 +15,9 @@ on:
         options: [all, winget, microsoft-store, app-store]
         default: all
       action:
-        description: Only look, prepare without publishing, or publish to the public
+        description: Only look, prepare without sending, submit to App Store review, or publish to winget or the Microsoft Store
         type: choice
-        options: [look, prepare, publish]
+        options: [look, prepare, submit, publish]
         default: look
 
 permissions:
@@ -65,7 +60,7 @@ jobs:
           path: release
 
   winget-manifests:
-    if: github.event_name == 'release' || inputs.store == 'all' || inputs.store == 'winget'
+    if: github.event_name == 'release' || (inputs.action != 'submit' && (inputs.store == 'all' || inputs.store == 'winget'))
     needs: release
     runs-on: ubuntu-24.04
     environment: release
@@ -106,7 +101,6 @@ jobs:
   winget:
     needs: winget-manifests
     if: github.event_name == 'workflow_dispatch' && needs.winget-manifests.outputs.publish == 'true'
-    # wingetcreate runs on Windows alone.
     runs-on: windows-2025
     environment: release
     env:
@@ -130,7 +124,7 @@ jobs:
           WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}
 
   microsoft-store:
-    if: github.event_name == 'release' || inputs.store == 'all' || inputs.store == 'microsoft-store'
+    if: github.event_name == 'release' || (inputs.action != 'submit' && (inputs.store == 'all' || inputs.store == 'microsoft-store'))
     needs: release
     runs-on: ubuntu-24.04
     environment: release
@@ -150,7 +144,6 @@ jobs:
         run: |
           file=dreem-$VERSION-x86_64.msi
           url=https://dreem.run/downloads/$VERSION/$file
-          # Publishing the release also builds dreem.run again, with this file on it.
           for attempt in $(seq 60); do
             status=$(curl -sS -o served.msi -w '%{http_code}' "$url") || status=none
             [ "$status" = 200 ] && cmp -s served.msi "release/$file" && break

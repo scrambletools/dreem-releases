@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""Bring a release's MSI to the Microsoft Store as an update of dreem.
-
-  microsoft_store.py look|prepare|publish VERSION MSI_URL NOTES_FILE
-
-look only reads: it signs in, and says what the Store has now and what would be sent. prepare
-puts the MSI and what's new in the Store's draft, which nobody else sees, and stops. publish
-also submits the draft. The Store publishes a submission by itself once it passes
-certification, so publish needs the owner's approval each time.
-
-It uses Microsoft's submission API for MSI and EXE apps, which updates an app whose first
-submission was made in Partner Center.
-
-Environment: MSSTORE_TENANT_ID, MSSTORE_CLIENT_ID, MSSTORE_CLIENT_SECRET, MSSTORE_SELLER_ID
-and MSSTORE_PRODUCT_ID.
-"""
+"""Usage: microsoft_store.py look|prepare|publish VERSION MSI_URL NOTES_FILE"""
 
 import json
 import os
@@ -28,9 +14,7 @@ from common import Refused, call, short_notes, stop
 LOGIN = os.environ.get("MSSTORE_LOGIN_URL", "https://login.microsoftonline.com")
 STORE = os.environ.get("MSSTORE_API_URL", "https://api.store.microsoft.com")
 WAIT = float(os.environ.get("MSSTORE_WAIT_SECONDS", "15"))
-# How long the Store may take to fetch the MSI, or to finish what it was doing before.
 PATIENCE = 60 * 60
-# The characters the Store takes under What's new in this version.
 MOST_NOTES = 1500
 
 
@@ -53,7 +37,6 @@ class Store:
             self.token = json.load(answer)["access_token"]
 
     def ask(self, method, path, body=None):
-        """The whole answer, whether the Store agreed or not. A token lasts an hour."""
         for again in (True, False):
             try:
                 return call(
@@ -77,7 +60,6 @@ class Store:
         return answer.get("responseData") or {}
 
     def ready(self):
-        """Wait until every part of the draft is ready, the MSI fetched included."""
         end = time.monotonic() + PATIENCE
         while True:
             answer = self.ask("GET", "status")
@@ -108,7 +90,6 @@ def main():
         "packageUrl": url,
         "languages": languages,
         "architectures": ["X64"],
-        # The Store runs an MSI with /qn itself.
         "isSilentInstall": True,
         "packageType": "msi",
     }
@@ -128,7 +109,7 @@ def main():
 
     store.ready()
     for listing in listings:
-        # Only what is sent changes, but Microsoft requires these with any change to a listing.
+        # Microsoft requires these with any change to a listing.
         kept = ("language", "description", "additionalLicenseTerms")
         changed = {key: listing[key] for key in kept if listing.get(key) is not None}
         store.get("PATCH", "metadata", {"listings": {**changed, "whatsNew": notes}})

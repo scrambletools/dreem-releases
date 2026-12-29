@@ -29,9 +29,7 @@ else
     uv run "$root/scripts/site.py" build "$out"
 fi
 
-# The Microsoft Store takes a package only from an address that gives the file itself, which a
-# release's does not: it sends on to another. So the latest releases' MSIs are on dreem.run too,
-# at an address of their own that never holds another file.
+# The Microsoft Store refuses the redirect a GitHub release answers with.
 gh api "repos/$repository/releases" \
     --jq 'map(select(.draft or .prerelease | not))[:5][] | .tag_name as $tag | .assets[] | select(.name | endswith(".msi")) | "\($tag) \(.name) \(.digest // "") \(.browser_download_url)"' |
     while read -r tag name digest url; do
