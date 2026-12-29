@@ -62,9 +62,10 @@ PROCESSORS = {
     "x86_64": "x86_64",
     "arm64": "ARM64",
     "aarch64": "ARM64",
+    "riscv64": "RISC-V",
     "macos": "Apple silicon and Intel",
 }
-MARKERS = ("data-release", "data-version", "data-asset")
+MARKERS = ("data-release", "data-version", "data-asset", "data-processors")
 
 
 def key_of(text):
@@ -425,12 +426,25 @@ def filled(page, release):
     version = release["tag_name"].removeprefix("v")
     files = {asset["name"]: asset["browser_download_url"] for asset in release["assets"]}
 
-    def links(kind):
+    order = list(PROCESSORS.values())
+
+    def packages(kind):
+        """The address of each processor's file."""
         pattern = re.compile(RELEASE_FILES[kind].format(version=re.escape(version)))
-        found = sorted(
-            (match["arch"], files[name]) for name in files if (match := pattern.fullmatch(name))
-        )
-        return " · ".join(f'<a href="{url}">{PROCESSORS.get(arch, arch)}</a>' for arch, url in found)
+        found = {
+            PROCESSORS[match["arch"]]: files[name]
+            for name in files
+            if (match := pattern.fullmatch(name))
+        }
+        return dict(sorted(found.items(), key=lambda item: order.index(item[0])))
+
+    def links(kind):
+        return " · ".join(f'<a href="{url}">{name}</a>' for name, url in packages(kind).items())
+
+    def processors(match):
+        """The processors that every kind of file named has one for."""
+        kinds = [packages(kind) for kind in match[1].split()]
+        return " / ".join(name for name in kinds[0] if all(name in kind for kind in kinds))
 
     def row(match):
         kind, body = match[1], match[2]
@@ -449,6 +463,7 @@ def filled(page, release):
 
     page = re.sub(r'<tr data-release="([a-z]+)">(.*?)</tr>', row, page, flags=re.S)
     page = re.sub(r'href="[^"]*" data-asset="([^"]+)"', asset_link, page)
+    page = re.sub(r'<span data-processors="([a-z ]+)">[^<]*</span>', processors, page)
     return re.sub(r"<span data-version>[^<]*</span>", version, page)
 
 
@@ -463,6 +478,7 @@ def build(out, release):
                 page = filled(keep_only(page, "released", "unreleased"), release)
             else:
                 page = keep_only(page, "unreleased", "released")
+                page = re.sub(r'<span data-processors="[a-z ]+">([^<]*)</span>', r"\1", page)
             if left := [marker for marker in MARKERS if marker in page]:
                 sys.exit(f"{language}/{name} still has {', '.join(left)} after the build")
             (folder / name).write_text(page)

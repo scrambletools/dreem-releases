@@ -14,13 +14,23 @@ Commands:
 - dreem-mcp
 ReleaseDate: @DATE@
 Installers:
+# x64
 - Architecture: x64
   InstallerUrl: https://github.com/scrambletools/dreem-releases/releases/download/v@VERSION@/dreem-@VERSION@-x86_64.msi
-  InstallerSha256: @SHA256@
-  ProductCode: '@PRODUCT_CODE@'
+  InstallerSha256: @SHA256_X64@
+  ProductCode: '@PRODUCT_CODE_X64@'
   AppsAndFeaturesEntries:
   - Publisher: @PUBLISHER@
-    ProductCode: '@PRODUCT_CODE@'
+    ProductCode: '@PRODUCT_CODE_X64@'
+    UpgradeCode: '@UPGRADE_CODE@'
+# arm64
+- Architecture: arm64
+  InstallerUrl: https://github.com/scrambletools/dreem-releases/releases/download/v@VERSION@/dreem-@VERSION@-aarch64.msi
+  InstallerSha256: @SHA256_ARM64@
+  ProductCode: '@PRODUCT_CODE_ARM64@'
+  AppsAndFeaturesEntries:
+  - Publisher: @PUBLISHER@
+    ProductCode: '@PRODUCT_CODE_ARM64@'
     UpgradeCode: '@UPGRADE_CODE@'
 ManifestType: installer
 ManifestVersion: 1.28.0

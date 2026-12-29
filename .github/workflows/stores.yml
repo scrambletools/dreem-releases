@@ -42,7 +42,7 @@ jobs:
     outputs:
       version: ${{ steps.release.outputs.version }}
     steps:
-      - name: The release's MSI and notes
+      - name: The release's MSIs and notes
         id: release
         run: |
           if [[ ! $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -54,8 +54,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" >release.json
           jq -r .body release.json >release/notes.md
           jq -r '.published_at[:10]' release.json >release/date
-          url=$(jq -r --arg name "dreem-$version-x86_64.msi" '.assets[] | select(.name == $name) | .browser_download_url' release.json)
-          curl -sSLf --retry 3 -o "release/dreem-$version-x86_64.msi" "$url"
+          jq -r '.assets[] | select(.name | endswith(".msi")) | "\(.name) \(.browser_download_url)"' release.json |
+            while read -r name url; do curl -sSLf --retry 3 -o "release/$name" "$url"; done
           echo "version=$version" >>"$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ github.token }}
@@ -81,7 +81,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends msitools
-          python3 stores/winget.py "$VERSION" "release/dreem-$VERSION-x86_64.msi" "$(cat release/date)" manifests
+          python3 stores/winget.py "$VERSION" release "$(cat release/date)" manifests
           cat manifests/*.installer.yaml
         env:
           VERSION: ${{ needs.release.outputs.version }}

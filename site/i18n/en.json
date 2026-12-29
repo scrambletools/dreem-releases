@@ -203,9 +203,9 @@
   "page": "index.html",
   "text": "<a1>Take the tour</a1>"
  },
- "9ac25773ae70": {
+ "c30568114ff0": {
   "page": "index.html",
-  "text": "dreem <span1>{v}</span1> for Linux and Windows on x86_64, and for macOS on Apple silicon and Intel Macs. Every file is on the <a1>release page</a1>, and <code>SHA256SUMS</code> there lists their checksums. The Windows files are signed by Scramble Tools LLC, and the macOS app is notarized by Apple."
+  "text": "dreem <span1>{v}</span1> for Linux and Windows on <span2>x86_64</span2>, and for macOS on Apple silicon and Intel Macs. Every file is on the <a1>release page</a1>, and <code>SHA256SUMS</code> there lists their checksums. The Windows files are signed by Scramble Tools LLC, and the macOS app is notarized by Apple."
  },
  "bc0792d8dc81": {
   "page": "index.html",
@@ -911,17 +911,17 @@
   "page": "specs.html",
   "text": "Linux"
  },
- "b852f08e19c7": {
+ "ce9dfe9bc258": {
   "page": "specs.html",
-  "text": "glibc 2.39 or later (Debian 13, Ubuntu 24.04, Fedora 40, Arch Linux and newer) on x86_64, with a GPU that has a Vulkan driver, and Wayland or X11"
+  "text": "glibc 2.39 or later (Debian 13, Ubuntu 24.04, Fedora 40, Arch Linux and newer) on <span1>x86_64</span1>, with a GPU that has a Vulkan driver, and Wayland or X11"
  },
  "26d9c28d789c": {
   "page": "specs.html",
   "text": "Windows"
  },
- "8ea56c93ae11": {
+ "c54f08096a4a": {
   "page": "specs.html",
-  "text": "Windows 10 or 11 on x86_64, with a GPU that runs DirectX 12 or Vulkan"
+  "text": "Windows 10 or 11 on <span1>x86_64</span1>, with a GPU that runs DirectX 12 or Vulkan"
  },
  "cd6fdcbf5a86": {
   "page": "specs.html",
