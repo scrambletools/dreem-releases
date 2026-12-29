@@ -1,0 +1,201 @@
+name: Stores
+
+# Sends a published release to winget and the Microsoft Store, and its Mac App Store build,
+# which dreem's own repository uploaded, to Apple's review. A store that is not set up is
+# passed over with a notice; stores/README.md says how to set each up. Run by hand, it only
+# reads and says what it would send, unless told to submit, such as after a failure.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to use, such as v0.6.0
+        required: true
+      store:
+        description: Which store
+        type: choice
+        options: [all, winget, microsoft-store, app-store]
+        default: all
+      submit:
+        description: Submit to the store
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stores
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  SUBMIT: ${{ github.event_name == 'release' || inputs.submit }}
+
+jobs:
+  release:
+    if: github.event_name != 'release' || !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - name: The release's MSI and notes
+        id: release
+        run: |
+          if [[ ! $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "$TAG is not a release's tag" >&2
+            exit 1
+          fi
+          version=${TAG#v}
+          mkdir release
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" >release.json
+          jq -r .body release.json >release/notes.md
+          jq -r '.published_at[:10]' release.json >release/date
+          url=$(jq -r --arg name "dreem-$version-x86_64.msi" '.assets[] | select(.name == $name) | .browser_download_url' release.json)
+          curl -sSLf --retry 3 -o "release/dreem-$version-x86_64.msi" "$url"
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: release
+
+  winget-manifests:
+    if: github.event_name == 'release' || inputs.store == 'all' || inputs.store == 'winget'
+    needs: release
+    runs-on: ubuntu-24.04
+    environment: release
+    outputs:
+      submit: ${{ steps.setup.outputs.submit }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - name: Manifests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends msitools
+          python3 stores/winget.py "$VERSION" "release/dreem-$VERSION-x86_64.msi" "$(cat release/date)" manifests
+          cat manifests/*.installer.yaml
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winget
+          path: manifests
+      - name: Is winget set up?
+        id: setup
+        run: |
+          if [ "$SUBMIT" != true ]; then
+            echo "::notice::Not submitted to winget: run with submit to do that"
+          elif [ -z "$WINGET_TOKEN" ]; then
+            echo "::notice::Not submitted to winget: the secret WINGET_TOKEN is not set (stores/README.md)"
+          elif [ "$GITHUB_EVENT_NAME" = release ] &&
+            [ "$(curl -sS -o listed.json -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$LISTED")" = 404 ]; then
+            echo "::notice::Not submitted to winget: dreem is not there yet, and its first version is sent by hand (stores/README.md)"
+          else
+            echo "submit=true" >>"$GITHUB_OUTPUT"
+          fi
+        env:
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          LISTED: https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/s/ScrambleTools/dreem
+
+  winget:
+    needs: winget-manifests
+    if: needs.winget-manifests.outputs.submit == 'true'
+    # wingetcreate runs on Windows alone.
+    runs-on: windows-2025
+    environment: release
+    env:
+      WINGETCREATE_VERSION: 1.28.1.0
+      WINGETCREATE_SHA256: 63d980ba79e97042395bd6eb5992c2db9e01e9e7a8a22958a95c288f27310413
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: winget
+          path: manifests
+      - name: Submit to winget
+        run: |
+          $url = "https://github.com/microsoft/winget-create/releases/download/v$env:WINGETCREATE_VERSION/wingetcreate.exe"
+          Invoke-WebRequest $url -OutFile wingetcreate.exe
+          if ((Get-FileHash wingetcreate.exe -Algorithm SHA256).Hash -ne $env:WINGETCREATE_SHA256) {
+            throw 'wingetcreate.exe does not match its checksum'
+          }
+          .\wingetcreate.exe submit --no-open --prtitle "ScrambleTools.dreem $($env:TAG.Substring(1))" manifests
+          if ($LASTEXITCODE) { throw "wingetcreate failed with $LASTEXITCODE" }
+        env:
+          WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}
+
+  microsoft-store:
+    if: github.event_name == 'release' || inputs.store == 'all' || inputs.store == 'microsoft-store'
+    needs: release
+    runs-on: ubuntu-24.04
+    environment: release
+    timeout-minutes: 180
+    env:
+      MSSTORE_TENANT_ID: ${{ vars.MSSTORE_TENANT_ID }}
+      MSSTORE_CLIENT_ID: ${{ vars.MSSTORE_CLIENT_ID }}
+      MSSTORE_SELLER_ID: ${{ vars.MSSTORE_SELLER_ID }}
+      MSSTORE_PRODUCT_ID: ${{ vars.MSSTORE_PRODUCT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - name: Submit to the Microsoft Store
+        run: |
+          file=dreem-$VERSION-x86_64.msi
+          url=https://dreem.run/downloads/$VERSION/$file
+          # Publishing the release also builds dreem.run again, with this file on it.
+          for attempt in $(seq 60); do
+            status=$(curl -sS -o served.msi -w '%{http_code}' "$url") || status=none
+            [ "$status" = 200 ] && cmp -s served.msi "release/$file" && break
+            if [ "$attempt" = 60 ]; then
+              echo "::error::$url does not give the release's MSI ($status)"
+              exit 1
+            fi
+            sleep 30
+          done
+          echo "$url gives the release's MSI"
+          if [ -z "$MSSTORE_PRODUCT_ID" ]; then
+            echo "::notice::Not sent to the Microsoft Store: MSSTORE_PRODUCT_ID is not set (stores/README.md)"
+            exit
+          fi
+          options=()
+          if [ "$SUBMIT" = true ]; then options=(--submit); fi
+          python3 stores/microsoft_store.py "$VERSION" "$url" release/notes.md "${options[@]}"
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+          MSSTORE_CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+
+  app-store:
+    if: github.event_name == 'release' || inputs.store == 'all' || inputs.store == 'app-store'
+    needs: release
+    runs-on: ubuntu-24.04
+    environment: release
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - name: Submit to Apple's review
+        run: |
+          if [ -z "$APP_STORE_API_KEY" ]; then
+            echo "::notice::Not sent to the Mac App Store: the secret APP_STORE_API_KEY is not set (stores/README.md)"
+            exit
+          fi
+          options=()
+          if [ "$SUBMIT" = true ]; then options=(--submit); fi
+          python3 stores/app_store.py "$VERSION" release/notes.md "${options[@]}"
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+          APP_STORE_API_KEY: ${{ secrets.APP_STORE_API_KEY }}
+          APP_STORE_API_KEY_ID: ${{ vars.APP_STORE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ vars.APPLE_API_ISSUER }}

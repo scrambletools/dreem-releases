@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: ScrambleTools.dreem
+PackageVersion: @VERSION@
+InstallerType: wix
+Scope: machine
+InstallModes:
+- interactive
+- silent
+- silentWithProgress
+UpgradeBehavior: install
+Commands:
+- dreem
+- dreem-mcp
+ReleaseDate: @DATE@
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/scrambletools/dreem-releases/releases/download/v@VERSION@/dreem-@VERSION@-x86_64.msi
+  InstallerSha256: @SHA256@
+  ProductCode: '@PRODUCT_CODE@'
+  AppsAndFeaturesEntries:
+  - Publisher: @PUBLISHER@
+    ProductCode: '@PRODUCT_CODE@'
+    UpgradeCode: '@UPGRADE_CODE@'
+ManifestType: installer
+ManifestVersion: 1.28.0

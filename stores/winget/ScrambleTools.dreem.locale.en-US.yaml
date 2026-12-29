@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
+
+PackageIdentifier: ScrambleTools.dreem
+PackageVersion: @VERSION@
+PackageLocale: en-US
+Publisher: Scramble Tools
+PublisherUrl: https://scramble.tools/
+PublisherSupportUrl: https://scramble.tools/contact/
+PackageName: dreem
+PackageUrl: https://dreem.run/
+License: PolyForm Noncommercial License 1.0.0
+LicenseUrl: https://github.com/scrambletools/dreem-releases/blob/main/LICENSE
+Copyright: Copyright (c) 2026 Scramble Tools
+ShortDescription: Interactive 3D real-time robot simulator
+Description: |-
+  dreem shows a robot's joints, actuators, sensors and on-body network in 3D, runs it under physics at a table with things to pick up, and lets a VR headset or a recorded motion drive it.
+  It comes with six robots to explore and edit. Free for noncommercial use.
+Moniker: dreem
+Tags:
+- 3d
+- robot
+- robotics
+- simulation
+- simulator
+- teleoperation
+ReleaseNotesUrl: https://github.com/scrambletools/dreem-releases/releases/tag/v@VERSION@
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0
