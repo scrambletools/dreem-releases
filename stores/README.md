@@ -1,15 +1,17 @@
 # Stores
 
-Publishing a release here runs `.github/workflows/stores.yml`, which sends it on:
+Publishing a release here runs `.github/workflows/stores.yml`, which prepares it for each store
+and stops there. **Nothing reaches the public in a store without the owner's approval of that
+version**, which is the step in the last column:
 
-| Store | What is sent | How |
+| Store | Prepared by itself | Published by |
 |---|---|---|
-| winget | manifests of `ScrambleTools.dreem` for the release's MSI | `winget.py` fills in `winget/`, and Microsoft's `wingetcreate` opens a pull request in `microsoft/winget-pkgs` |
-| Microsoft Store | the MSI's address on dreem.run, and what's new | `microsoft_store.py`, with Microsoft's submission API for MSI and EXE apps |
-| Mac App Store | the build dreem's own repository uploaded for the version, and what's new | `app_store.py`, with the App Store Connect API |
+| winget | manifests of `ScrambleTools.dreem` for the release's MSI (`winget.py` fills in `winget/`), as an artifact | running the workflow with `publish`, which opens the pull request in `microsoft/winget-pkgs`; it can merge without another stop |
+| Microsoft Store | the draft of the update, with the MSI's address on dreem.run and what's new (`microsoft_store.py`) | running the workflow with `publish`, which submits the draft; the Store publishes it once it passes certification |
+| Mac App Store | the version, with the build dreem's own repository uploaded and what's new, sent to Apple's review with manual release (`app_store.py`) | Release this version, in App Store Connect, once Apple has approved it |
 
-Each store then does its own checks. A store that is not set up is passed over with a notice,
-and does not hold up the others. A store's first version is always sent by a person.
+A store that is not set up is passed over with a notice, and does not hold up the others. A
+store's first version is always sent by hand.
 
 The Microsoft Store takes a package only from an address that gives the file itself, which a
 GitHub release's does not. So `scripts/build-site.sh` puts the MSIs of the five latest releases
@@ -19,11 +21,13 @@ a published release's MSI: the Store and winget both hold its checksum.
 What's new is the release's notes, whole where they fit. Otherwise it is the first sentence of
 as many entries as fit, with a link to the rest.
 
-To see what would be sent without sending it, or to send a release again after a failure:
-
 ```sh
+# Only look at what would be sent.
 gh workflow run stores.yml -f tag=v0.6.0
-gh workflow run stores.yml -f tag=v0.6.0 -f store=winget -f submit=true
+# Prepare it again, such as after a failure.
+gh workflow run stores.yml -f tag=v0.6.0 -f action=prepare
+# Publish it, once its owner has approved this version for this store.
+gh workflow run stores.yml -f tag=v0.6.0 -f store=winget -f action=publish
 ```
 
 ## Setting up
@@ -33,7 +37,7 @@ that environment.
 
 **winget** needs the secret `WINGET_TOKEN`, a classic GitHub token with only the scope
 `public_repo`: winget-pkgs takes no pull requests from fine-grained ones. The pull requests
-come from the token's account. Send the first version by hand with the second command above.
+come from the token's account. The first version is published the same way as later ones.
 
 **Microsoft Store**
 

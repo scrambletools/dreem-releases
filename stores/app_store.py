@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Submit a release's Mac App Store build, which dreem's own repository uploaded, for review.
+"""Bring a release's Mac App Store build, which dreem's own repository uploaded, to Apple's review.
 
-  app_store.py VERSION NOTES_FILE [--submit]
+  app_store.py look|prepare VERSION NOTES_FILE
 
-Without --submit it only reads, and says what App Store Connect has. With it, it makes the
-version, gives it the newest build of that version and the release notes, and submits it. The
-version comes out when Apple approves it. The app's first version is submitted by hand, with
-its screenshots and the questions Apple asks.
+look only reads, and says what App Store Connect has. prepare makes the version, gives it the
+newest build of that version and the release notes, and submits it for review with manual
+release: once Apple approves it, it stays unpublished until the owner releases it in App Store
+Connect. Nothing here releases it. The app's first version is submitted by hand, with its
+screenshots and the questions Apple asks.
 
 Environment: APP_STORE_API_KEY (an App Store Connect key's .p8 file, as text or in base64),
 APP_STORE_API_KEY_ID and APPLE_API_ISSUER. The key needs the role App Manager.
@@ -115,11 +116,12 @@ def newest_build(app, version, wait):
 
 
 def main():
-    arguments = [argument for argument in sys.argv[1:] if argument != "--submit"]
-    submit = "--submit" in sys.argv
-    if len(arguments) != 2:
+    if len(sys.argv) != 4 or sys.argv[1] not in ("look", "prepare", "publish"):
         sys.exit(__doc__)
-    version, notes_file = arguments
+    action, version, notes_file = sys.argv[1:]
+    if action == "publish":
+        print("A version Apple has approved is released by hand in App Store Connect, not from here.")
+        return
     notes = short_notes(Path(notes_file).read_text(), version, MOST_NOTES)
 
     apps = ask("GET", "apps", **{"filter[bundleId]": BUNDLE})["data"]
@@ -134,9 +136,9 @@ def main():
     if version in states and states[version] not in EDITABLE:
         print(f"{version} is already {states[version]}.")
         return
-    build = newest_build(app, version, wait=submit)
+    build = newest_build(app, version, wait=action == "prepare")
     print(f"What's new ({len(notes)} characters):\n{notes}")
-    if not submit:
+    if action == "look":
         print("Nothing was sent.")
         return
     if build["attributes"].get("usesNonExemptEncryption") is None:
@@ -144,7 +146,7 @@ def main():
 
     # Apple keeps one version open at a time: an unfinished one becomes this one.
     draft = next((each for each in versions if each["attributes"]["appVersionState"] in EDITABLE), None)
-    attributes = {"versionString": version, "releaseType": "AFTER_APPROVAL"}
+    attributes = {"versionString": version, "releaseType": "MANUAL"}
     if draft:
         ask("PATCH", f"appStoreVersions/{draft['id']}", item("appStoreVersions", attributes, draft["id"]))
         draft = draft["id"]
@@ -186,7 +188,7 @@ def main():
         )
         ask("POST", "reviewSubmissionItems", body)
     ask("PATCH", f"reviewSubmissions/{review}", item("reviewSubmissions", {"submitted": True}, review))
-    print(f"Submitted dreem {version} for review. It comes out when Apple approves it.")
+    print(f"Submitted dreem {version} for review. Once approved, it waits to be released by hand.")
 
 
 main()

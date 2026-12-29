@@ -1,9 +1,11 @@
 name: Stores
 
-# Sends a published release to winget and the Microsoft Store, and its Mac App Store build,
-# which dreem's own repository uploaded, to Apple's review. A store that is not set up is
-# passed over with a notice; stores/README.md says how to set each up. Run by hand, it only
-# reads and says what it would send, unless told to submit, such as after a failure.
+# Prepares a published release for each store, and stops before anything can make it public:
+# winget's manifests as an artifact, the Microsoft Store's draft, and Apple's review of a version
+# that is then released by hand. Publishing to winget and the Microsoft Store takes the owner's
+# own approval each time, given by running this by hand with "publish". Run by hand it otherwise
+# only looks, or prepares again. A store that is not set up is passed over with a notice;
+# stores/README.md says how to set each up.
 on:
   release:
     types: [published]
@@ -17,10 +19,11 @@ on:
         type: choice
         options: [all, winget, microsoft-store, app-store]
         default: all
-      submit:
-        description: Submit to the store
-        type: boolean
-        default: false
+      action:
+        description: Only look, prepare without publishing, or publish to the public
+        type: choice
+        options: [look, prepare, publish]
+        default: look
 
 permissions:
   contents: read
@@ -30,7 +33,7 @@ concurrency:
 
 env:
   TAG: ${{ github.event.release.tag_name || inputs.tag }}
-  SUBMIT: ${{ github.event_name == 'release' || inputs.submit }}
+  ACTION: ${{ github.event_name == 'release' && 'prepare' || inputs.action }}
 
 jobs:
   release:
@@ -67,7 +70,7 @@ jobs:
     runs-on: ubuntu-24.04
     environment: release
     outputs:
-      submit: ${{ steps.setup.outputs.submit }}
+      publish: ${{ steps.setup.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
@@ -86,27 +89,23 @@ jobs:
         with:
           name: winget
           path: manifests
-      - name: Is winget set up?
+      - name: Is it to be published, and is winget set up?
         id: setup
         run: |
-          if [ "$SUBMIT" != true ]; then
-            echo "::notice::Not submitted to winget: run with submit to do that"
+          if [ "$ACTION" != publish ]; then
+            echo "::notice::winget's manifests are ready; publishing them waits for approval (stores/README.md)"
           elif [ -z "$WINGET_TOKEN" ]; then
-            echo "::notice::Not submitted to winget: the secret WINGET_TOKEN is not set (stores/README.md)"
-          elif [ "$GITHUB_EVENT_NAME" = release ] &&
-            [ "$(curl -sS -o listed.json -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$LISTED")" = 404 ]; then
-            echo "::notice::Not submitted to winget: dreem is not there yet, and its first version is sent by hand (stores/README.md)"
+            echo "::error::The secret WINGET_TOKEN is not set (stores/README.md)"
+            exit 1
           else
-            echo "submit=true" >>"$GITHUB_OUTPUT"
+            echo "publish=true" >>"$GITHUB_OUTPUT"
           fi
         env:
           WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
-          GH_TOKEN: ${{ github.token }}
-          LISTED: https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/s/ScrambleTools/dreem
 
   winget:
     needs: winget-manifests
-    if: needs.winget-manifests.outputs.submit == 'true'
+    if: github.event_name == 'workflow_dispatch' && needs.winget-manifests.outputs.publish == 'true'
     # wingetcreate runs on Windows alone.
     runs-on: windows-2025
     environment: release
@@ -147,7 +146,7 @@ jobs:
         with:
           name: release
           path: release
-      - name: Submit to the Microsoft Store
+      - name: The Microsoft Store
         run: |
           file=dreem-$VERSION-x86_64.msi
           url=https://dreem.run/downloads/$VERSION/$file
@@ -166,9 +165,7 @@ jobs:
             echo "::notice::Not sent to the Microsoft Store: MSSTORE_PRODUCT_ID is not set (stores/README.md)"
             exit
           fi
-          options=()
-          if [ "$SUBMIT" = true ]; then options=(--submit); fi
-          python3 stores/microsoft_store.py "$VERSION" "$url" release/notes.md "${options[@]}"
+          python3 stores/microsoft_store.py "$ACTION" "$VERSION" "$url" release/notes.md
         env:
           VERSION: ${{ needs.release.outputs.version }}
           MSSTORE_CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
@@ -185,15 +182,13 @@ jobs:
         with:
           name: release
           path: release
-      - name: Submit to Apple's review
+      - name: The Mac App Store
         run: |
           if [ -z "$APP_STORE_API_KEY" ]; then
             echo "::notice::Not sent to the Mac App Store: the secret APP_STORE_API_KEY is not set (stores/README.md)"
             exit
           fi
-          options=()
-          if [ "$SUBMIT" = true ]; then options=(--submit); fi
-          python3 stores/app_store.py "$VERSION" release/notes.md "${options[@]}"
+          python3 stores/app_store.py "$ACTION" "$VERSION" release/notes.md
         env:
           VERSION: ${{ needs.release.outputs.version }}
           APP_STORE_API_KEY: ${{ secrets.APP_STORE_API_KEY }}

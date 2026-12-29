@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Submit a release's MSI to the Microsoft Store as an update of dreem.
+"""Bring a release's MSI to the Microsoft Store as an update of dreem.
 
-  microsoft_store.py VERSION MSI_URL NOTES_FILE [--submit]
+  microsoft_store.py look|prepare|publish VERSION MSI_URL NOTES_FILE
 
-Without --submit it only reads: it signs in, and says what the Store has now and what would
-be sent. It uses Microsoft's submission API for MSI and EXE apps, which updates an app whose
-first submission was made in Partner Center.
+look only reads: it signs in, and says what the Store has now and what would be sent. prepare
+puts the MSI and what's new in the Store's draft, which nobody else sees, and stops. publish
+also submits the draft. The Store publishes a submission by itself once it passes
+certification, so publish needs the owner's approval each time.
+
+It uses Microsoft's submission API for MSI and EXE apps, which updates an app whose first
+submission was made in Partner Center.
 
 Environment: MSSTORE_TENANT_ID, MSSTORE_CLIENT_ID, MSSTORE_CLIENT_SECRET, MSSTORE_SELLER_ID
 and MSSTORE_PRODUCT_ID.
@@ -92,11 +96,9 @@ class Store:
 
 
 def main():
-    arguments = [argument for argument in sys.argv[1:] if argument != "--submit"]
-    submit = "--submit" in sys.argv
-    if len(arguments) != 3:
+    if len(sys.argv) != 5 or sys.argv[1] not in ("look", "prepare", "publish"):
         sys.exit(__doc__)
-    version, url, notes_file = arguments
+    action, version, url, notes_file = sys.argv[1:]
     notes = short_notes(Path(notes_file).read_text(), version, MOST_NOTES)
 
     store = Store()
@@ -120,7 +122,7 @@ def main():
         stop("the Store has no listing of dreem; make its first submission in Partner Center")
     if any(each.get("packageUrl") == url for each in current):
         print("The Store's draft already has this package.")
-    if not submit:
+    if action == "look":
         print("Nothing was sent.")
         return
 
@@ -134,6 +136,9 @@ def main():
     store.get("PUT", "packages", {"packages": [package]})
     store.get("POST", "packages/commit")
     store.ready()
+    if action != "publish":
+        print(f"The Store's draft of dreem {version} is ready. Publishing it waits for approval.")
+        return
     submission = store.get("POST", "submit").get("submissionId")
     if not submission:
         stop("the Store gave no submission's id, so look at the app in Partner Center")
@@ -141,7 +146,7 @@ def main():
     if state.get("hasFailed"):
         stop(f"submission {submission} failed: {json.dumps(state)}")
     print(f"Submitted dreem {version}: submission {submission}, {state.get('publishingStatus')}")
-    print("Microsoft's certification takes it from here.")
+    print("The Store publishes it once it passes certification.")
 
 
 main()
