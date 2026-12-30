@@ -1,0 +1,71 @@
+name: Windows install test
+run-name: Windows install test ${{ github.event.client_payload.name }}
+
+on:
+  repository_dispatch:
+    types: [windows-test]
+
+permissions: {}
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: windows-2025 }
+          - { arch: aarch64, runner: windows-11-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    permissions:
+      # Drafts can be read only with write access.
+      contents: write
+    env:
+      ARCH: ${{ matrix.arch }}
+      DRAFT: ${{ github.event.client_payload.draft }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Take the installer from the draft
+        uses: actions/github-script@v8
+        with:
+          retries: 3
+          script: |
+            const fs = require('fs');
+            const { ARCH, DRAFT } = process.env;
+            if (!/^\d+$/.test(DRAFT)) throw new Error('no draft given');
+            const { data: release } = await github.rest.repos.getRelease({ ...context.repo, release_id: Number(DRAFT) });
+            if (!release.draft || !/^test-[0-9a-f]+$/.test(release.tag_name)) throw new Error('not a test draft');
+            const name = new RegExp(`^dreem-[0-9.]+-${ARCH}\\.msi$`);
+            const asset = release.assets.find(asset => name.test(asset.name));
+            if (!asset) throw new Error(`the draft has no ${ARCH} installer`);
+            const { data } = await github.rest.repos.getReleaseAsset({
+              ...context.repo, asset_id: asset.id, headers: { accept: 'application/octet-stream' },
+            });
+            fs.mkdirSync('packages', { recursive: true });
+            fs.writeFileSync(`packages/${asset.name}`, Buffer.from(data));
+      - name: Install, start and remove
+        id: test
+        shell: pwsh
+        run: |
+          if ($env:SIGNED -eq 'true') { tests\install-windows.ps1 -Signed } else { tests\install-windows.ps1 }
+        env:
+          SIGNED: ${{ github.event.client_payload.signed }}
+      - name: Put the result in the draft
+        if: always()
+        uses: actions/github-script@v8
+        env:
+          OUTCOME: ${{ steps.test.outcome }}
+        with:
+          retries: 3
+          script: |
+            const fs = require('fs');
+            const { ARCH, DRAFT, OUTCOME, RUNNER_TEMP } = process.env;
+            const log = `${RUNNER_TEMP}/test.log`;
+            await github.rest.repos.uploadReleaseAsset({
+              ...context.repo,
+              release_id: Number(DRAFT),
+              name: `${OUTCOME === 'success' ? 'passed' : 'failed'}-${ARCH}.txt`,
+              data: fs.existsSync(log) && fs.statSync(log).size ? fs.readFileSync(log) : 'the test did not run',
+            });
