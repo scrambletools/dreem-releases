@@ -5,8 +5,13 @@ $log = Join-Path $env:RUNNER_TEMP 'test.log'
 New-Item $log -Force | Out-Null
 
 function Invoke-Program([string]$Path, [string[]]$Arguments) {
-    & $Path @Arguments *>> $log
-    if ($LASTEXITCODE -ne 0) { throw "$(Split-Path $Path -Leaf) $($Arguments[0]) failed with $LASTEXITCODE" }
+    # dreem.exe is a windowed program, which & wouldn't wait for.
+    $out = Join-Path $env:RUNNER_TEMP 'program.out'
+    $err = Join-Path $env:RUNNER_TEMP 'program.err'
+    $quoted = $Arguments | ForEach-Object { "`"$_`"" }
+    $run = Start-Process $Path -ArgumentList $quoted -Wait -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
+    Get-Content $out, $err | Add-Content $log
+    if ($run.ExitCode -ne 0) { throw "$(Split-Path $Path -Leaf) $($Arguments[0]) failed with $($run.ExitCode)" }
 }
 
 try {
